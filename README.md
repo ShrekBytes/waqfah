@@ -11,6 +11,7 @@
   <img src="https://img.shields.io/badge/License-AGPL_v3-skyblue?style=for-the-badge" alt="License: AGPL v3">
   <img src="https://img.shields.io/badge/platform-Android%209%2B-3DDC84?style=for-the-badge&logo=android" alt="Platform: Android 9 or newer">
   <a href="https://f-droid.org/packages/dev.shrekbytes.waqfah.fdroid/"><img src="https://img.shields.io/f-droid/v/dev.shrekbytes.waqfah.fdroid?style=for-the-badge&logo=f-droid&label=F-Droid" alt="F-Droid: latest published version"></a>
+  <a href="https://play.google.com/store/apps/details?id=dev.shrekbytes.waqfah"><img src="https://img.shields.io/badge/Get_it_on-Google_Play-01875f?style=for-the-badge&logo=googleplay&logoColor=white&labelColor=2D2D2D" alt="Google Play listing for Waqfah"></a>
 </p>
 
 **Waqfah** (وقفة — "a pause") shows a single Quranic ayah before the apps you
@@ -83,12 +84,8 @@ declining them never blocks anything.
 - **F-Droid** — [published](https://f-droid.org/packages/dev.shrekbytes.waqfah.fdroid/).
   Install it through the F-Droid client, or download the APK from the package
   page, which always shows the current version.
-- **Google Play** — in closed testing, so the
-  [listing](https://play.google.com/store/apps/details?id=dev.shrekbytes.waqfah)
-  opens only for testers who opted in. There is no public install yet.
-
-Until Play opens to everyone, F-Droid is how you install Waqfah — or
-[build it yourself](#development).
+- **Google Play** — [published](https://play.google.com/store/apps/details?id=dev.shrekbytes.waqfah).
+  Install it straight from the listing, or [build it yourself](#development).
 
 The F-Droid and Play builds are separate — signed by different keys and
 installed side by side, but one can't update the other. Switching between
