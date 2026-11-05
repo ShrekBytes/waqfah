@@ -1,0 +1,6 @@
+Added a Rate Waqfah row.
+
+* A new Rate Waqfah row now sits under Donate in the More section of
+  Settings, and on the About screen. One tap opens this Play listing to
+  leave a rating — no prompts, no pop-ups, and nothing that ever
+  interrupts your reading.
