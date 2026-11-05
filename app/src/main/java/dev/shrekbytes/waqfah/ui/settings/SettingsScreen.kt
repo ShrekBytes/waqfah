@@ -29,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -40,6 +41,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.shrekbytes.waqfah.R
+import dev.shrekbytes.waqfah.BuildConfig
 import dev.shrekbytes.waqfah.data.model.AppLanguage
 import dev.shrekbytes.waqfah.ui.components.ChipGroup
 import dev.shrekbytes.waqfah.ui.components.FieldLabel
@@ -47,6 +49,7 @@ import dev.shrekbytes.waqfah.ui.components.ProgressRing
 import dev.shrekbytes.waqfah.ui.components.SectionTitle
 import dev.shrekbytes.waqfah.ui.components.SettingsNavRow
 import dev.shrekbytes.waqfah.ui.components.SettingsToggleRow
+import dev.shrekbytes.waqfah.ui.components.launchRateListing
 import dev.shrekbytes.waqfah.ui.theme.AccentColor
 import dev.shrekbytes.waqfah.ui.theme.AppTheme
 import dev.shrekbytes.waqfah.ui.theme.WaqfahTheme
@@ -184,6 +187,16 @@ fun SettingsScreen(
 
         SectionTitle(stringResource(R.string.more_section))
         SettingsNavRow(stringResource(R.string.donate_row), stringResource(R.string.donate_row_desc), onOpenDonate)
+        // Same gate as About's rate row — see launchRateListing.
+        if (BuildConfig.FLAVOR == "play") {
+            val context = LocalContext.current
+            SettingsNavRow(
+                stringResource(R.string.rate_row),
+                stringResource(R.string.rate_row_desc),
+                external = true,
+                onClick = { context.launchRateListing() },
+            )
+        }
         SettingsNavRow(stringResource(R.string.faq_row), stringResource(R.string.faq_row_desc), onOpenFaq)
         SettingsNavRow(stringResource(R.string.about_row), stringResource(R.string.about_row_desc), onOpenAbout)
         Spacer(Modifier.height(24.dp))

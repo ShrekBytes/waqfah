@@ -26,6 +26,7 @@ import dev.shrekbytes.waqfah.R
 import dev.shrekbytes.waqfah.ui.components.SettingsNavRow
 import dev.shrekbytes.waqfah.ui.components.SettingsScaffold
 import dev.shrekbytes.waqfah.ui.components.launchExternal
+import dev.shrekbytes.waqfah.ui.components.launchRateListing
 import dev.shrekbytes.waqfah.ui.theme.WaqfahTheme
 
 @Composable
@@ -71,6 +72,17 @@ fun AboutScreen(
         }
 
         SettingsNavRow(stringResource(R.string.donate_row), stringResource(R.string.donate_row_desc), onOpenDonate)
+        // play flavour only: the F-Droid catalog has no ratings, and a row
+        // named "Rate" would open a listing that build cannot rate — see
+        // launchRateListing for the market://-first handoff.
+        if (BuildConfig.FLAVOR == "play") {
+            SettingsNavRow(
+                stringResource(R.string.rate_row),
+                stringResource(R.string.rate_row_desc),
+                external = true,
+                onClick = { context.launchRateListing() },
+            )
+        }
         SettingsNavRow(stringResource(R.string.gratitude_title), stringResource(R.string.gratitude_row_desc), onOpenGratitude)
         SettingsNavRow(stringResource(R.string.privacy_row), stringResource(R.string.privacy_row_desc), onOpenPrivacyPolicy)
 

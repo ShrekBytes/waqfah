@@ -146,6 +146,8 @@
     <string name="more_section">More</string>
     <string name="donate_row">Donate</string>
     <string name="donate_row_desc">Support development</string>
+    <string name="rate_row">Rate Waqfah</string>
+    <string name="rate_row_desc">Your rating helps others find it</string>
     <string name="faq_row">FAQ &amp; troubleshooting</string>
     <string name="faq_row_desc">Fixes for common issues</string>
     <string name="about_row">About</string>

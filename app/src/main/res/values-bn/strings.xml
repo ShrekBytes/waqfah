@@ -146,6 +146,8 @@
     <string name="more_section">অন্যান্য</string>
     <string name="donate_row">অনুদান</string>
     <string name="donate_row_desc">অ্যাপের উন্নয়নে সহায়তা করুন</string>
+    <string name="rate_row">মূল্যায়ন করুন</string>
+    <string name="rate_row_desc">আপনার রেটিং অন্যদের এটি খুঁজে নিতে সাহায্য করে</string>
     <string name="faq_row">সাধারণ জিজ্ঞাসা ও সমাধান</string>
     <string name="faq_row_desc">সাধারণ সমস্যার সহজ সমাধান</string>
     <string name="about_row">পরিচিতি</string>
