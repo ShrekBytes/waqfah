@@ -56,6 +56,13 @@ class SettingsMappingTest {
     }
 
     @Test
+    fun storedArabicAppLanguage_readsBackAsArabic() = runBlocking {
+        val store = newStore()
+        store.edit { it[SettingsKeys.APP_LANGUAGE] = AppLanguage.ARABIC.name }
+        assertEquals(AppLanguage.ARABIC, store.data.first().toUserPreferences().appLanguage)
+    }
+
+    @Test
     fun retiredMequranFont_keepsTheUthmaniScript() = runBlocking {
         val store = newStore()
         store.edit { it[SettingsKeys.ARABIC_FONT] = "MEQURAN" }

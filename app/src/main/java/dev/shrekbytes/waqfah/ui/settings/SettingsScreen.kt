@@ -136,6 +136,7 @@ fun SettingsScreen(
                 AppLanguage.SYSTEM to stringResource(R.string.lang_system),
                 AppLanguage.ENGLISH to stringResource(R.string.aid_english),
                 AppLanguage.BENGALI to stringResource(R.string.aid_bengali),
+                AppLanguage.ARABIC to stringResource(R.string.lang_arabic),
             ),
             selected = state.appLanguage,
             onSelect = viewModel::setAppLanguage,

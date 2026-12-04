@@ -13,7 +13,7 @@ object PreferenceLimits {
 }
 
 // The app's own display language (independent of the aid-content languages).
-enum class AppLanguage { SYSTEM, ENGLISH, BENGALI }
+enum class AppLanguage { SYSTEM, ENGLISH, BENGALI, ARABIC }
 
 // SEQUENTIAL and RANDOM are mushaf orderings; BOOKMARKS walks the bookmark
 // collection in Quran order and only the interstitial does so — Home is always

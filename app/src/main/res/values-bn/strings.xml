@@ -45,6 +45,7 @@
     <string name="aid_none">কোনোটি নয়</string>
     <string name="aid_english">ইংরেজি</string>
     <string name="aid_bengali">বাংলা</string>
+    <string name="lang_arabic">আরবি</string>
 
     <!-- Permissions -->
     <string name="perm_usage_name">ব্যবহারের তথ্য দেখার অনুমতি (Usage access)</string>

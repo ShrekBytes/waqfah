@@ -89,6 +89,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.shrekbytes.waqfah.R
@@ -417,6 +418,7 @@ fun ReadingCard(
                                     modifier = Modifier
                                         .size(HEADER_CHEVRON_GLYPH_SIZE)
                                         .rotate(90f),
+                                    mirrorInRtl = false,
                                 )
                             }
                         }
@@ -647,43 +649,49 @@ fun ReadingCard(
                 // page's content column). Below, 18dp puts the gap to whichever
                 // bottom chrome the host draws — the tab bar's own 6dp, the
                 // interstitial's button block — at 24dp on every surface.
-                Row(
-                    Modifier.fillMaxWidth().padding(top = 2.dp, bottom = 18.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            // The share control, outermost on the left (see CONTEXT.md).
-                            if (onShare != null && controls.showShare) {
-                                ShareToggle(onClick = onShare)
-                                Spacer(Modifier.width(10.dp))
-                            }
-                            if (controls.showPrevNextArrows) {
-                                RemArrow(direction = ChevronDirection.LEFT, onClick = onPrevious, contentDescription = stringResource(R.string.cd_prev_ayah))
+                // Laid out left to right in every interface language: the
+                // long-press halves and the swipe are physical (left half
+                // shares, right half saves, swipe left for next), so the
+                // buttons stay on the same physical sides as their gestures.
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                    Row(
+                        Modifier.fillMaxWidth().padding(top = 2.dp, bottom = 18.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                // The share control, outermost on the left (see CONTEXT.md).
+                                if (onShare != null && controls.showShare) {
+                                    ShareToggle(onClick = onShare)
+                                    Spacer(Modifier.width(10.dp))
+                                }
+                                if (controls.showPrevNextArrows) {
+                                    RemArrow(direction = ChevronDirection.LEFT, onClick = onPrevious, contentDescription = stringResource(R.string.cd_prev_ayah))
+                                }
                             }
                         }
-                    }
-                    Spacer(Modifier.width(10.dp))
-                    MarkReadPill(
-                        marked = state.isMarkedRead,
-                        markReadTrigger = markReadTrigger,
-                        verseKey = state.ayahLabel,
-                        onClick = handleMarkRead,
-                    )
-                    Spacer(Modifier.width(10.dp))
-                    Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            if (controls.showPrevNextArrows) {
-                                RemArrow(direction = ChevronDirection.RIGHT, onClick = onNext, contentDescription = stringResource(R.string.cd_next_ayah))
-                            }
-                            // The save control, outermost on the right (see CONTEXT.md).
-                            if (onToggleBookmark != null && controls.showBookmarkToggle) {
-                                Spacer(Modifier.width(10.dp))
-                                BookmarkToggle(
-                                    saved = state.isSaved,
-                                    verseKey = state.ayahLabel,
-                                    onClick = onToggleBookmark,
-                                )
+                        Spacer(Modifier.width(10.dp))
+                        MarkReadPill(
+                            marked = state.isMarkedRead,
+                            markReadTrigger = markReadTrigger,
+                            verseKey = state.ayahLabel,
+                            onClick = handleMarkRead,
+                        )
+                        Spacer(Modifier.width(10.dp))
+                        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                if (controls.showPrevNextArrows) {
+                                    RemArrow(direction = ChevronDirection.RIGHT, onClick = onNext, contentDescription = stringResource(R.string.cd_next_ayah))
+                                }
+                                // The save control, outermost on the right (see CONTEXT.md).
+                                if (onToggleBookmark != null && controls.showBookmarkToggle) {
+                                    Spacer(Modifier.width(10.dp))
+                                    BookmarkToggle(
+                                        saved = state.isSaved,
+                                        verseKey = state.ayahLabel,
+                                        onClick = onToggleBookmark,
+                                    )
+                                }
                             }
                         }
                     }
