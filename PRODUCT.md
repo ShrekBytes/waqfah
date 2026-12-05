@@ -43,8 +43,8 @@ no tracking, no lectures. Digital-wellbeing blockers prevent; Waqfah pauses.
 - Offline-first: everything works on-device; the only network traffic is an
   explicitly requested, checksum-verified translation download from the
   separate waqfah-translations repository.
-- App UI in English and Bengali, or follows system language; Arabic content
-  renders RTL.
+- App UI in English, Bengali or Arabic, or follows system language; Arabic
+  content and the Arabic interface render RTL.
 - Distribution: separate F-Droid and Google Play builds, each with its own
   application ID; the earlier GitHub Releases APK was dropped when the two
   store channels split. F-Droid is published; Play is in closed testing,
@@ -127,7 +127,7 @@ no tracking, no lectures. Digital-wellbeing blockers prevent; Waqfah pauses.
   locales persist below Android 13.
 - Adjustable Arabic text sizes, two scripts (Indopak/Uthmani), and two
   bundled fonts serve differing reading traditions and eyesight needs.
-- App language: English, Bengali, or system.
+- App language: English, Bengali, Arabic, or system.
 - Recommended permission denials never block or degrade onboarding.
 - No formal audit standard has been established beyond Android platform
   conventions; none was confirmed in this interview.

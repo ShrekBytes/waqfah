@@ -21,7 +21,7 @@ THE PAUSE
 LOOK AND FEEL
 
 • Seven themes, five accent colours.
-• English and Bengali interface, or follow the system language.
+• English, Bengali or Arabic interface, or follow the system language.
 
 PRIVACY
 
