@@ -1,0 +1,9 @@
+Waqfah now speaks Arabic.
+
+* A full Arabic interface with right-to-left layout. Pick it under
+  Settings > Language, or follow your system language.
+* In Arabic, swipe right for the next ayah. Share and bookmark stay where
+  they are.
+* Fixed the bookmark mark and arrow being pushed to the edges of the
+  header with Arabic surah names.
+* Fixed a missing space in the reading mode switch confirmation.
