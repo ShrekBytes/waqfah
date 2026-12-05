@@ -99,6 +99,7 @@ class SettingsViewModel @Inject constructor(
             AppLanguage.SYSTEM -> LocaleListCompat.getEmptyLocaleList()
             AppLanguage.ENGLISH -> LocaleListCompat.forLanguageTags("en")
             AppLanguage.BENGALI -> LocaleListCompat.forLanguageTags("bn")
+            AppLanguage.ARABIC -> LocaleListCompat.forLanguageTags("ar")
         }
         AppCompatDelegate.setApplicationLocales(locales)
     }

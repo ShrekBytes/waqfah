@@ -1,0 +1,329 @@
+<resources>
+    <!-- Generic -->
+    <string name="continue_btn">متابعة</string>
+    <string name="cancel">إلغاء</string>
+    <string name="close">إغلاق</string>
+    <string name="delete_label">حذف</string>
+    <string name="select_label">اختيار</string>
+    <string name="download_label">تنزيل</string>
+    <string name="copied">تم النسخ</string>
+    <string name="tap_to_copy">اضغط للنسخ</string>
+    <string name="grant_label">منح</string>
+    <string name="granted_cd">ممنوح</string>
+    <string name="search_apps_hint">ابحث في التطبيقات</string>
+    <string name="decrease_cd">تقليل</string>
+    <string name="increase_cd">زيادة</string>
+    <string name="step_x_of_3">الخطوة %1$d من ثلاث</string>
+    <string name="no_apps_found">لم يُعثر على تطبيقات</string>
+    <string name="cd_monitored">مُراقَب</string>
+    <string name="cd_not_monitored">غير مُراقَب</string>
+
+    <!-- Monitor service -->
+    <string name="monitor_notification_channel">المراقبة في الخلفية</string>
+
+    <!-- Tabs -->
+    <string name="tab_home">الرئيسية</string>
+    <string name="tab_bookmarks">المحفوظات</string>
+    <string name="tab_settings">الإعدادات</string>
+
+    <!-- Onboarding -->
+    <string name="welcome_tagline">وقفةٌ هادئة،\nقبل أن تُكمل.</string>
+    <string name="welcome_subtitle">اقرأ آيةً كلما فتحت تطبيقًا.</string>
+    <string name="welcome_body">يعرض وقفة آيةً قبل أن تُفتح التطبيقات التي تختارها. لا سلاسل أيام، ولا ضغط، ولا قيود، بل لحظة تأمّل قبل أن تُكمل.</string>
+    <string name="onboard_prefs_title">اضبط تفضيلات\nالقراءة</string>
+    <string name="preview_label">معاينة</string>
+    <string name="pronunciation_label">النطق</string>
+    <string name="translation_label">الترجمة</string>
+    <string name="translation_label_display">العرض</string>
+    <string name="onboard_apps_title">اختر التطبيقات التي\nتريد وقفةً قبلها</string>
+    <string name="onboard_apps_body">يظهر وقفة بلطف قبل أن تُفتح هذه التطبيقات. يمكنك تغييرها في أي وقت.</string>
+    <string name="onboard_perms_title">أذونات مطلوبة\nللبدء</string>
+    <string name="onboard_perms_body">يتطلب أندرويد هذه الأذونات ليتمكّن وقفة من عرض شاشة القراءة في اللحظة المناسبة والعمل بثبات. لا يطّلع أيٌّ منها على محتوى الشاشة، ولا يرسل أي بيانات خارج جهازك. امنح الأذونات المطلوبة للمتابعة.</string>
+    <string name="why_permissions_link">لماذا يحتاج وقفة إلى هذه الأذونات؟</string>
+
+    <!-- Language / aid options -->
+    <string name="aid_none">بدون</string>
+    <string name="aid_english">الإنجليزية</string>
+    <string name="aid_bengali">البنغالية</string>
+    <string name="lang_arabic">العربية</string>
+
+    <!-- Permissions -->
+    <string name="perm_usage_name">الوصول إلى بيانات الاستخدام</string>
+    <string name="perm_usage_desc">يكتشف متى يُفتح تطبيق من التطبيقات المختارة</string>
+    <string name="perm_overlay_name">الظهور فوق التطبيقات الأخرى</string>
+    <string name="perm_overlay_desc">يسمح بظهور شاشة القراءة فوق التطبيقات التي تُفتح</string>
+    <string name="perm_battery_name">بطارية غير مقيّدة</string>
+    <string name="perm_battery_desc">يُبقي وقفة يعمل بثبات (في الشاشة التالية اختر البطارية ← غير مقيّد)</string>
+    <string name="perm_notifications_name">الإشعارات</string>
+    <string name="perm_notifications_desc">يعرض إشعار وقفة الصامت في الخلفية</string>
+    <string name="perm_section_required">مطلوب</string>
+    <string name="perm_section_optional">مُستحسَن</string>
+    <string name="permissions_title">الأذونات</string>
+    <string name="permissions_body">يحتاج وقفة إلى هذه الأذونات لاكتشاف فتح التطبيقات والعمل بثبات. راجعها أو غيّرها في أي وقت.</string>
+    <string name="rationale_title">لماذا يحتاج وقفة إلى هذه الأذونات</string>
+    <string name="rationale_intro">يُستخدم كل إذن لغرض واحد محدد. لا يسمح أيٌّ منها لوقفة بقراءة محتوى الشاشة أو إرسال أي بيانات خارج جهازك.</string>
+    <string name="rationale_allows_fmt">ما يتيحه لوقفة: %1$s</string>
+    <string name="rationale_never_fmt">ما لا يفعله أبدًا: %1$s</string>
+    <string name="rationale_usage_allows">يتيح لوقفة معرفة التطبيق الذي يُفتح، لتظهر شاشة القراءة أولًا.</string>
+    <string name="rationale_usage_never">لا يقرأ أبدًا أي محتوى داخل التطبيقات: لا رسائل، ولا محتوى شاشة، ولا سجل تصفح. تبقى بيانات استخدام التطبيقات على جهازك بالكامل.</string>
+    <string name="rationale_overlay_allows">يتيح ظهور شاشة القراءة فوق التطبيق الذي يُفتح. من دونه يمنع أندرويد وقفة من الظهور خارج تطبيقه.</string>
+    <string name="rationale_overlay_never">لا يعرض إلا شاشة قراءة وقفة عند فتح تطبيق مُراقَب، ولا يعرض أبدًا إعلانات أو نوافذ غير متوقعة.</string>
+    <string name="rationale_battery_allows">يمنع أندرويد من إيقاف مراقبة وقفة في الخلفية لتوفير الطاقة، فيستمر في العمل بثبات.</string>
+    <string name="rationale_battery_never">لا يزيد استهلاك البطارية: تتحقق المراقبة من التطبيق النشط مرة واحدة في الثانية فقط والشاشة مضاءة، وتتوقف عندما تنطفئ الشاشة.</string>
+
+    <!-- App identity -->
+    <string name="app_name">Waqfah</string>
+    <string name="monitor_notification_title">يعمل في الخلفية</string>
+
+    <!-- Apps screen -->
+    <string name="apps_title">التطبيقات</string>
+    <string name="apps_subtitle">يظهر وقفة قبل أن تُفتح هذه التطبيقات.</string>
+    <string name="cooldown_field">الانتظار قبل الظهور مجددًا</string>
+    <string name="cooldown_value">%1$d دقيقة</string>
+    <string name="cooldown_off">متوقف</string>
+    <string name="cooldown_explanation">يُطبَّق لكل تطبيق على حدة: بعد أن يظهر وقفة لتطبيق مثل إنستغرام، لن يظهر له مجددًا حتى تنتهي مدة الانتظار. عند إيقافه يظهر وقفة في كل فتح جديد، لكن العودة السريعة إلى تطبيق حديث تبقى هادئة.</string>
+    <plurals name="selected_count">
+        <item quantity="zero">المحدَّد: %1$d</item>
+        <item quantity="one">المحدَّد: %1$d</item>
+        <item quantity="two">المحدَّد: %1$d</item>
+        <item quantity="few">المحدَّد: %1$d</item>
+        <item quantity="many">المحدَّد: %1$d</item>
+        <item quantity="other">المحدَّد: %1$d</item>
+    </plurals>
+
+    <!-- Translations screen -->
+    <string name="translations_title">الترجمات (%1$s)</string>
+    <string name="translations_body">ترجمة واحدة فقط تكون نشطة في كل مرة. نزّل ترجمات أخرى للتبديل بينها، أو احذف ما لا تحتاجه.</string>
+    <string name="downloading">جارٍ التنزيل…</string>
+    <string name="downloading_percent">جارٍ التنزيل… %1$d%%</string>
+    <string name="failed_retry">فشل، أعد المحاولة</string>
+    <string name="download_failed_message">تعذّر تنزيل هذه الترجمة. تحقّق من اتصالك وحاول مرة أخرى.</string>
+    <string name="active_label">✓ نشطة</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="active_on_title">وقفة يعمل</string>
+    <string name="active_on_sub">يعرض آيةً قبل أن تُفتح التطبيقات المختارة</string>
+    <string name="active_off_title">وقفة متوقف</string>
+    <string name="active_off_sub">لن يظهر مجددًا حتى تعيد تشغيله</string>
+    <string name="section_reading">القراءة</string>
+    <string name="section_arabic">العربية</string>
+    <string name="reading_display_row">القراءة والعرض</string>
+    <string name="tap_to_customize">اضغط للتخصيص</string>
+    <string name="section_apps">التطبيقات</string>
+    <string name="manage_apps_row">إدارة التطبيقات المُراقَبة</string>
+    <string name="section_appearance">المظهر</string>
+    <string name="theme_label">السمة</string>
+    <string name="accent_color_label">لون التمييز</string>
+    <string name="accent_unavailable">لون التمييز غير متاح في هذه السمة.</string>
+    <string name="app_language_label">لغة التطبيق</string>
+    <string name="lang_system">حسب النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="theme_stone">حجري</string>
+    <string name="theme_matte_black">أسود مطفأ</string>
+    <string name="theme_material_light">Material فاتح</string>
+    <string name="theme_material_dark">Material داكن</string>
+    <string name="accent_sage">مريمي</string>
+    <string name="accent_clay">طيني</string>
+    <string name="accent_slate">أردوازي</string>
+    <string name="accent_plum">برقوقي</string>
+    <string name="accent_ochre">مُغْرِي</string>
+    <string name="progress_section">التقدّم</string>
+    <string name="ayat_read">آية مقروءة</string>
+    <string name="reset_progress">إعادة ضبط التقدّم</string>
+    <string name="reset_question">إعادة ضبط كل التقدّم؟</string>
+    <string name="yes_reset">نعم، أعد الضبط</string>
+    <string name="section_permissions">الأذونات</string>
+    <string name="app_permissions_row">أذونات التطبيق</string>
+    <string name="review_anytime">راجعها في أي وقت</string>
+    <string name="section_advanced">متقدّم</string>
+    <string name="advanced_row">إعدادات متقدّمة</string>
+    <string name="advanced_row_desc">الانتقال التلقائي وخيارات أخرى</string>
+    <string name="auto_next_title">الانتقال تلقائيًا إلى الآية التالية عند التعليم كمقروءة</string>
+    <string name="auto_next_sub">الانتقال إلى الآية التالية تلقائيًا بعد تعليم آية كمقروءة</string>
+    <string name="hide_arrows_title">إخفاء سهمَي السابق والتالي</string>
+    <string name="hide_arrows_sub">يبقى السحب يغيّر الآية</string>
+    <string name="hide_share_title">إخفاء زر المشاركة</string>
+    <string name="hide_share_sub">اضغط مطوّلًا على النصف الأيسر من البطاقة لمشاركة الآية</string>
+    <string name="hide_bookmark_title">إخفاء زر الحفظ</string>
+    <string name="hide_bookmark_sub">اضغط مطوّلًا على النصف الأيمن لحفظ الآية أو إلغاء حفظها</string>
+    <string name="more_section">المزيد</string>
+    <string name="donate_row">تبرّع</string>
+    <string name="donate_row_desc">ادعم التطوير</string>
+    <string name="rate_row">قيّم وقفة</string>
+    <string name="rate_row_desc">تقييمك يساعد الآخرين على العثور عليه</string>
+    <string name="faq_row">الأسئلة الشائعة وحل المشكلات</string>
+    <string name="faq_row_desc">حلول للمشكلات الشائعة</string>
+    <string name="about_row">حول التطبيق</string>
+    <string name="about_row_desc">الإصدار، والشكر، والروابط</string>
+
+    <!-- Reading & display -->
+    <string name="display_title">القراءة والعرض</string>
+    <string name="mode_label">الوضع</string>
+    <string name="mode_sequential">بالترتيب</string>
+    <string name="mode_random">عشوائي</string>
+    <string name="mode_bookmarks">المحفوظات</string>
+    <string name="surah_names_label">أسماء السور وأرقامها</string>
+    <string name="script_label">الرسم</string>
+    <string name="script_indopak">الهندي الباكستاني</string>
+    <string name="script_uthmani">العثماني</string>
+    <string name="font_label">الخط</string>
+    <string name="text_size_label">حجم النص</string>
+    <string name="english_translation_row">الترجمة الإنجليزية</string>
+    <string name="bengali_translation_row">الترجمة البنغالية</string>
+
+    <!-- Reading screen -->
+    <string name="mark_read">قرأتها</string>
+    <string name="cd_marked_read">مُعلَّمة كمقروءة</string>
+    <string name="cd_prev_ayah">الآية السابقة</string>
+    <string name="cd_next_ayah">الآية التالية</string>
+    <string name="cd_prev_translation">الترجمة السابقة</string>
+    <string name="cd_next_translation">الترجمة التالية</string>
+    <string name="cd_bookmark">حفظ</string>
+    <string name="cd_bookmark_saved">محفوظة</string>
+    <string name="cd_bookmark_not_saved">غير محفوظة</string>
+    <string name="cd_share">مشاركة هذه الآية</string>
+    <string name="open_app_button">افتح %1$s ←</string>
+    <string name="completion_title">الحمد لله!</string>
+    <string name="completion_body">لقد أتممت القرآن الكريم. تقبّله الله منك، وضاعف أجرك، وجعله نورًا لك.</string>
+    <string name="start_again">ابدأ من جديد</string>
+    <string name="switch_to_random_mode">التبديل إلى الوضع العشوائي</string>
+    <string name="switch_to_sequential_mode">التبديل إلى الوضع المرتّب</string>
+    <string name="reset_dialog_title">إعادة ضبط التقدّم؟</string>
+    <string name="reset_dialog_body">سيُمسح تعليم كل آية مقروءة، وتبدأ القراءة من جديد.</string>
+    <string name="reset_mode_note"> وسيتغيّر وضع القراءة أيضًا.</string>
+
+    <!-- Bookmarks -->
+    <string name="bookmarks_empty_title">لا محفوظات بعد</string>
+    <string name="bookmarks_empty_body">احفظ الآيات التي تريد العودة إليها.</string>
+    <string name="bookmarks_empty_step1">اضغط على الشريط لإضافة الحفظ أو إزالته</string>
+    <string name="bookmarks_empty_step1_sub">أو اضغط مطوّلًا على النصف الأيمن من الآية للغرض نفسه.</string>
+    <string name="bookmarks_empty_step2">تجتمع الآيات المحفوظة هنا</string>
+    <string name="bookmarks_empty_step2_sub">تُقرأ كالرئيسية، لكن بآياتك المحفوظة فقط.</string>
+    <string name="bookmarks_list_title">المحفوظات</string>
+    <string name="bookmarks_saved_count_fmt">المحفوظ: %1$s</string>
+    <string name="cd_bookmarks_header">المحفوظات</string>
+
+    <!-- About -->
+    <string name="about_title">حول التطبيق</string>
+    <string name="waqfah_logo_cd">شعار وقفة</string>
+    <string name="version_fmt">الإصدار %1$s</string>
+    <string name="gratitude_title">شكر وعرفان</string>
+    <string name="gratitude_row_desc">من ساعدوا في بناء وقفة</string>
+    <string name="privacy_row">سياسة الخصوصية</string>
+    <string name="privacy_row_desc">البيانات التي تبقى على جهازك</string>
+    <string name="github_row">مستودع GitHub</string>
+    <string name="contact_row">تواصل معنا</string>
+    <string name="no_app_found">لم يُعثر على تطبيق لفتح هذا.</string>
+
+    <!-- Donate -->
+    <string name="donate_title">تبرّع</string>
+    <string name="donate_intro1">بُني وقفة لكي يبدأ فتح أي تطبيق بلحظة مع القرآن.</string>
+    <string name="donate_intro2">يبقى مجانيًا: بلا إعلانات، ولا شيء مقفل. إن نفعك، ففكّر في المساعدة على إبقائه كذلك.</string>
+    <string name="donate_dua">جزاك الله عن كرمك خيرًا من حيث لا تحتسب.</string>
+    <string name="donate_other_way">طرق أخرى للتبرّع</string>
+
+    <!-- Gratitude -->
+    <string name="gratitude_intro">صنع وقفة أناسٌ لأجل الناس. جزاكم الله خيرًا، كلَّ من بذل وقته في تجربته ونقده وحمله.</string>
+    <string name="credits_section">المصادر</string>
+    <string name="credits_body">نص القرآن والترجمات والخطوط العربية ملكٌ لناشريها ومترجميها ومؤلفيها، ولا يملكها وقفة. مصدرها المشاريع أدناه، وتُستخدم وفق شروط استخدام تلك المنصات، مع الشكر والامتنان.</string>
+    <string name="credit_qul_title">Quranic Universal Library</string>
+    <string name="credit_qul_sub">الترجمات والرسوم والخطوط</string>
+    <string name="credit_tanzil_title">مشروع تنزيل (Tanzil)</string>
+    <string name="credit_tanzil_sub">نص القرآن والترجمات</string>
+    <string name="credit_url_suffix_format">%1$s (%2$s)</string>
+    <string name="gratitude_users_note">ولكل مستخدم يقف عند آية قبل أن يُكمل: تلك الوقفة هي الغاية كلها. نسأل الله أن تثقل في الميزان.</string>
+
+    <!-- Privacy policy -->
+    <string name="privacy_title">سياسة الخصوصية</string>
+    <string name="privacy_short">باختصار: ليس لدى وقفة ما يرسله لأحد، فبياناتك تبقى على هاتفك.</string>
+    <string name="privacy_overview_title">نظرة عامة</string>
+    <string name="privacy_overview_body">يعرض وقفة آيةً من القرآن قبل أن تُفتح التطبيقات التي تختارها. وهو مصمَّم ليعمل بالكامل على جهازك. لا نجمع أي بيانات شخصية ولا نخزّنها ولا نشاركها: لا حسابات، ولا تحليلات، ولا إعلانات، ولا تتبّع من أي نوع.</string>
+    <string name="privacy_local_data_title">البيانات المحفوظة على جهازك</string>
+    <string name="privacy_local_data_body">كل ما يعرفه وقفة محفوظ في مساحة تخزينه المحلية على هاتفك: التطبيقات التي اخترت مراقبتها، وتقدّمك في القراءة، وتفضيلات العرض، والترجمات التي نزّلتها. حذف التطبيق يحذف كل ذلك من هاتفك. ولا يغادر شيء منه جهازك أبدًا، باستثناء واحد: إذا كان النسخ الاحتياطي القياسي لأندرويد مفعّلًا، يضمّن أندرويد هذه البيانات في النسخة الاحتياطية التي يحفظها في حسابك على Google، أو ينقلها مباشرة إلى جهاز جديد عند النقل من جهاز إلى جهاز. أما وقفة نفسه فلا يرسل شيئًا إلى أي مكان.</string>
+    <string name="privacy_usage_title">إذن الوصول إلى بيانات الاستخدام</string>
+    <string name="privacy_usage_body">يتيح الوصول إلى بيانات الاستخدام في أندرويد لأي تطبيق أن يسأل النظام عن التطبيق الظاهر في المقدمة. يستخدم وقفة ذلك لغرض واحد فقط: ملاحظة فتح أحد التطبيقات التي اخترتها لتظهر شاشة القراءة أولًا. ولا يقرأ أبدًا أي شيء داخل تلك التطبيقات، ولا يسجّل تصفحك أو سجل تطبيقاتك في أي مكان، ولا يرسل ما يراه خارج الجهاز.</string>
+    <string name="privacy_overlay_title">الظهور فوق التطبيقات الأخرى</string>
+    <string name="privacy_overlay_body">يتيح هذا الإذن ظهور شاشة قراءة وقفة أثناء فتح تطبيق آخر. ولا يُستخدم إلا لشاشة القراءة تلك، وفقط عندما تفتح تطبيقًا مُراقَبًا، ويمكن سحبه في أي وقت من إعدادات جهازك.</string>
+    <string name="privacy_network_title">استخدام الشبكة</string>
+    <string name="privacy_network_body">لا يتصل وقفة بالإنترنت إلا عندما تختار تنزيل ترجمة اختيارية للقرآن. لا تُرسل أي طلبات شبكة أخرى، وتُحفظ الترجمات المنزّلة محليًا كسائر البيانات.</string>
+    <string name="privacy_changes_title">التغييرات والتواصل</string>
+    <string name="privacy_changes_contact">إذا تغيّرت هذه السياسة فسيُوضَّح التحديث هنا وفي ملاحظات إصدار التطبيق. يمكن إرسال أسئلة الخصوصية إلى %1$s.</string>
+
+    <!-- FAQ -->
+    <string name="faq_title">الأسئلة الشائعة وحل المشكلات</string>
+    <string name="faq_intro">حلول لأكثر ما يتعطّل، وإجابات عن أسئلة في محلّها.</string>
+    <string name="faq_tour_title">جديد هنا؟ ابدأ الجولة</string>
+    <string name="faq_tour_desc">جولة قصيرة تشرح طريقة عمل وقفة، مع تدريب على آية حقيقية.</string>
+    <string name="faq_still_stuck">ما زالت المشكلة قائمة؟ راسلنا على %1$s</string>
+    <string name="faq_q1">شاشة القراءة لا تظهر عند فتح تطبيق</string>
+    <string name="faq_a1">تحقّق من أربعة أمور:\n\n1. منح إذنَي الوصول إلى بيانات الاستخدام والظهور فوق التطبيقات الأخرى (الإعدادات ← أذونات التطبيق).\n2. أن وقفة يعمل (مفتاح التشغيل في الإعدادات).\n3. أن التطبيق الذي فتحته ضمن قائمة التطبيقات المُراقَبة (الإعدادات ← إدارة التطبيقات المُراقَبة).\n4. أن مدة الانتظار لذلك التطبيق قد انتهت.</string>
+    <string name="faq_q2">يتوقف وقفة عن العمل بعد مدة</string>
+    <string name="faq_a2">السبب المعتاد هو تحسين البطارية: امنح \"بطارية غير مقيّدة\" من الإعدادات ← أذونات التطبيق. وعلى الأجهزة ذات القيود الشديدة (Xiaomi/MIUI وHuawei وOppo/Realme) استثنِ وقفة أيضًا من موفّر البطارية أو مدير التشغيل التلقائي في النظام، وإلا ستُوقَف الخدمات في الخلفية مهما كانت إعدادات أندرويد.</string>
+    <string name="faq_q3">لماذا يوجد إشعار دائم؟</string>
+    <string name="faq_a3">يشترط أندرويد على أي تطبيق يشغّل خدمة مستمرة في الخلفية أن يعرض إشعارًا بذلك. إشعار وقفة صامت وبأدنى أولوية: وُجد لأن النظام يطلب الشفافية، لا لأنه يفعل شيئًا يستحق مقاطعتك.</string>
+    <string name="faq_q4">هل يستطيع وقفة قراءة شاشتي أو رسائلي؟</string>
+    <string name="faq_a4">لا. لم يكن لدى وقفة قط إذن قراءة الشاشة. الوصول إلى بيانات الاستخدام يخبره فقط بالتطبيق الظاهر في المقدمة، لا بما يُعرض فيه. لا يستطيع قراءة الإشعارات ولا الرسائل ولا محتوى الشاشة، ولا يستخدم الإنترنت إلا لتنزيل الترجمات الاختيارية التي تطلبها صراحةً.</string>
+    <string name="faq_q5">شاشة القراءة تظهر متأخرة قليلًا</string>
+    <string name="faq_a5">يتحقق وقفة من التطبيق الظاهر في المقدمة نحو مرة كل ثانية بدل متابعة كل حدث نوافذ، وهي مقايضة مقصودة تُبقي استهلاك البطارية ضئيلًا جدًا. لذا فتأخّر أقل من ثانية قبل ظهور الوقفة أمر طبيعي.</string>
+    <string name="faq_q6">كيف تعمل مدة الانتظار؟</string>
+    <string name="faq_a6">لكل تطبيق مُراقَب مؤقّته الخاص. بعد أن يظهر وقفة لإنستغرام، لن يظهر له مجددًا حتى تنقضي مدة الانتظار، ولا فرق إن أعدت فتحه من إشعار أو فقاعة أو أيقونته ما دام التطبيق في المقدمة. ولا يتأثر تيك توك ولا بقية تطبيقاتك المُراقَبة. اضبط مدة الانتظار أعلى صفحة الإعدادات ← إدارة التطبيقات المُراقَبة. وعند إيقاف الانتظار يظهر وقفة في كل فتح جديد، ولا تبقى هادئة إلا العودة السريعة إلى تطبيق غادرته للتو.</string>
+    <string name="faq_q7">إذن الوصول إلى بيانات الاستخدام لا يتفعّل عند الضغط على منح</string>
+    <string name="faq_a7">في أندرويد 13 أو أحدث، تُحجب التطبيقات المثبّتة من خارج متجر تطبيقات (مثل ملف APK فُتح مباشرة من المتصفح) عن الإعدادات الحساسة حتى تسمح لها مرة واحدة. افتح صفحة معلومات تطبيق وقفة في النظام (اضغط مطوّلًا على أيقونته ← معلومات التطبيق)، واضغط قائمة ⋮ في الأعلى، واختر \"السماح بالإعدادات المحظورة\" (Allow restricted settings). ثم عد إلى وقفة وامنح إذن الوصول إلى بيانات الاستخدام كالمعتاد. التطبيقات المثبّتة من متجر مثل F-Droid أو Google Play لا تمر بهذه الخطوة.</string>
+    <string name="faq_q8">لا يظهر شيء على هاتف Xiaomi أو Redmi أو POCO</string>
+    <string name="faq_a8">في MIUI وHyperOS، أي واجهتَي Xiaomi لأندرويد، يحجب النظام شاشة القراءة افتراضيًا حتى مع منح كل أذونات أندرويد. افتح الإعدادات ← التطبيقات ← إدارة التطبيقات ← وقفة ← أذونات أخرى، وفعّل \"فتح نوافذ جديدة أثناء العمل في الخلفية\" (Open new windows while running in the background). تسمّيه بعض الإصدارات \"عرض النوافذ المنبثقة\" (Display pop-up windows).\n\nالأمر يتبع نظام التشغيل لا العلامة التجارية: هاتف Xiaomi يعمل بـ LineageOS أو نظام آخر قريب من أندرويد الأصلي لا يحتاج إلى ذلك أبدًا، وبعض هواتف MIUI وHyperOS تعمل جيدًا من دونه. إن كان هاتفك يعمل فاتركه كما هو.</string>
+    <string name="faq_a8_image_caption">شاشة \"أذونات أخرى\" لوقفة على Xiaomi. الصف المحاط بدائرة هو الذي يجب تفعيله.</string>
+
+    <!-- Go to Ayah -->
+    <string name="goto_surah_title">السور والآيات</string>
+    <string name="goto_surah_hint">اختر سورة، ثم انتقل إلى آية. يعمل ذلك سواء كانت الآية مقروءة أم لا، ويبقى موضعك في الوضع المرتّب أو العشوائي كما هو.</string>
+    <string name="goto_search_hint">ابحث عن سورة</string>
+    <string name="goto_no_results">لم يُعثر على سورة</string>
+    <string name="goto_ayah_field_placeholder">رقم الآية</string>
+    <string name="goto_ayah_go">انتقال</string>
+    <string name="goto_ayah_first">الآية الأولى</string>
+    <string name="goto_ayah_continue">متابعة</string>
+    <string name="goto_ayah_range_fmt">أدخل رقمًا لا يتجاوز %1$s</string>
+    <string name="goto_ayah_progress_fmt">%1$s / %2$s</string>
+    <string name="cd_goto_header">السور والآيات</string>
+
+    <!-- Feature tour -->
+    <string name="tour_skip">تخطٍّ</string>
+    <string name="tour_next">التالي</string>
+    <string name="tour_finish">إنهاء</string>
+    <string name="tour_p5_title">أنت جاهز!</string>
+    <string name="tour_back">رجوع</string>
+    <string name="tour_task_done">تم!</string>
+    <string name="tour_t_mark_title">علّم الآية كمقروءة</string>
+    <string name="tour_t_mark_body">اضغط مرتين في أي مكان على الآية، أو اضغط زر \"قرأتها\". تظهر علامة صح عند الحفظ.</string>
+    <string name="tour_t_move_title">التنقّل بين الآيات</string>
+    <string name="tour_t_move_body">اسحب الآية يسارًا أو يمينًا للتبديل بين الآيات (ويمكنك أيضًا الضغط على السهمين حول زر \"قرأتها\").</string>
+    <string name="tour_t_trans_title">تبديل الترجمات</string>
+    <string name="tour_t_trans_body">اضغط على نص الترجمة لإظهار السهمين، ثم اضغط عليهما للتبديل بين الترجمات.</string>
+    <string name="tour_t_trans_none">لديك ترجمة واحدة منزّلة فقط.</string>
+    <string name="tour_t_trans_disabled">الترجمة متوقفة.</string>
+    <string name="tour_t_trans_disabled_cta">اختر لغة لتفعيل الترجمات</string>
+    <string name="tour_set_title">اجعل القراءة على طريقتك</string>
+    <string name="tour_set_hint">كلها في الإعدادات ← القراءة والعرض</string>
+    <string name="tour_r_mode_t">الوضع</string>
+    <string name="tour_r_mode_d">آيات بالترتيب أو عشوائية</string>
+    <string name="tour_r_script_t">الرسم والخط</string>
+    <string name="tour_r_script_d">الرسم الهندي الباكستاني أو العثماني</string>
+    <string name="tour_r_size_t">أحجام النص</string>
+    <string name="tour_r_size_d">أحجام منفصلة للعربية والنطق والترجمة</string>
+    <string name="tour_r_trans_t">الترجمات</string>
+    <string name="tour_r_trans_d">نزّل مزيدًا من الترجمات</string>
+    <string name="tour_flow_title">كيف يعمل وقفة</string>
+    <string name="tour_flow_hint">تتكرر هذه الخطوات في كل مرة تفتح فيها تطبيقًا.</string>
+    <string name="tour_f1">تفتح أحد تطبيقاتك المختارة</string>
+    <string name="tour_f2">يعرض وقفة آيةً أولًا</string>
+    <string name="tour_f3">اقرأها، أو تابع دون قراءة</string>
+    <string name="tour_f4">لا حجب ولا حدود</string>
+    <string name="tour_f5">في الفتح التالي ← الآية التالية غير المقروءة</string>
+    <string name="tour_t_trans_none_cta">نزّل ترجمة أو أكثر</string>
+    <string name="tour_p5_body">تريد معرفة المزيد أو لديك أسئلة أخرى؟ اطّلع على الأسئلة الشائعة وحل المشكلات في الإعدادات ← المزيد.</string>
+    <string name="tour_t_trans_none_suffix">للتبديل.</string>
+    <string name="tour_t_goto_title">انتقل إلى أي آية</string>
+    <string name="tour_t_goto_body">اضغط على اسم السورة أعلى بطاقة القراءة لفتح السور والآيات.</string>
+</resources>

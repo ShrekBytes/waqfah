@@ -56,7 +56,7 @@ already have — one ayah at a time, without asking you to build a new routine.
 **Look and feel**
 
 - Seven themes, five accent colours — every theme but Stone takes the picker.
-- English or Bengali interface, or follow the system language.
+- English, Bengali or Arabic interface, or follow the system language.
 
 <p align="center">
   <img src="docs/img/reading-light.png" width="16%" alt="The reading screen in the Light theme: warm off-white paper with a sage accent, pronunciation and an English translation under the ayah">

@@ -71,6 +71,7 @@ fun GratitudeScreen(onBack: () -> Unit) {
                         direction = ChevronDirection.RIGHT,
                         tint = colors.inkSoft,
                         modifier = Modifier.size(14.dp).rotate(-45f),
+                        mirrorInRtl = false,
                     )
                 }
             }
@@ -131,6 +132,7 @@ private fun SourceCredit(title: String, subtitle: String, url: String) {
             direction = ChevronDirection.RIGHT,
             tint = colors.inkSoft,
             modifier = Modifier.size(14.dp).rotate(-45f),
+            mirrorInRtl = false,
         )
     }
 }

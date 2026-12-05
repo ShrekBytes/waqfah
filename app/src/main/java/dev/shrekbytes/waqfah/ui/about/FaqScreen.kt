@@ -35,6 +35,7 @@ import dev.shrekbytes.waqfah.R
 import dev.shrekbytes.waqfah.ui.components.ChevronDirection
 import dev.shrekbytes.waqfah.ui.components.ChevronIcon
 import dev.shrekbytes.waqfah.ui.components.SettingsScaffold
+import dev.shrekbytes.waqfah.ui.components.chevronDownTurn
 import dev.shrekbytes.waqfah.ui.components.rowHighlight
 import dev.shrekbytes.waqfah.ui.theme.WaqfahTheme
 
@@ -158,7 +159,7 @@ private fun ExpandableRow(item: FaqItem) {
             ChevronIcon(
                 direction = ChevronDirection.RIGHT,
                 tint = if (expanded) colors.accent else colors.inkSoft,
-                modifier = Modifier.padding(start = 4.dp).size(14.dp).rotate(if (expanded) 90f else 0f),
+                modifier = Modifier.padding(start = 4.dp).size(14.dp).rotate(if (expanded) chevronDownTurn() else 0f),
             )
         }
         // animateContentSize rather than AnimatedVisibility: the latter measures

@@ -7,11 +7,11 @@ import org.junit.Test
 import org.w3c.dom.Element
 
 /**
- * Enforces string parity between the default and Bengali resource files — the
- * rule in AGENTS.md that every user-visible string in `values/strings.xml` is
- * mirrored in `values-bn/strings.xml`. A resource added to one file without
- * the other fails the build here instead of surfacing as untranslated UI at
- * runtime.
+ * Enforces string parity between the default resource file and each
+ * translation — the rule in AGENTS.md that every user-visible string in
+ * `values/strings.xml` is mirrored in `values-bn/strings.xml` and
+ * `values-ar/strings.xml`. A resource added to one file without the others
+ * fails the build here instead of surfacing as untranslated UI at runtime.
  *
  * A resource may be excluded from translation with `translatable="false"`,
  * which removes it from the parity requirement in both directions.
@@ -19,21 +19,26 @@ import org.w3c.dom.Element
 class StringsParityTest {
 
     @Test
-    fun `values-bn mirrors every string in values`() {
-        val default = parse("values/strings.xml")
-        val bengali = parse("values-bn/strings.xml")
+    fun `values-bn mirrors every string in values`() = assertMirrors("bn")
 
-        val missingInBengali = default.keys - bengali.keys
-        val missingInDefault = bengali.keys - default.keys
+    @Test
+    fun `values-ar mirrors every string in values`() = assertMirrors("ar")
+
+    private fun assertMirrors(language: String) {
+        val default = parse("values/strings.xml")
+        val translated = parse("values-$language/strings.xml")
+
+        val missingInTranslation = default.keys - translated.keys
+        val missingInDefault = translated.keys - default.keys
 
         assertEquals(
-            "strings added to values/strings.xml but missing in values-bn/: " +
-                missingInBengali.sorted().joinToString(),
+            "strings added to values/strings.xml but missing in values-$language/: " +
+                missingInTranslation.sorted().joinToString(),
             emptySet<String>(),
-            missingInBengali,
+            missingInTranslation,
         )
         assertEquals(
-            "strings in values-bn/strings.xml without an entry in values/: " +
+            "strings in values-$language/strings.xml without an entry in values/: " +
                 missingInDefault.sorted().joinToString(),
             emptySet<String>(),
             missingInDefault,

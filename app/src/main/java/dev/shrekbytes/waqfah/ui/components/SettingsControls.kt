@@ -57,6 +57,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -66,6 +67,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.shrekbytes.waqfah.R
@@ -94,13 +96,22 @@ fun WaqfahPrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = 
 enum class ChevronDirection { LEFT, RIGHT }
 
 // Thin two-segment chevron matching the app's icon style, where Material's
-// filled arrow glyphs are visibly heavier.
+// filled arrow glyphs are visibly heavier. LEFT and RIGHT are read in the
+// layout's direction, so a "forward" RIGHT points left in an RTL interface.
+// Pass mirrorInRtl = false where the glyph is rotated to point up or down.
 @Composable
-fun ChevronIcon(direction: ChevronDirection, tint: Color, modifier: Modifier = Modifier) {
+fun ChevronIcon(
+    direction: ChevronDirection,
+    tint: Color,
+    modifier: Modifier = Modifier,
+    mirrorInRtl: Boolean = true,
+) {
+    val flip = mirrorInRtl && LocalLayoutDirection.current == LayoutDirection.Rtl
+    val pointsLeft = (direction == ChevronDirection.LEFT) != flip
     Canvas(modifier) {
         val s = size.minDimension / 18f
         val path = Path().apply {
-            if (direction == ChevronDirection.LEFT) {
+            if (pointsLeft) {
                 moveTo(11f * s, 4f * s)
                 lineTo(6f * s, 9f * s)
                 lineTo(11f * s, 14f * s)
@@ -113,6 +124,12 @@ fun ChevronIcon(direction: ChevronDirection, tint: Color, modifier: Modifier = M
         drawPath(path, color = tint, style = Stroke(width = 1.8.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
     }
 }
+
+// The turn that makes a RIGHT chevron point down. ChevronIcon mirrors in RTL,
+// so the same "down" needs the opposite turn there.
+@Composable
+fun chevronDownTurn(): Float =
+    if (LocalLayoutDirection.current == LayoutDirection.Rtl) -90f else 90f
 
 // Bookmark ribbon for the reading card's save toggle: outlined = not in the
 // collection, filled = in it. Drawn rather than taken from Material, which
@@ -305,6 +322,7 @@ fun SettingsNavRow(title: String, subtitle: String, onClick: () -> Unit, externa
                 direction = ChevronDirection.RIGHT,
                 tint = colors.inkSoft,
                 modifier = Modifier.size(14.dp).rotate(-45f),
+                mirrorInRtl = false,
             )
         } else {
             ChevronIcon(direction = ChevronDirection.RIGHT, tint = colors.inkSoft, modifier = Modifier.size(14.dp))

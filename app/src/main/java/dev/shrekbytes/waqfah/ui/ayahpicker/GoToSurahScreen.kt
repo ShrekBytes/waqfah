@@ -65,6 +65,7 @@ import dev.shrekbytes.waqfah.ui.components.ChevronIcon
 import dev.shrekbytes.waqfah.ui.components.EmptyListNote
 import dev.shrekbytes.waqfah.ui.components.WaqfahBackButton
 import dev.shrekbytes.waqfah.ui.components.WaqfahSearchField
+import dev.shrekbytes.waqfah.ui.components.chevronDownTurn
 import dev.shrekbytes.waqfah.ui.components.skeletonPulseAlpha
 import dev.shrekbytes.waqfah.ui.reading.ReadingViewModel
 import dev.shrekbytes.waqfah.ui.reading.ayahWord
@@ -179,12 +180,14 @@ fun GoToSurahScreen(
                                     Column(Modifier.weight(1f)) {
                                         CompositionLocalProvider(LocalLayoutDirection provides if (lang == NameDisplayLanguage.ARABIC) LayoutDirection.Rtl else LayoutDirection.Ltr) {
                                             Text(surahDisplayName(row.surah, lang), color = colors.ink, fontSize = 14.5.sp, fontWeight = FontWeight.Medium)
+                                            // The count is in the name's language too ("7 ayat"),
+                                            // so it shares the name's direction.
+                                            Text(
+                                                "${localizeDigits(total, lang)} ${ayahWord(lang)}",
+                                                color = colors.inkMuted,
+                                                fontSize = 12.sp,
+                                            )
                                         }
-                                        Text(
-                                            "${localizeDigits(total, lang)} ${ayahWord(lang)}",
-                                            color = colors.inkMuted,
-                                            fontSize = 12.sp,
-                                        )
                                     }
                                     Text(
                                         stringResource(R.string.goto_ayah_progress_fmt, localizeDigits(row.readCount, lang), localizeDigits(total, lang)),
@@ -203,7 +206,7 @@ fun GoToSurahScreen(
                                             modifier = Modifier
                                                 .size(12.dp)
                                                 .then(
-                                                    if (isExpanded) Modifier.rotate(90f) else Modifier
+                                                    if (isExpanded) Modifier.rotate(chevronDownTurn()) else Modifier
                                                 ),
                                         )
                                     }

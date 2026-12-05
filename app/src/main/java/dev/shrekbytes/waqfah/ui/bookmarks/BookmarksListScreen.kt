@@ -56,6 +56,7 @@ import dev.shrekbytes.waqfah.ui.components.BookmarkEmptyState
 import dev.shrekbytes.waqfah.ui.components.ChevronDirection
 import dev.shrekbytes.waqfah.ui.components.ChevronIcon
 import dev.shrekbytes.waqfah.ui.components.WaqfahBackButton
+import dev.shrekbytes.waqfah.ui.components.chevronDownTurn
 import dev.shrekbytes.waqfah.ui.components.rowHighlight
 import dev.shrekbytes.waqfah.ui.components.skeletonPulseAlpha
 import dev.shrekbytes.waqfah.ui.reading.BookmarksViewModel
@@ -223,8 +224,8 @@ private fun SurahRowHeader(
                 modifier = Modifier.width(30.dp),
             )
             Column(Modifier.weight(1f)) {
-                // The surah name follows the reader's name language, and an
-                // Arabic name reads right-to-left.
+                // The surah name and its ayah count follow the reader's name
+                // language, and an Arabic name reads right-to-left.
                 CompositionLocalProvider(
                     LocalLayoutDirection provides if (lang == NameDisplayLanguage.ARABIC) LayoutDirection.Rtl else LayoutDirection.Ltr,
                 ) {
@@ -234,12 +235,12 @@ private fun SurahRowHeader(
                         fontSize = 14.5.sp,
                         fontWeight = FontWeight.Medium,
                     )
+                    Text(
+                        "${localizeDigits(row.surah.ayahCount, lang)} ${ayahWord(lang)}",
+                        color = colors.inkMuted,
+                        fontSize = 12.sp,
+                    )
                 }
-                Text(
-                    "${localizeDigits(row.surah.ayahCount, lang)} ${ayahWord(lang)}",
-                    color = colors.inkMuted,
-                    fontSize = 12.sp,
-                )
             }
             Text(
                 stringResource(R.string.bookmarks_saved_count_fmt, localizeDigits(row.savedCount, lang)),
@@ -254,7 +255,7 @@ private fun SurahRowHeader(
                     tint = colors.inkSoft,
                     modifier = Modifier
                         .size(12.dp)
-                        .then(if (isExpanded) Modifier.rotate(90f) else Modifier),
+                        .then(if (isExpanded) Modifier.rotate(chevronDownTurn()) else Modifier),
                 )
             }
         }

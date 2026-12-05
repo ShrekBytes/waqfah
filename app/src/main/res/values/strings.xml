@@ -45,6 +45,7 @@
     <string name="aid_none">None</string>
     <string name="aid_english">English</string>
     <string name="aid_bengali">Bengali</string>
+    <string name="lang_arabic">Arabic</string>
 
     <!-- Permissions -->
     <string name="perm_usage_name">Usage access</string>
