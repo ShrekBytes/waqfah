@@ -188,7 +188,7 @@
     <string name="switch_to_sequential_mode">Switch to Sequential Mode</string>
     <string name="reset_dialog_title">Reset progress?</string>
     <string name="reset_dialog_body">This will clear every ayah marked as read and restart from the beginning.</string>
-    <string name="reset_mode_note"> Reading mode will also switch.</string>
+    <string name="reset_mode_note">" Reading mode will also switch."</string>
 
     <!-- Bookmarks -->
     <string name="bookmarks_empty_title">No bookmarks yet</string>

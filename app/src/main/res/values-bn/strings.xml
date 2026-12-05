@@ -188,7 +188,7 @@
     <string name="switch_to_sequential_mode">ধারাবাহিক মোড চালু করুন</string>
     <string name="reset_dialog_title">অগ্রগতি রিসেট করতে চান?</string>
     <string name="reset_dialog_body">এটি আপনার পঠিত হিসেবে চিহ্নিত সকল আয়াত মুছে ফেলবে এবং আবার প্রথম থেকে শুরু হবে।</string>
-    <string name="reset_mode_note"> তিলাওয়াতের মোডও পরিবর্তিত হবে।</string>
+    <string name="reset_mode_note">" তিলাওয়াতের মোডও পরিবর্তিত হবে।"</string>
 
     <!-- Bookmarks -->
     <string name="bookmarks_empty_title">এখনও কোনো বুকমার্ক নেই</string>

@@ -15,8 +15,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
@@ -34,6 +34,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -149,9 +150,12 @@ fun WaqfahTabBar(
             if (measured) {
                 Box(
                     Modifier
+                        // Absolute alignment and offset: the measured centres are
+                        // physical, so they must not mirror in right-to-left.
+                        .align(AbsoluteAlignment.TopLeft)
                         // Layout-phase read, so the pill animates without a
                         // recomposition per frame.
-                        .offset {
+                        .absoluteOffset {
                             IntOffset(
                                 ((if (pillPlaced) pillX.value else targetX) - pillHalfWidthPx).roundToInt(),
                                 pillTopPx.roundToInt(),

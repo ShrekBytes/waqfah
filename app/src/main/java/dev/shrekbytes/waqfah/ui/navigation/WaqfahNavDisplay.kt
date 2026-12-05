@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
@@ -76,17 +78,20 @@ fun WaqfahNavDisplay(startDestination: WaqfahDestination) {
     fun openTranslationSection() =
         push(ReadingDisplaySettings(scrollToSection = ReadingDisplaySettings.SECTION_TRANSLATION))
 
+    // Slide offsets are physical, so "forward" flips in a right-to-left layout.
+    val slideSign = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1
+
     NavDisplay(
         backStack = backStack,
         onBack = { backStack.removeLastOrNull() },
         transitionSpec = {
-            slideInHorizontally { it } togetherWith slideOutHorizontally { -it }
+            slideInHorizontally { it * slideSign } togetherWith slideOutHorizontally { -it * slideSign }
         },
         popTransitionSpec = {
-            slideInHorizontally { -it } togetherWith slideOutHorizontally { it }
+            slideInHorizontally { -it * slideSign } togetherWith slideOutHorizontally { it * slideSign }
         },
         predictivePopTransitionSpec = {
-            slideInHorizontally { -it } togetherWith slideOutHorizontally { it }
+            slideInHorizontally { -it * slideSign } togetherWith slideOutHorizontally { it * slideSign }
         },
         entryProvider = entryProvider {
             entry<Welcome> {

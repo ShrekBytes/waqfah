@@ -20,6 +20,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.material3.Surface
@@ -94,6 +96,9 @@ fun MainScreen(
 
     BackHandler(enabled = selectedTab != WaqfahTab.HOME) { selectedTab = WaqfahTab.HOME }
 
+    // Slide offsets are physical; this flips them with the mirrored tab order.
+    val slideSign = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1
+
     Surface(modifier = Modifier.fillMaxSize(), color = colors.background, contentColor = colors.ink) {
         Box(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize()) {
@@ -108,18 +113,19 @@ fun MainScreen(
                             // motion — not the near-identical content — carries the
                             // change. Direction follows tab order: moving to the
                             // higher index (Home -> Bookmarks) travels leftward,
-                            // matching the pill travelling right.
+                            // matching the pill travelling right. Both mirror in
+                            // a right-to-left layout.
                             val forward = targetState.ordinal > initialState.ordinal
                             val enterFrom = if (forward) 1f else -1f
                             val exitTo = if (forward) -1f else 1f
                             (
                                 slideInHorizontally(
                                     animationSpec = tween(300, easing = FastOutSlowInEasing),
-                                ) { (it * PARALLAX_FRACTION * enterFrom).toInt() } + fadeIn(tween(300))
+                                ) { (it * PARALLAX_FRACTION * enterFrom * slideSign).toInt() } + fadeIn(tween(300))
                                 ).togetherWith(
                                 slideOutHorizontally(
                                     animationSpec = tween(300, easing = FastOutSlowInEasing),
-                                ) { (it * PARALLAX_FRACTION * exitTo).toInt() } + fadeOut(tween(300)),
+                                ) { (it * PARALLAX_FRACTION * exitTo * slideSign).toInt() } + fadeOut(tween(300)),
                             )
                         } else {
                             (fadeIn(tween(220)) + scaleIn(initialScale = 0.97f, animationSpec = tween(220)))
