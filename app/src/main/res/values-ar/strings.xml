@@ -79,7 +79,7 @@
     <string name="apps_title">التطبيقات</string>
     <string name="apps_subtitle">يظهر وقفة قبل أن تُفتح هذه التطبيقات.</string>
     <string name="cooldown_field">الانتظار قبل الظهور مجددًا</string>
-    <string name="cooldown_value">%1$d دقيقة</string>
+    <string name="cooldown_value">%1$d د</string>
     <string name="cooldown_off">متوقف</string>
     <string name="cooldown_explanation">يُطبَّق لكل تطبيق على حدة: بعد أن يظهر وقفة لتطبيق مثل إنستغرام، لن يظهر له مجددًا حتى تنتهي مدة الانتظار. عند إيقافه يظهر وقفة في كل فتح جديد، لكن العودة السريعة إلى تطبيق حديث تبقى هادئة.</string>
     <plurals name="selected_count">
@@ -192,7 +192,7 @@
     <string name="switch_to_sequential_mode">التبديل إلى الوضع المرتّب</string>
     <string name="reset_dialog_title">إعادة ضبط التقدّم؟</string>
     <string name="reset_dialog_body">سيُمسح تعليم كل آية مقروءة، وتبدأ القراءة من جديد.</string>
-    <string name="reset_mode_note"> وسيتغيّر وضع القراءة أيضًا.</string>
+    <string name="reset_mode_note">" وسيتغيّر وضع القراءة أيضًا."</string>
 
     <!-- Bookmarks -->
     <string name="bookmarks_empty_title">لا محفوظات بعد</string>

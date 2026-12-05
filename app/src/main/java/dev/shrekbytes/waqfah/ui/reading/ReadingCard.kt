@@ -31,12 +31,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -50,6 +50,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -87,6 +88,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
@@ -247,6 +249,13 @@ fun ReadingCard(
     val colors = WaqfahTheme.colors
     val scope = rememberCoroutineScope { gestureExceptionHandler }
 
+    // Ayah navigation follows the interface's reading direction: the next ayah
+    // is reached by dragging left in a left-to-right interface and right in a
+    // right-to-left one. This is the x sign of that drag. Read here, outside the
+    // header and action row, which override the layout direction for themselves.
+    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val nextSign = if (isRtl) 1f else -1f
+
     // Follows the finger 1:1 while dragging; springs back to 0 under threshold,
     // animates to a full page width past it.
     val dragOffset = remember { Animatable(0f) }
@@ -367,7 +376,15 @@ fun ReadingCard(
                         ) {
                             Text(state.surahName, color = colors.ink, fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold)
                             Spacer(Modifier.height(2.5.dp))
-                            Text(secondaryLabel, color = colors.inkMuted, fontSize = 12.sp)
+                            // Direction from the text itself: the saved count is an
+                            // interface-language string inside a block laid out in
+                            // the surah-name language's direction.
+                            Text(
+                                secondaryLabel,
+                                color = colors.inkMuted,
+                                fontSize = 12.sp,
+                                style = LocalTextStyle.current.copy(textDirection = TextDirection.Content),
+                            )
                         }
                         // The block holds the card's centre axis because its
                         // padding is symmetric, and both cues ride inside that
@@ -398,7 +415,7 @@ fun ReadingCard(
                                 tint = colors.ink,
                                 modifier = Modifier
                                     .align(AbsoluteAlignment.CenterLeft)
-                                    .offset(x = HEADER_MARK_INSET)
+                                    .absoluteOffset(x = HEADER_MARK_INSET)
                                     .size(HEADER_MARK_SIZE),
                             )
                         }
@@ -406,7 +423,7 @@ fun ReadingCard(
                             Box(
                                 Modifier
                                     .align(AbsoluteAlignment.CenterRight)
-                                    .offset(x = -HEADER_CHEVRON_INSET)
+                                    .absoluteOffset(x = -HEADER_CHEVRON_INSET)
                                     .size(HEADER_CHEVRON_CHIP_SIZE)
                                     .clip(RoundedCornerShape(8.dp))
                                     .background(colors.accentSoft),
@@ -434,24 +451,25 @@ fun ReadingCard(
                     Modifier
                         .weight(1f)
                         .fillMaxWidth()
-                        // Horizontal-only dragging: swipe left -> next ayah, same
-                        // direction convention as carousels/stories. Kept separate
+                        // Horizontal-only dragging: swipe towards nextSign -> next
+                        // ayah, the page-turn of the interface's language. Kept separate
                         // from the double-tap detector because merging both into one
                         // block made touches occasionally not register.
-                        .pointerInput(Unit) {
+                        .pointerInput(nextSign) {
                             detectHorizontalDragGestures(
                                 onDragEnd = {
                                     // Read here, not at block-install time, so the value
                                     // stays correct after rotation/config changes.
                                     val pageWidthPx = size.width.toFloat()
                                     val commitThresholdPx = COMMIT_THRESHOLD_DISTANCE.toPx()
-                                    val finalDrag = dragOffset.value
+                                    // Positive towards the next ayah.
+                                    val forwardDrag = dragOffset.value * nextSign
                                     scope.launch {
                                         when {
-                                            finalDrag <= -commitThresholdPx && latestState.value.nextPreview != null ->
-                                                slideAndSwap(-size.width.toFloat()) { latestOnNext.value() }
-                                            finalDrag >= commitThresholdPx && latestState.value.previousPreview != null ->
-                                                slideAndSwap(pageWidthPx) { latestOnPrevious.value() }
+                                            forwardDrag >= commitThresholdPx && latestState.value.nextPreview != null ->
+                                                slideAndSwap(nextSign * pageWidthPx) { latestOnNext.value() }
+                                            forwardDrag <= -commitThresholdPx && latestState.value.previousPreview != null ->
+                                                slideAndSwap(-nextSign * pageWidthPx) { latestOnPrevious.value() }
                                             else -> dragOffset.animateTo(0f, CANCEL_SPRING)
                                         }
                                     }
@@ -516,17 +534,17 @@ fun ReadingCard(
                     LaunchedEffect(state.pendingAutoAdvance) {
                         if (!state.pendingAutoAdvance) return@LaunchedEffect
                         delay(AUTO_NEXT_HOLD_MS)
-                        if (latestState.value.pendingAutoAdvance) slideAndSwap(-pageWidthPx) { latestOnNext.value() }
+                        if (latestState.value.pendingAutoAdvance) slideAndSwap(nextSign * pageWidthPx) { latestOnNext.value() }
                     }
 
                     // Peek pages sit just off-screen and slide in alongside the
                     // current ayah as dragOffset moves. A null preview just means
                     // that edge has nothing to reveal.
                     state.previousPreview?.let { preview ->
-                        AyahPeekPage(preview = preview, minHeight = maxHeight, offsetPx = { -pageWidthPx + dragOffset.value })
+                        AyahPeekPage(preview = preview, minHeight = maxHeight, offsetPx = { nextSign * pageWidthPx + dragOffset.value })
                     }
                     state.nextPreview?.let { preview ->
-                        AyahPeekPage(preview = preview, minHeight = maxHeight, offsetPx = { pageWidthPx + dragOffset.value })
+                        AyahPeekPage(preview = preview, minHeight = maxHeight, offsetPx = { -nextSign * pageWidthPx + dragOffset.value })
                     }
 
                     // Keyed per ayah so this whole subtree — including scroll position
@@ -650,9 +668,10 @@ fun ReadingCard(
                 // bottom chrome the host draws — the tab bar's own 6dp, the
                 // interstitial's button block — at 24dp on every surface.
                 // Laid out left to right in every interface language: the
-                // long-press halves and the swipe are physical (left half
-                // shares, right half saves, swipe left for next), so the
-                // buttons stay on the same physical sides as their gestures.
+                // long-press halves are physical (left half shares, right half
+                // saves), so those two buttons stay on the same sides as their
+                // gestures. The arrows alone trade places in right-to-left, to
+                // match the swipe: next is on the side the reading goes towards.
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                     Row(
                         Modifier.fillMaxWidth().padding(top = 2.dp, bottom = 18.dp),
@@ -666,7 +685,11 @@ fun ReadingCard(
                                     Spacer(Modifier.width(10.dp))
                                 }
                                 if (controls.showPrevNextArrows) {
-                                    RemArrow(direction = ChevronDirection.LEFT, onClick = onPrevious, contentDescription = stringResource(R.string.cd_prev_ayah))
+                                    RemArrow(
+                                        direction = ChevronDirection.LEFT,
+                                        onClick = if (isRtl) onNext else onPrevious,
+                                        contentDescription = stringResource(if (isRtl) R.string.cd_next_ayah else R.string.cd_prev_ayah),
+                                    )
                                 }
                             }
                         }
@@ -681,7 +704,11 @@ fun ReadingCard(
                         Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 if (controls.showPrevNextArrows) {
-                                    RemArrow(direction = ChevronDirection.RIGHT, onClick = onNext, contentDescription = stringResource(R.string.cd_next_ayah))
+                                    RemArrow(
+                                        direction = ChevronDirection.RIGHT,
+                                        onClick = if (isRtl) onPrevious else onNext,
+                                        contentDescription = stringResource(if (isRtl) R.string.cd_prev_ayah else R.string.cd_next_ayah),
+                                    )
                                 }
                                 // The save control, outermost on the right (see CONTEXT.md).
                                 if (onToggleBookmark != null && controls.showBookmarkToggle) {
@@ -831,7 +858,9 @@ private fun AyahPage(
             .heightIn(min = minHeight)
             // Layout-phase read: dragging updates position/redraw only,
             // no recomposition per frame.
-            .offset { IntOffset(offsetPx().roundToInt(), 0) }
+            // Absolute, because the drag it follows is physical: a plain offset
+            // mirrors x in a right-to-left layout and runs against the finger.
+            .absoluteOffset { IntOffset(offsetPx().roundToInt(), 0) }
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 14.dp),
         verticalArrangement = Arrangement.Center,
