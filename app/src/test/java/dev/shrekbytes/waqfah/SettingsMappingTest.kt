@@ -3,7 +3,6 @@ package dev.shrekbytes.waqfah
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.edit
 import dev.shrekbytes.waqfah.data.local.prefs.SettingsKeys
-import dev.shrekbytes.waqfah.data.model.AppLanguage
 import dev.shrekbytes.waqfah.data.model.ArabicFont
 import dev.shrekbytes.waqfah.data.model.ArabicScript
 import dev.shrekbytes.waqfah.data.model.AidLanguage
@@ -42,24 +41,15 @@ class SettingsMappingTest {
         val store = newStore()
         store.edit {
             it[SettingsKeys.THEME] = "NO_SUCH_THEME"
-            it[SettingsKeys.APP_LANGUAGE] = "KLINGON"
             it[SettingsKeys.READING_MODE] = "SHUFFLE"
             it[SettingsKeys.ARABIC_FONT] = "WINGDINGS"
             it[SettingsKeys.PRONUNCIATION] = "LATIN"
         }
         val prefs = store.data.first().toUserPreferences()
         assertEquals(AppTheme.SYSTEM, prefs.theme)
-        assertEquals(AppLanguage.SYSTEM, prefs.appLanguage)
         assertEquals(ReadingMode.SEQUENTIAL, prefs.readingMode)
         assertEquals(ArabicFont.DIGITAL_KHATT_INDOPAK, prefs.arabicFont)
         assertEquals(AidLanguage.ENGLISH, prefs.pronunciation)
-    }
-
-    @Test
-    fun storedArabicAppLanguage_readsBackAsArabic() = runBlocking {
-        val store = newStore()
-        store.edit { it[SettingsKeys.APP_LANGUAGE] = AppLanguage.ARABIC.name }
-        assertEquals(AppLanguage.ARABIC, store.data.first().toUserPreferences().appLanguage)
     }
 
     @Test

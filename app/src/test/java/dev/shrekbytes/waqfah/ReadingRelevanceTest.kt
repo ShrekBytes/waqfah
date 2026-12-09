@@ -1,7 +1,6 @@
 package dev.shrekbytes.waqfah
 
 import dev.shrekbytes.waqfah.data.model.AidLanguage
-import dev.shrekbytes.waqfah.data.model.AppLanguage
 import dev.shrekbytes.waqfah.data.model.ArabicFont
 import dev.shrekbytes.waqfah.data.model.ArabicScript
 import dev.shrekbytes.waqfah.data.model.NameDisplayLanguage
@@ -51,7 +50,6 @@ class ReadingRelevanceTest {
         assertEquals(sig(), sig { it.copy(accentColor = AccentColor.CLAY) })
         assertEquals(sig(), sig { it.copy(cooldownMinutes = 45) })
         assertEquals(sig(), sig { it.copy(appActive = false) })
-        assertEquals(sig(), sig { it.copy(appLanguage = AppLanguage.BENGALI) })
         assertEquals(sig(), sig { it.copy(hasCompletedOnboarding = true) })
         // autoNextOnMark gates the mark-read action only — what the card
         // renders never changes with it, so toggling it must not re-render.

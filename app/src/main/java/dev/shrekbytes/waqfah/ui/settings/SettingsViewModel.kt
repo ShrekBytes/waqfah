@@ -29,7 +29,6 @@ data class SettingsUiState(
     val isActive: Boolean = true,
     val theme: AppTheme = AppTheme.SYSTEM,
     val accentColor: AccentColor = AccentColor.SAGE,
-    val appLanguage: AppLanguage = AppLanguage.SYSTEM,
     val showAccentPicker: Boolean = true,
     val readCount: Int = 0,
     val totalCount: Int = 0,
@@ -58,7 +57,6 @@ class SettingsViewModel @Inject constructor(
             isActive = prefs.appActive,
             theme = prefs.theme,
             accentColor = prefs.accentColor,
-            appLanguage = prefs.appLanguage,
             showAccentPicker = prefs.theme.hasAccentPicker,
             readCount = readCount,
             totalCount = total,
@@ -90,18 +88,19 @@ class SettingsViewModel @Inject constructor(
     fun setTheme(theme: AppTheme) = viewModelScope.launch { settingsRepository.setTheme(theme) }
     fun setAccentColor(color: AccentColor) = viewModelScope.launch { settingsRepository.setAccentColor(color) }
 
-    // Persists the UI mirror, then hands the choice to AppCompatDelegate, which
-    // applies it to every activity, persists it itself (autoStoreLocales), and
-    // recreates the running activities — no manual recreate() needed.
-    fun setAppLanguage(language: AppLanguage) = viewModelScope.launch {
-        settingsRepository.setAppLanguage(language)
-        val locales = when (language) {
-            AppLanguage.SYSTEM -> LocaleListCompat.getEmptyLocaleList()
-            AppLanguage.ENGLISH -> LocaleListCompat.forLanguageTags("en")
-            AppLanguage.BENGALI -> LocaleListCompat.forLanguageTags("bn")
-            AppLanguage.ARABIC -> LocaleListCompat.forLanguageTags("ar")
-        }
-        AppCompatDelegate.setApplicationLocales(locales)
+    // AppCompatDelegate's per-app locale is the only record of the app
+    // language — read it back rather than keeping a copy that can drift.
+    fun currentAppLanguage(): AppLanguage =
+        AppLanguage.fromLanguage(AppCompatDelegate.getApplicationLocales()[0]?.language)
+
+    // Applied immediately, nothing awaited first. AppCompatDelegate persists
+    // the choice itself (the system on Android 13+, autoStoreLocales below)
+    // and applies it to every activity; MainActivity takes the change in
+    // place (configChanges in the manifest) instead of being recreated.
+    fun setAppLanguage(language: AppLanguage) {
+        AppCompatDelegate.setApplicationLocales(
+            language.languageTag?.let(LocaleListCompat::forLanguageTags) ?: LocaleListCompat.getEmptyLocaleList(),
+        )
     }
 
     fun resetProgress() = viewModelScope.launch {

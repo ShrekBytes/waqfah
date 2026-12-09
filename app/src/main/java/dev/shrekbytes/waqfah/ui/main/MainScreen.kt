@@ -89,7 +89,7 @@ fun MainScreen(
 
     // rememberSaveable survives Navigation3 disposing/recomposing this screen
     // when a settings sub-screen is pushed over it — and also restores the tab
-    // across activity recreation (e.g. a per-app locale switch).
+    // across activity recreation (e.g. rotation).
     var selectedTab by rememberSaveable { mutableStateOf(initialTab) }
 
     val colors = WaqfahTheme.colors
