@@ -45,7 +45,6 @@
     <string name="aid_none">بدون</string>
     <string name="aid_english">الإنجليزية</string>
     <string name="aid_bengali">البنغالية</string>
-    <string name="lang_arabic">العربية</string>
 
     <!-- Permissions -->
     <string name="perm_usage_name">الوصول إلى بيانات الاستخدام</string>

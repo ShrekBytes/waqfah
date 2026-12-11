@@ -137,9 +137,9 @@ fun SettingsScreen(
         ChipGroup(
             options = listOf(
                 AppLanguage.SYSTEM to stringResource(R.string.lang_system),
-                AppLanguage.ENGLISH to stringResource(R.string.aid_english),
-                AppLanguage.BENGALI to stringResource(R.string.aid_bengali),
-                AppLanguage.ARABIC to stringResource(R.string.lang_arabic),
+                AppLanguage.ENGLISH to stringResource(R.string.lang_native_english),
+                AppLanguage.BENGALI to stringResource(R.string.lang_native_bengali),
+                AppLanguage.ARABIC to stringResource(R.string.lang_native_arabic),
             ),
             selected = appLanguage,
             onSelect = viewModel::setAppLanguage,

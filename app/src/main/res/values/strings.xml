@@ -45,7 +45,6 @@
     <string name="aid_none">None</string>
     <string name="aid_english">English</string>
     <string name="aid_bengali">Bengali</string>
-    <string name="lang_arabic">Arabic</string>
 
     <!-- Permissions -->
     <string name="perm_usage_name">Usage access</string>
@@ -114,6 +113,11 @@
     <string name="accent_unavailable">Accent color isn\'t available in this theme.</string>
     <string name="app_language_label">App language</string>
     <string name="lang_system">System default</string>
+    <!-- App-language picker: each language named in itself, whatever the UI
+         language, so a user can always find their own language again. -->
+    <string name="lang_native_english" translatable="false">English</string>
+    <string name="lang_native_bengali" translatable="false">বাংলা</string>
+    <string name="lang_native_arabic" translatable="false">العربية</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_stone">Stone</string>
