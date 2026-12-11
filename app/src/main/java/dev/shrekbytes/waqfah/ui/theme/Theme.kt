@@ -95,7 +95,8 @@ fun WaqfahTheme(
     // configuration-wrapped context breaks hiltViewModel(), which needs a real
     // Activity context. Locale is applied by AppCompatDelegate instead:
     // SettingsViewModel.setAppLanguage calls setApplicationLocales, which every
-    // AppCompatActivity (both hosts of this theme) picks up automatically.
+    // AppCompatActivity (both hosts of this theme) picks up automatically —
+    // MainActivity in place, as a configuration change.
 
     // enableEdgeToEdge()'s icon-contrast guess only follows system light/dark;
     // set it explicitly from whichever theme background actually resolved.

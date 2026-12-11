@@ -29,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -129,8 +130,10 @@ fun SettingsScreen(
         }
 
         SectionTitle(stringResource(R.string.app_language_label))
-        // AppCompatDelegate applies the choice, persists it and recreates the
-        // activities (see SettingsViewModel.setAppLanguage).
+        // Read from the applied locale, re-read on every configuration change:
+        // a switch (from here or the system's per-app language page) arrives
+        // in place as one, so the selection follows it without a recreate.
+        val appLanguage = remember(LocalConfiguration.current) { viewModel.currentAppLanguage() }
         ChipGroup(
             options = listOf(
                 AppLanguage.SYSTEM to stringResource(R.string.lang_system),
@@ -138,7 +141,7 @@ fun SettingsScreen(
                 AppLanguage.BENGALI to stringResource(R.string.aid_bengali),
                 AppLanguage.ARABIC to stringResource(R.string.lang_arabic),
             ),
-            selected = state.appLanguage,
+            selected = appLanguage,
             onSelect = viewModel::setAppLanguage,
         )
 

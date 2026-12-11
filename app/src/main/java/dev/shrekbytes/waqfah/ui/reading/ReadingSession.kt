@@ -132,9 +132,8 @@ class ReadingSession(
                         prefs.activeTranslationBengali != latestPrefs.activeTranslationBengali
                     // The first emission always renders (it loads the starting
                     // verse); later ones only when something the card displays
-                    // changed — unrelated writes (theme ticks, cooldown stepper,
-                    // locale mirror…) skip the render instead of paying ~6 DB
-                    // queries per emission.
+                    // changed — unrelated writes (theme ticks, cooldown stepper…)
+                    // skip the render instead of paying ~6 DB queries per emission.
                     val firstLoad = currentVerse == null
                     val signature = readingRenderSignature(prefs)
                     latestPrefs = prefs

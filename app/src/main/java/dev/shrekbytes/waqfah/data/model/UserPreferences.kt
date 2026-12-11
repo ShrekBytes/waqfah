@@ -13,7 +13,23 @@ object PreferenceLimits {
 }
 
 // The app's own display language (independent of the aid-content languages).
-enum class AppLanguage { SYSTEM, ENGLISH, BENGALI, ARABIC }
+// Not stored in DataStore: the per-app locale AppCompatDelegate keeps is the
+// only record, so the picker can never disagree with what the UI shows (e.g.
+// after a change made from the system's per-app language page).
+enum class AppLanguage(val languageTag: String?) {
+    SYSTEM(null),
+    ENGLISH("en"),
+    BENGALI("bn"),
+    ARABIC("ar"),
+    ;
+
+    companion object {
+        // Maps the applied locale's language back to a picker option; no
+        // per-app locale (null) or one the picker doesn't offer reads as SYSTEM.
+        fun fromLanguage(language: String?): AppLanguage =
+            entries.firstOrNull { it.languageTag != null && it.languageTag == language } ?: SYSTEM
+    }
+}
 
 // SEQUENTIAL and RANDOM are mushaf orderings; BOOKMARKS walks the bookmark
 // collection in Quran order and only the interstitial does so — Home is always
@@ -35,7 +51,6 @@ enum class ArabicFont(val script: ArabicScript) {
 data class UserPreferences(
     val theme: AppTheme = AppTheme.SYSTEM,
     val accentColor: AccentColor = AccentColor.SAGE,
-    val appLanguage: AppLanguage = AppLanguage.SYSTEM,
     val readingMode: ReadingMode = ReadingMode.SEQUENTIAL,
     // #33: when on, a successful mark-read also steps the card to the next
     // ayah — the walk's own "next", read or unread. Advanced settings; off by

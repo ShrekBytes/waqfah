@@ -7,7 +7,6 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.preferencesDataStore
 import dev.shrekbytes.waqfah.data.local.prefs.SettingsKeys
 import dev.shrekbytes.waqfah.data.model.AidLanguage
-import dev.shrekbytes.waqfah.data.model.AppLanguage
 import dev.shrekbytes.waqfah.data.model.ArabicFont
 import dev.shrekbytes.waqfah.data.model.ArabicScript
 import dev.shrekbytes.waqfah.data.model.NameDisplayLanguage
@@ -46,7 +45,6 @@ class SettingsRepository @Inject constructor(
 
     suspend fun setTheme(theme: AppTheme) = edit { it[SettingsKeys.THEME] = theme.name }
     suspend fun setAccentColor(accent: AccentColor) = edit { it[SettingsKeys.ACCENT_COLOR] = accent.name }
-    suspend fun setAppLanguage(language: AppLanguage) = edit { it[SettingsKeys.APP_LANGUAGE] = language.name }
     suspend fun setReadingMode(mode: ReadingMode) = edit { it[SettingsKeys.READING_MODE] = mode.name }
     suspend fun setSurahNameLanguage(lang: NameDisplayLanguage) = edit { it[SettingsKeys.SURAH_NAME_LANG] = lang.name }
     suspend fun setArabicScript(script: ArabicScript) = edit { it[SettingsKeys.ARABIC_SCRIPT] = script.name }
@@ -65,11 +63,6 @@ class SettingsRepository @Inject constructor(
     suspend fun setOnboardingComplete(complete: Boolean) = edit { it[SettingsKeys.ONBOARDING_COMPLETE] = complete }
     suspend fun setFeatureTourComplete(complete: Boolean) = edit { it[SettingsKeys.FEATURE_TOUR_COMPLETE] = complete }
 
-    // APP_LANGUAGE is only a UI-facing mirror of the selection; applying it to
-    // the system is AppCompatDelegate.setApplicationLocales' job (see
-    // SettingsViewModel.setAppLanguage), which also persists it itself and
-    // recreates the running activities — no manual recreate() needed.
-
     suspend fun setActiveTranslation(language: TranslationLanguage, id: String) = edit {
         val key = if (language == TranslationLanguage.ENGLISH) SettingsKeys.ACTIVE_TRANSLATION_EN else SettingsKeys.ACTIVE_TRANSLATION_BN
         it[key] = id
@@ -83,7 +76,6 @@ class SettingsRepository @Inject constructor(
 internal fun Preferences.toUserPreferences() = UserPreferences(
     theme = enumOrDefault(SettingsKeys.THEME, AppTheme.SYSTEM),
     accentColor = enumOrDefault(SettingsKeys.ACCENT_COLOR, AccentColor.SAGE),
-    appLanguage = enumOrDefault(SettingsKeys.APP_LANGUAGE, AppLanguage.SYSTEM),
     readingMode = enumOrDefault(SettingsKeys.READING_MODE, ReadingMode.SEQUENTIAL),
     surahNameLanguage = enumOrDefault(SettingsKeys.SURAH_NAME_LANG, NameDisplayLanguage.ENGLISH),
     arabicScript = enumOrDefault(SettingsKeys.ARABIC_SCRIPT, ArabicScript.INDOPAK),
