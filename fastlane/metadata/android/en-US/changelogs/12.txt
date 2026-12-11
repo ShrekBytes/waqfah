@@ -1,6 +1,1 @@
-Fixes for switching the app language.
-
-* Each option under Settings > App language is now named in its own
-  script (English, বাংলা, العربية), so you can always find yours.
-* Changing the app language now applies instantly without the screen
-  flashing, and the picker always matches the language shown.
+Improved app language switching. Languages are now listed in their own script, and changes apply instantly.
