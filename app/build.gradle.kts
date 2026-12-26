@@ -8,7 +8,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-// Release signing — see README "Releasing". Read from keystore.properties at
+// Release signing — see docs/RELEASING.md. Read from keystore.properties at
 // the repo root (gitignored), with WAQFAH_* environment variables as overrides
 // so CI can inject secrets without a file on disk. No configuration at all
 // leaves the release build unsigned (CI's compile-only assembleRelease relies
@@ -76,7 +76,7 @@ android {
                 require(storePassword != null && keyAlias != null && keyPassword != null) {
                     "Release signing is half-configured: set all of storeFile, " +
                         "storePassword, keyAlias, and keyPassword in keystore.properties " +
-                        "or as WAQFAH_* environment variables (see README \"Releasing\")"
+                        "or as WAQFAH_* environment variables (see docs/RELEASING.md)"
                 }
             }
         }
@@ -88,7 +88,7 @@ android {
                 enable = true
             }
             // Signed only when a keystore is configured (see signingConfigs);
-            // otherwise assembleRelease emits app-release-unsigned.apk.
+            // otherwise assembleRelease emits app-play-release-unsigned.apk.
             signingConfig = signingConfigs.findByName("release")
         }
     }

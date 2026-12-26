@@ -236,7 +236,7 @@ fun ReadingCard(
     // The share control (see CONTEXT.md). null means this host shows no share
     // control; every reading surface — Home, the Bookmarks tab and the pause
     // screen — passes one, and the tour's practice card passes none, consistent
-    // with its already passing no bookmark toggle and no go-to.
+    // with its already passing no bookmark toggle.
     onShare: (() -> Unit)? = null,
     // Which action-row controls this host draws — the reader's Advanced
     // hide-settings as a presentation choice, stated by the host the same way

@@ -346,14 +346,13 @@ fun SettingsToggleRow(title: String, subtitle: String, checked: Boolean, onToggl
     }
 }
 
-// Permissions row: tapping always opens system settings (these permissions
-// can't be flipped in place); [action] renders the current affordance — a
+// Permissions row: these permissions can't be flipped in place, so the row's
+// control opens system settings instead; [action] renders the current affordance — a
 // status toggle on settings screens or the onboarding Grant pill.
 @Composable
 fun PermissionRow(
     title: String,
     subtitle: String,
-    granted: Boolean,
     action: @Composable () -> Unit,
 ) {
     val colors = WaqfahTheme.colors
@@ -373,14 +372,14 @@ fun PermissionRow(
 
 @Composable
 fun PermissionToggleRow(title: String, subtitle: String, granted: Boolean, onOpenSettings: () -> Unit) =
-    PermissionRow(title, subtitle, granted) {
+    PermissionRow(title, subtitle) {
         WaqfahSwitch(checked = granted, onCheckedChange = { onOpenSettings() })
     }
 
 // Onboarding variant with a Grant button instead of a toggle.
 @Composable
 fun OnboardPermissionRow(title: String, subtitle: String, granted: Boolean, onOpenSettings: () -> Unit) =
-    PermissionRow(title, subtitle, granted) {
+    PermissionRow(title, subtitle) {
         if (granted) {
             Icon(Icons.Default.Check, contentDescription = stringResource(R.string.granted_cd), tint = WaqfahTheme.colors.accent, modifier = Modifier.size(16.dp))
         } else {
@@ -464,7 +463,7 @@ fun <T> ChipGroup(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> 
 @Composable
 fun Stepper(
     value: Int,
-    suffix: String,
+    suffix: String = "",
     min: Int,
     max: Int,
     step: Int = 1,

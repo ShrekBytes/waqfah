@@ -1,7 +1,6 @@
 package dev.shrekbytes.waqfah.ui.reading
 
 import dev.shrekbytes.waqfah.data.bookmark.BookmarkCollection
-import dev.shrekbytes.waqfah.data.local.core.SurahEntity
 import dev.shrekbytes.waqfah.data.local.core.VerseEntity
 import dev.shrekbytes.waqfah.data.model.AidLanguage
 import dev.shrekbytes.waqfah.data.model.NameDisplayLanguage
@@ -418,8 +417,8 @@ class ReadingSession(
     // random position — "Surahs & ayahs" works for read or unread, and
     // next/previous still step by global id after the jump. Like a fresh
     // session but with an explicit target and a cleared translation peek.
-    // Home-only by design; TriggerActivity keeps its own instance via a
-    // separate Activity.
+    // Called by the surah picker (Home) and the Bookmarks list; TriggerActivity
+    // keeps its own instance via a separate Activity and never jumps.
     suspend fun jumpToVerse(verseId: Int) {
         mutationMutex.withLock {
             val target = verseById(verseId) ?: return@withLock

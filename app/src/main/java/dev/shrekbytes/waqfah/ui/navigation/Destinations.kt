@@ -19,7 +19,7 @@ sealed interface WaqfahDestination : NavKey
 @Serializable data object OnboardChooseApps : WaqfahDestination
 @Serializable data object OnboardPermissions : WaqfahDestination
 
-// Home and Settings are tabs within this one destination (see MainScreen).
+// Home, Bookmarks and Settings are tabs within this one destination (see MainScreen).
 @Serializable data class Main(val initialTab: WaqfahTab = WaqfahTab.HOME) : WaqfahDestination
 
 @Serializable data class ReadingDisplaySettings(val scrollToSection: String? = null) : WaqfahDestination {

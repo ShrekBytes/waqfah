@@ -22,9 +22,8 @@ import dev.shrekbytes.waqfah.ui.sharing.rememberShareAyahLauncher
 // Shared wiring for ReadingCard's callbacks. Every reading surface renders the
 // same card — the Home tab, the Bookmarks tab and the TriggerActivity
 // interstitial — and they differ only in their bottom bar and in which
-// callbacks they pass. onGoToAyah is Home-only (null for the others): the header
-// is tappable only where it leads somewhere, and the pause screen has no header
-// affordance. onToggleBookmark and onShare are passed by all three; the tour's
+// callbacks they pass. onGoToAyah is passed by Home and the Bookmarks tab and is
+// null on the pause screen: the header is tappable only where it leads somewhere. onToggleBookmark and onShare are passed by all three; the tour's
 // practice card passes neither (see ReadingCard).
 //
 // Takes the session, not the ViewModel that hosts it: the card is the same
@@ -118,7 +117,7 @@ fun ReadingScreen(
         Box(Modifier.fillMaxWidth().padding(start = 28.dp, end = 28.dp, top = 6.dp, bottom = 20.dp)) {
             WaqfahPrimaryButton(
                 text = stringResource(R.string.open_app_button, state.triggeredAppLabel ?: stringResource(R.string.app_name)),
-                // Cooldown bookkeeping happens in AppMonitorService at trigger
+                // Cooldown bookkeeping happens in TriggerDecision at trigger
                 // time; dismissal only reveals the app underneath.
                 onClick = ::requestDismiss,
             )

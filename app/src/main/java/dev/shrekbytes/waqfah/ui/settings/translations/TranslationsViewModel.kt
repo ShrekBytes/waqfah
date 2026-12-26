@@ -97,9 +97,8 @@ class TranslationsViewModel @Inject constructor(
         downloadProgress.update { it - meta.id }
         try {
             // Bounded automatic retry: transient network blips are the common
-            // failure mode. Deterministic failures (bad URL, schema mismatch)
-            // fail fast server-side-agnostically too, so a short fixed backoff
-            // is safe across the board; the manual "Failed — Retry" row action
+            // failure mode. Deterministic failures (bad URL, checksum or schema
+            // mismatch) are not told apart, so they use up the same attempts; the manual "Failed — Retry" row action
             // still exists on top of this.
             var attempt = 0
             while (true) {

@@ -39,8 +39,8 @@ import javax.inject.Inject
 // Launched by AppMonitorService as a brief interstitial before a monitored app
 // opens. Background activity starts are normally blocked on Android 10+ but are
 // exempted for apps holding SYSTEM_ALERT_WINDOW. excludeFromRecents + empty
-// taskAffinity + noHistory (manifest, mirrored by intent flags) keep each
-// trigger a fresh, short-lived instance that never clutters the system
+// taskAffinity + noHistory (all manifest; the launch flags repeat only the
+// recents exclusion) keep each trigger a fresh, short-lived instance that never clutters the system
 // app-switcher.
 //
 // The window is translucent (see Theme.Waqfah.Trigger) with every window-level

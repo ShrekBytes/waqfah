@@ -50,7 +50,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.shrekbytes.waqfah.R
 import dev.shrekbytes.waqfah.data.model.ArabicFont
-import dev.shrekbytes.waqfah.data.model.ArabicScript
 import dev.shrekbytes.waqfah.data.model.NameDisplayLanguage
 import dev.shrekbytes.waqfah.ui.components.BookmarkEmptyState
 import dev.shrekbytes.waqfah.ui.components.ChevronDirection

@@ -346,9 +346,8 @@ class TriggerDecision(
         // call-handling code — so it's a maintained heuristic instead.
         // Deliberately broad: a stray non-call "…Call…" screen (e.g. a call
         // LOG) being skipped once is far cheaper than a pause blocking
-        // someone from answering or hanging up, and it only ever matters on
-        // the one activity a package first opens into (see isCallForeground
-        // callers — internal navigation never re-runs this check).
+        // someone from answering or hanging up. The check runs on every
+        // resumed activity, internal navigation included.
         private val CALL_CLASS_KEYWORDS = listOf("call", "voip", "incall")
 
         // Pure core of the call-UI rule — the package/class half only; the

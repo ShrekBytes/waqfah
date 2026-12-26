@@ -21,7 +21,7 @@ data class AdvancedUiState(
 
 // The refinements page's own ViewModel — the sibling sub-pages each carry one,
 // and the main tab's aggregate SettingsViewModel would drag its monitor and
-// progress observers along for what is here a single toggle.
+// progress observers along for what is here a few toggles.
 @HiltViewModel
 class AdvancedViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository,

@@ -42,7 +42,7 @@ class GoToSurahViewModel @Inject constructor(
 
     // The bundled Quran database ships whole with every app update, so surahs
     // and their verse ids never change at runtime — fetch each once per
-    // ViewModel (same pattern as ReadingViewModel's cachedTotalVerseCount).
+    // ViewModel (same pattern as ReadingSession's cachedTotalVerseCount).
     // Only read progress is re-read per emission below.
     private var cachedSurahs: List<SurahEntity>? = null
     private var cachedVerseIdsBySurah: Map<Int, List<Int>>? = null

@@ -14,7 +14,6 @@ import dev.shrekbytes.waqfah.ui.theme.AccentColor
 import dev.shrekbytes.waqfah.ui.theme.AppTheme
 import dev.shrekbytes.waqfah.ui.theme.hasAccentPicker
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow

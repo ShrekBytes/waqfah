@@ -11,7 +11,7 @@ import org.junit.runner.RunWith
 // Runs against real Android runtime classes, covering what the JVM unit suite
 // can't: the SQLiteException-with-"malformed"-message heuristic (the unit-test
 // android.jar stubs exception methods, so message content isn't exercisable
-// there). Run via ./gradlew :app:connectedDebugAndroidTest on a device/emulator.
+// there). Run via ./gradlew :app:connectedFdroidDebugAndroidTest on a device/emulator.
 @RunWith(AndroidJUnit4::class)
 class TranslationCorruptionInstrumentedTest {
 
