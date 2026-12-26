@@ -3,6 +3,7 @@ package dev.shrekbytes.waqfah
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.w3c.dom.Element
 
@@ -23,6 +24,35 @@ class StringsParityTest {
 
     @Test
     fun `values-ar mirrors every string in values`() = assertMirrors("ar")
+
+    // The feature tour tells the reader what to tap, so it has to use the words
+    // that are on the controls in that language.
+    @Test
+    fun `the tour names controls by the labels each language shows`() {
+        val namedLabels = mapOf(
+            "tour_t_mark_body" to listOf("mark_read"),
+            "tour_t_move_body" to listOf("mark_read"),
+            "tour_set_hint" to listOf("settings_title", "reading_display_row"),
+            "tour_p5_body" to listOf("settings_title", "more_section", "faq_row"),
+        )
+        for (dir in listOf("values", "values-bn", "values-ar")) {
+            val texts = texts("$dir/strings.xml")
+            for ((tourKey, labelKeys) in namedLabels) for (labelKey in labelKeys) {
+                val label = texts.getValue(labelKey)
+                assertTrue(
+                    "$dir: $tourKey should name \"$label\" ($labelKey)",
+                    label in texts.getValue(tourKey),
+                )
+            }
+        }
+    }
+
+    private fun texts(path: String): Map<String, String> {
+        val nodes = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(resFile(path))
+            .getElementsByTagName("string")
+        return (0 until nodes.length).map { nodes.item(it) as Element }
+            .associate { it.getAttribute("name") to it.textContent }
+    }
 
     private fun assertMirrors(language: String) {
         val default = parse("values/strings.xml")
