@@ -83,8 +83,10 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
@@ -179,7 +181,8 @@ private val gestureExceptionHandler = CoroutineExceptionHandler { _, throwable -
 // from the reader's Advanced hide-settings; the tour's practice card passes the
 // default, because it teaches the reading controls by having the reader
 // practise them. Hiding is cosmetic — the gestures and the swipe keep every
-// action reachable, and mark read is never hideable: the weighted slots centre
+// action reachable, TalkBack gets it as an action on the Mark Read pill (see
+// hiddenControlActions), and mark read is never hideable: the weighted slots centre
 // the pill around it whatever is hidden.
 //
 // Distinct from the null-callback pattern: a null onShare/onToggleBookmark
@@ -699,6 +702,14 @@ fun ReadingCard(
                             markReadTrigger = markReadTrigger,
                             verseKey = state.ayahLabel,
                             onClick = handleMarkRead,
+                            hiddenActions = hiddenControlActions(
+                                controls = controls,
+                                isSaved = state.isSaved,
+                                onShare = onShare,
+                                onToggleBookmark = onToggleBookmark,
+                                onNext = { scope.launch { onNext() } },
+                                onPrevious = { scope.launch { onPrevious() } },
+                            ),
                         )
                         Spacer(Modifier.width(10.dp))
                         Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
@@ -1028,8 +1039,44 @@ private fun ShareToggle(onClick: () -> Unit) {
     }
 }
 
+// The controls the reader has hidden, as TalkBack actions. The gestures that
+// replace a hidden button are raw pointer input, which TalkBack cannot perform,
+// so without these hiding a button would remove the action for its users. They
+// ride on the Mark Read pill because it is the one control that is always there.
+// A control still on screen is not repeated, and one the host never had (a null
+// callback) is not offered.
 @Composable
-private fun MarkReadPill(marked: Boolean, markReadTrigger: Int, verseKey: Any?, onClick: () -> Unit) {
+private fun hiddenControlActions(
+    controls: ReadingControlsVisibility,
+    isSaved: Boolean,
+    onShare: (() -> Unit)?,
+    onToggleBookmark: (() -> Unit)?,
+    onNext: () -> Unit,
+    onPrevious: () -> Unit,
+): List<CustomAccessibilityAction> = buildList {
+    fun offer(label: String, action: () -> Unit) = add(CustomAccessibilityAction(label) { action(); true })
+
+    if (!controls.showPrevNextArrows) {
+        offer(stringResource(R.string.cd_next_ayah), onNext)
+        offer(stringResource(R.string.cd_prev_ayah), onPrevious)
+    }
+    if (!controls.showBookmarkToggle && onToggleBookmark != null) {
+        // The state rides in the label: with the ribbon hidden, nothing else
+        // on the card announces it.
+        val stateLabel = stringResource(if (isSaved) R.string.cd_bookmark_saved else R.string.cd_bookmark_not_saved)
+        offer(stringResource(R.string.cd_bookmark) + ", " + stateLabel, onToggleBookmark)
+    }
+    if (!controls.showShare && onShare != null) offer(stringResource(R.string.cd_share), onShare)
+}
+
+@Composable
+private fun MarkReadPill(
+    marked: Boolean,
+    markReadTrigger: Int,
+    verseKey: Any?,
+    onClick: () -> Unit,
+    hiddenActions: List<CustomAccessibilityAction>,
+) {
     val colors = WaqfahTheme.colors
     val markedReadLabel = stringResource(R.string.cd_marked_read)
     val markReadLabel = stringResource(R.string.mark_read)
@@ -1074,7 +1121,10 @@ private fun MarkReadPill(marked: Boolean, markReadTrigger: Int, verseKey: Any?, 
         modifier = Modifier
             .scale(bounce.value)
             .defaultMinSize(minWidth = 124.dp)
-            .semantics { contentDescription = if (marked) markedReadLabel else markReadLabel },
+            .semantics {
+                contentDescription = if (marked) markedReadLabel else markReadLabel
+                if (hiddenActions.isNotEmpty()) customActions = hiddenActions
+            },
     ) {
         Box(Modifier.padding(horizontal = 22.dp, vertical = 11.dp), contentAlignment = Alignment.Center) {
             // Text keeps the pill's footprint; its semantics are cleared since
