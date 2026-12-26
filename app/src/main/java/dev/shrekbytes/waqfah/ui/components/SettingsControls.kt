@@ -179,17 +179,39 @@ fun WaqfahBackButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
 // pressed, fading out slower than it fades in. No default ripple.
 @Composable
 fun Modifier.rowHighlight(onClick: () -> Unit): Modifier {
-    val colors = WaqfahTheme.colors
     val interactionSource = remember { MutableInteractionSource() }
+    return this
+        .pressHighlight(interactionSource)
+        .clickable(interactionSource = interactionSource, indication = null, onClick = onClick)
+}
+
+// rowHighlight for a row that is a switch: the whole row carries the role and
+// the checked state, so TalkBack reads its title and subtitle as the switch's
+// name. On the switch glyph alone the control would be announced nameless.
+@Composable
+private fun Modifier.rowToggle(checked: Boolean, onToggle: () -> Unit): Modifier {
+    val interactionSource = remember { MutableInteractionSource() }
+    return this
+        .pressHighlight(interactionSource)
+        .toggleable(
+            value = checked,
+            interactionSource = interactionSource,
+            indication = null,
+            role = Role.Switch,
+            onValueChange = { onToggle() },
+        )
+}
+
+@Composable
+private fun Modifier.pressHighlight(interactionSource: MutableInteractionSource): Modifier {
+    val colors = WaqfahTheme.colors
     val isPressed by interactionSource.collectIsPressedAsState()
     val highlight by animateColorAsState(
         targetValue = if (isPressed) colors.line.copy(alpha = 0.6f) else Color.Transparent,
         animationSpec = tween(durationMillis = if (isPressed) 60 else 220),
         label = "row_highlight",
     )
-    return this
-        .background(highlight)
-        .clickable(interactionSource = interactionSource, indication = null, onClick = onClick)
+    return background(highlight)
 }
 
 // Hairline pill search field rather than Material's floating-label text field.
@@ -280,22 +302,22 @@ fun SettingsField(showDivider: Boolean = true, content: @Composable ColumnScope.
     if (showDivider) HorizontalDivider(color = colors.line)
 }
 
-// Label and control share one row — for steppers and single-value pickers.
+// Label and control share one row — for steppers. The label is weighted so a
+// long one wraps instead of squeezing the control.
 @Composable
-fun InlineField(label: String, showDivider: Boolean = true, onClick: (() -> Unit)? = null, content: @Composable () -> Unit) {
+fun InlineField(label: String, showDivider: Boolean = true, content: @Composable () -> Unit) {
     val colors = WaqfahTheme.colors
     Row(
-        Modifier
-            .fillMaxWidth()
-            .let {
-                // Clip before clickable so the ripple is bounded to a rounded rect.
-                if (onClick != null) it.clip(RoundedCornerShape(10.dp)).clickable(onClick = onClick) else it
-            }
-            .padding(horizontal = 6.dp, vertical = 16.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
+        Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(label, color = colors.ink, fontSize = 13.5.sp, fontWeight = FontWeight.Medium)
+        Text(
+            label,
+            color = colors.ink,
+            fontSize = 13.5.sp,
+            fontWeight = FontWeight.Medium,
+            modifier = Modifier.weight(1f).padding(end = 12.dp),
+        )
         content()
     }
     if (showDivider) HorizontalDivider(color = colors.line)
@@ -309,10 +331,9 @@ fun SettingsNavRow(title: String, subtitle: String, onClick: () -> Unit, externa
             .fillMaxWidth()
             .rowHighlight(onClick)
             .padding(horizontal = 6.dp, vertical = 13.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column {
+        Column(Modifier.weight(1f).padding(end = 12.dp)) {
             Text(title, color = colors.ink, fontSize = 14.5.sp, fontWeight = FontWeight.Medium)
             Text(subtitle, color = colors.inkMuted, fontSize = 12.5.sp, modifier = Modifier.padding(top = 3.dp))
         }
@@ -334,15 +355,17 @@ fun SettingsNavRow(title: String, subtitle: String, onClick: () -> Unit, externa
 fun SettingsToggleRow(title: String, subtitle: String, checked: Boolean, onToggle: () -> Unit) {
     val colors = WaqfahTheme.colors
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 13.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
+        Modifier
+            .fillMaxWidth()
+            .rowToggle(checked, onToggle)
+            .padding(horizontal = 6.dp, vertical = 13.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(Modifier.weight(1f)) {
+        Column(Modifier.weight(1f).padding(end = 12.dp)) {
             Text(title, color = colors.ink, fontSize = 14.5.sp, fontWeight = FontWeight.SemiBold)
             Text(subtitle, color = colors.inkMuted, fontSize = 12.5.sp, modifier = Modifier.padding(top = 3.dp))
         }
-        WaqfahSwitch(checked = checked, onCheckedChange = { onToggle() })
+        WaqfahSwitch(checked = checked)
     }
 }
 
@@ -353,11 +376,12 @@ fun SettingsToggleRow(title: String, subtitle: String, checked: Boolean, onToggl
 fun PermissionRow(
     title: String,
     subtitle: String,
+    modifier: Modifier = Modifier,
     action: @Composable () -> Unit,
 ) {
     val colors = WaqfahTheme.colors
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 14.dp),
+        modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 14.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -372,8 +396,8 @@ fun PermissionRow(
 
 @Composable
 fun PermissionToggleRow(title: String, subtitle: String, granted: Boolean, onOpenSettings: () -> Unit) =
-    PermissionRow(title, subtitle) {
-        WaqfahSwitch(checked = granted, onCheckedChange = { onOpenSettings() })
+    PermissionRow(title, subtitle, Modifier.rowToggle(granted, onOpenSettings)) {
+        WaqfahSwitch(checked = granted)
     }
 
 // Onboarding variant with a Grant button instead of a toggle.
@@ -399,23 +423,17 @@ fun OnboardPermissionRow(title: String, subtitle: String, granted: Boolean, onOp
         }
     }
 
-// Slim custom pill toggle rather than Material3's Switch.
+// Slim custom pill toggle rather than Material3's Switch. Only the picture of
+// one: the tap and the switch semantics belong to the row (see rowToggle).
 @Composable
-fun WaqfahSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier: Modifier = Modifier) {
+private fun WaqfahSwitch(checked: Boolean) {
     val colors = WaqfahTheme.colors
     val knobOffset by animateDpAsState(if (checked) 18.dp else 0.dp, label = "toggle_knob")
     Box(
-        modifier
+        Modifier
             .size(width = 44.dp, height = 26.dp)
             .clip(RoundedCornerShape(50))
-            .background(if (checked) colors.accent else colors.line)
-            // Real switch semantics (role + checked state) for TalkBack, not a
-            // bare clickable Box.
-            .toggleable(
-                value = checked,
-                role = Role.Switch,
-                onValueChange = onCheckedChange,
-            ),
+            .background(if (checked) colors.accent else colors.line),
     ) {
         Box(
             Modifier

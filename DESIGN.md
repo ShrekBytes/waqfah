@@ -264,7 +264,8 @@ card. The reading card is not boxed — see "Signature: the Reading Card".
   fill, no floating label, forced LTR so RTL content never flips the caret.
 - **Focus:** border remains `line`; the field does not glow or thicken.
 - **Toggles:** custom slim switch (44×26dp, 20dp paper knob, 3dp inset);
-  on = accent, off = `line` track; real `Role.Switch` semantics.
+  on = accent, off = `line` track; the whole row is the switch, with real
+  `Role.Switch` semantics, so its title is its name.
 
 ### Navigation
 Floating detached pill bar, three destinations (Home, Bookmarks, Settings),
