@@ -52,6 +52,13 @@ sealed interface WaqfahDestination : NavKey
 @Serializable data object Gratitude : WaqfahDestination
 @Serializable data object Donate : WaqfahDestination
 
+// Leaves [from], and only [from]. A second tap or a late jump arrives after its
+// screen has already gone, and popping again would close the screen underneath —
+// or empty the stack, which NavDisplay answers with a crash.
+internal fun MutableList<WaqfahDestination>.popFrom(from: WaqfahDestination) {
+    if (size > 1 && last() == from) removeAt(lastIndex)
+}
+
 // rememberNavBackStack() alone only returns NavBackStack<NavKey>. This is the
 // officially documented way to keep a back stack typed to an app's own sealed
 // NavKey hierarchy instead ("Save and manage navigation state" > "Remember a
