@@ -4,7 +4,7 @@
 - **Device:** POCO X3 NFC, Android 15 custom ROM. Tested with the `fdroid` debug build; the Play install on the phone was left alone.
 - **Baseline:** 248 unit tests, 38 instrumented tests (on the device), `lintPlayDebug` (0 errors) and the R8 release build all pass.
 - **Verification:** a second, independent pass tried to disprove every finding. All six "fix first" bugs held; four proposed fixes and several details were corrected, and the text below is the corrected version.
-- **Status:** the six "fix first" findings are fixed on `fix/audit-findings` and re-checked on the same device. Medium and low findings are open. The clean-up done alongside changes no behaviour; see the end.
+- **Status:** the six "fix first" findings are fixed on `fix/audit-findings` and re-checked on the same device. The medium findings were re-verified by a second pass and worked through on `fix/audit-mediums`; the Medium table gives the status of each. Low findings are open. The clean-up done alongside changes no behaviour; see the end.
 
 **Evidence labels.** *Reproduced*: seen on the device. *Code*: confirmed by reading the code. *Traced*: reported by a code-tracing pass and not independently re-checked.
 
@@ -63,19 +63,19 @@ The permissions step does not scroll. In landscape the first Grant button is a s
 
 ## Medium
 
-| Finding | Where | Evidence |
-| --- | --- | --- |
-| Switches have no TalkBack name: the switch is separate from its title. Make the whole row toggleable. | `SettingsControls.kt`, `SettingsToggleRow`, `PermissionToggleRow` | Reproduced |
-| Share has no in-flight guard. A second tap wipes the staging folder and opens a second chooser. | `ShareImageSender.kt` | Code |
-| The app list is scanned once per activity, so an app installed later is missing until the activity is finished; rotation does not help. | `AppsViewModel.kt`; `NavDisplay` has no ViewModel decorator | Code |
-| An app-open event stamped just before a poll window ends but delivered later is lost, so the pause is missed. Probably rare; not measured. | `MonitorSession.kt` | Traced |
-| Android cloud backup is deferred while the foreground service runs, so a restore can miss progress and bookmarks. | manifest, `allowBackup` | Traced |
-| Text contrast is below WCAG AA in the light themes (muted text 3.43:1 in Light and 3.75:1 in Stone, most accents 3.6–4.5:1). `inkSoft` (about 2:1, also in Dark) is used for real text in four places. | `Color.kt` | Code |
-| Row text has no `weight(1f)`, so long labels squeeze out the stepper, chevron or buttons. | `InlineField`, `SettingsNavRow`, `TranslationsScreen.kt` | Code |
-| The Bengali tour names English labels ("Mark Read", "Settings > Reading & display") that the Bengali interface does not show. | `values-bn/strings.xml`: `tour_t_mark_body`, `tour_t_move_body`, `tour_set_hint`, `tour_p5_body` | Code |
-| Swipe previews go stale when the bookmark collection changes elsewhere. | `ReadingSession.kt`, bookmark collector | Code |
-| With the share and bookmark buttons hidden in Advanced, TalkBack is offered neither action: the long-press has no semantic action. | `ReadingCard.kt` | Code |
-| Tour pages and the bookmarks empty state do not scroll. | `FeatureTourOverlay.kt`, `BookmarkEmptyState.kt` | Traced |
+| Finding | Where | Evidence | Status |
+| --- | --- | --- | --- |
+| Switches have no TalkBack name: the switch is separate from its title. Make the whole row toggleable. | `SettingsControls.kt`, `SettingsToggleRow`, `PermissionToggleRow` | Reproduced | Fixed |
+| Share has no in-flight guard. A second tap wipes the staging folder and opens a second chooser. | `ShareImageSender.kt` | Code | Fixed |
+| The app list is scanned once per activity, so an app installed later is missing until the activity is finished; rotation does not help. | `AppsViewModel.kt`; `NavDisplay` has no ViewModel decorator | Code | Fixed |
+| An app-open event stamped just before a poll window ends but delivered later is lost, so the pause is missed. Probably rare; not measured. | `MonitorSession.kt` | Traced | Open: rare, and the fix complicates the poll loop |
+| Android cloud backup is deferred while the foreground service runs, so a restore can miss progress and bookmarks. | manifest, `allowBackup` | Traced | Open: `backupInForeground` lets the system stop the app for a backup, so it needs a device test that the monitor comes back |
+| Text contrast is below WCAG AA in the light themes (muted text 3.43:1 in Light and 3.75:1 in Stone, most accents 3.6–4.5:1). `inkSoft` (about 2:1, also in Dark) is used for real text in four places. | `Color.kt` | Code | Open |
+| Row text has no `weight(1f)`, so long labels squeeze out the stepper, chevron or buttons. | `InlineField`, `SettingsNavRow`, `TranslationsScreen.kt` | Code | Fixed, with the reset-progress row and the translation link rows |
+| The Bengali tour names English labels ("Mark Read", "Settings > Reading & display") that the Bengali interface does not show. | `values-bn/strings.xml`: `tour_t_mark_body`, `tour_t_move_body`, `tour_set_hint`, `tour_p5_body` | Code | Fixed, with four more label mismatches |
+| Swipe previews go stale when the bookmark collection changes elsewhere. | `ReadingSession.kt`, bookmark collector | Code | Fixed. On the Bookmarks tab the peeked ayah itself could be wrong |
+| With the share and bookmark buttons hidden in Advanced, TalkBack is offered neither action: the long-press has no semantic action. | `ReadingCard.kt` | Code | Fixed, for the arrows too |
+| Tour pages and the bookmarks empty state do not scroll. | `FeatureTourOverlay.kt`, `BookmarkEmptyState.kt` | Traced | Fixed. The practice pages still leave the card little height in landscape |
 
 ## Low
 
