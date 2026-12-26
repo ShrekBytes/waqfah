@@ -105,6 +105,9 @@
     <string name="active_on_sub">يعرض آيةً قبل أن تُفتح التطبيقات المختارة</string>
     <string name="active_off_title">وقفة متوقف</string>
     <string name="active_off_sub">لن يظهر مجددًا حتى تعيد تشغيله</string>
+    <string name="active_blocked_title">وقفة مفعّل لكنه لا يستطيع العمل</string>
+    <string name="active_blocked_sub">ينقصه إذن مطلوب</string>
+    <string name="active_blocked_fix">اضغط لمنح الإذن الناقص</string>
     <string name="section_reading">القراءة</string>
     <string name="section_arabic">العربية</string>
     <string name="reading_display_row">القراءة والعرض</string>

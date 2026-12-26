@@ -40,6 +40,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.shrekbytes.waqfah.R
 import dev.shrekbytes.waqfah.BuildConfig
@@ -71,6 +73,8 @@ fun SettingsScreen(
     val colors = WaqfahTheme.colors
     var showResetConfirm by remember { mutableStateOf(false) }
 
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refreshPermissions() }
+
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 28.dp)) {
         Text(
             stringResource(R.string.settings_title),
@@ -80,15 +84,22 @@ fun SettingsScreen(
         )
 
         SettingsToggleRow(
-            title = if (state.isActive) stringResource(R.string.active_on_title) else stringResource(R.string.active_off_title),
-            subtitle = if (state.isActive) {
-                stringResource(R.string.active_on_sub)
-            } else {
-                stringResource(R.string.active_off_sub)
+            title = when {
+                state.isBlocked -> stringResource(R.string.active_blocked_title)
+                state.isActive -> stringResource(R.string.active_on_title)
+                else -> stringResource(R.string.active_off_title)
+            },
+            subtitle = when {
+                state.isBlocked -> stringResource(R.string.active_blocked_sub)
+                state.isActive -> stringResource(R.string.active_on_sub)
+                else -> stringResource(R.string.active_off_sub)
             },
             checked = state.isActive,
             onToggle = viewModel::toggleActive,
         )
+        if (state.isBlocked) {
+            SettingsNavRow(stringResource(R.string.app_permissions_row), stringResource(R.string.active_blocked_fix), onOpenPermissions)
+        }
         HorizontalDivider(color = colors.line)
 
         SectionTitle(stringResource(R.string.section_reading))

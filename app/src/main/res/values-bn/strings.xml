@@ -101,6 +101,9 @@
     <string name="active_on_sub">আপনার নির্বাচিত অ্যাপগুলো খোলার আগে একটি আয়াত দেখায়</string>
     <string name="active_off_title">Waqfah বন্ধ আছে</string>
     <string name="active_off_sub">পুনরায় চালু না করা পর্যন্ত এটি আর প্রদর্শিত হবে না</string>
+    <string name="active_blocked_title">Waqfah চালু, কিন্তু কাজ করতে পারছে না</string>
+    <string name="active_blocked_sub">একটি প্রয়োজনীয় অনুমতি দেওয়া নেই</string>
+    <string name="active_blocked_fix">অনুমতি দিতে ট্যাপ করুন</string>
     <string name="section_reading">তিলাওয়াত</string>
     <string name="section_arabic">আরবি</string>
     <string name="reading_display_row">তিলাওয়াত ও ডিসপ্লে</string>
