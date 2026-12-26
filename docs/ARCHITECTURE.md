@@ -161,8 +161,8 @@ TriggerDecision as a constructor probe.
 
 - Service lifetime is owned by **MonitorSupervisor** (`detection/MonitorSupervisor.kt`):
   three one-line adapters hand it an event — **SettingsViewModel.toggleActive**
-  (persists the flip, then syncs), MainActivity.onResume, BootReceiver (boot,
-  logging the outcome) — and it starts or stops the service from persisted
+  (persists the flip, then syncs), MainActivity.onResume, BootReceiver (boot
+  or an update of Waqfah itself, logging the outcome) — and it starts or stops the service from persisted
   `appActive` + required permissions. The toggle may start or stop; resume and
   boot may only start, so resuming the app never resurrects a toggled-off
   monitor. The rule's matrix is pinned in `MonitorSupervisorTest`. The session

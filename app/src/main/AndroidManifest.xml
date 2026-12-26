@@ -84,11 +84,14 @@
             android:enabled="true"
             android:exported="false">
 
-            <!-- BOOT_COMPLETED is a protected system broadcast, so exported=false
-                 still receives it while blocking spoofed intents from other apps
-                 (the documented pattern for post-boot alarm/service restarts). -->
+            <!-- Both are protected system broadcasts, so exported=false still
+                 receives them while blocking spoofed intents from other apps
+                 (the documented pattern for post-boot alarm/service restarts).
+                 MY_PACKAGE_REPLACED is here because an update kills the monitor
+                 and nothing else brings it back. -->
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
 

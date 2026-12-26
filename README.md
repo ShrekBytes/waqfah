@@ -135,8 +135,9 @@ Two more are recommended, but optional and never required:
 The rest Android grants on its own, each with a single purpose:
 
 - **Internet** — downloading optional translations you explicitly choose.
-- **Run at startup** — restarting the monitor after a reboot, but only if
-  Waqfah is toggled on and its permissions are still granted.
+- **Run at startup** — restarting the monitor after a reboot or an app
+  update, but only if Waqfah is toggled on and its permissions are still
+  granted.
 - **Foreground service** — Android's required mechanism for the continuous
   background monitor, running behind a silent notification.
 
