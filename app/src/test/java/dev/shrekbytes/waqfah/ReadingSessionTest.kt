@@ -824,6 +824,23 @@ class ReadingSessionTest {
         assertEquals("1:2", interstitial.uiState.value.ayahLabel)
     }
 
+    // The peek draws the neighbour's saved-mark, so a save made on another
+    // card has to reach it without waiting for a swipe to re-render.
+    @Test
+    fun bookmark_savedElsewhere_refreshesThePeekedNeighbour() = runTest {
+        val home = session()
+        val interstitial = session()
+        runCurrent()
+        assertFalse(home.uiState.value.nextPreview!!.isSaved)
+
+        interstitial.next()
+        interstitial.toggleBookmark() // saves 1:2, Home's next ayah
+        runCurrent()
+
+        assertEquals("1:1", home.uiState.value.ayahLabel)
+        assertTrue(home.uiState.value.nextPreview!!.isSaved)
+    }
+
     // The historical bug: Home and the pause open on the same first unread
     // ayah. Marked read on the pause, Home's pill still offered "Mark Read" —
     // and tapping it deleted the read, because the tap toggles DB truth.
@@ -935,6 +952,27 @@ class ReadingSessionTest {
         session.previous()
         runCurrent()
         assertEquals("1:4", session.uiState.value.ayahLabel) // and back
+    }
+
+    // The peek has to show the ayah the swipe will land on. Stepping reads the
+    // live collection, so a save between the shown ayah and its neighbour
+    // changes which ayah that is.
+    @Test
+    fun bookmarksSession_saveBetweenNeighbours_changesThePeekedAyah() = runTest {
+        bookmarks.toggle(1)
+        bookmarks.toggle(4)
+        val session = bookmarksSession()
+        runCurrent()
+        assertEquals("1:4", session.uiState.value.nextPreview?.ayahLabel)
+
+        bookmarks.toggle(2)
+        runCurrent()
+        assertEquals("1:1", session.uiState.value.ayahLabel) // the card stays put
+        assertEquals("1:2", session.uiState.value.nextPreview?.ayahLabel)
+
+        session.next()
+        runCurrent()
+        assertEquals("1:2", session.uiState.value.ayahLabel) // what the peek promised
     }
 
     // An empty collection is a state to present, not a load that never
