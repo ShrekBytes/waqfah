@@ -71,6 +71,10 @@ class ReadingSessionTest {
     private val downloadedIds = MutableStateFlow(setOf(PICKTHALL))
     private val resetSignal = MutableStateFlow(0)
 
+    // Ticks on every write to the read history, as Room's count query does. A
+    // tick rather than the count: a mark plus an unmark must still be seen.
+    private val readTicks = MutableStateFlow(0)
+
     private val readIds = mutableSetOf<Int>()
     private val translationTexts = mutableMapOf<Pair<String, Int>, String>()
     private val setReadingModeCalls = mutableListOf<ReadingMode>()
@@ -150,6 +154,7 @@ class ReadingSessionTest {
         preferences = prefs,
         downloadedIds = downloadedIds,
         progressReset = resetSignal,
+        readsChanged = readTicks,
         ports = object : ReadingPorts {
             override suspend fun verseById(id: Int) = verses.firstOrNull { it.id == id }
             override suspend fun surah(surahNo: Int): SurahEntity? {
@@ -165,15 +170,17 @@ class ReadingSessionTest {
             override suspend fun markRead(verseId: Int) {
                 writeFailure?.let { throw it }
                 readIds += verseId
+                readTicks.value++
             }
             override suspend fun unmarkRead(verseId: Int) {
                 writeFailure?.let { throw it }
                 readIds -= verseId
+                readTicks.value++
             }
             override suspend fun countRead() = readIds.size
             // Mirrors ReadingProgressRepository.resetAll: clears, then bumps the
             // signal the session's own collector watches.
-            override suspend fun resetAll() { readIds.clear(); resetSignal.value++ }
+            override suspend fun resetAll() { readIds.clear(); readTicks.value++; resetSignal.value++ }
             override suspend fun translationText(meta: TranslationMeta, verseId: Int) = translationTexts[meta.id to verseId]
             override suspend fun setReadingMode(mode: ReadingMode) {
                 setReadingModeCalls += mode
@@ -815,6 +822,49 @@ class ReadingSessionTest {
         assertFalse(home.uiState.value.isSaved)
         assertFalse(interstitial.uiState.value.isSaved) // and back
         assertEquals("1:2", interstitial.uiState.value.ayahLabel)
+    }
+
+    // The historical bug: Home and the pause open on the same first unread
+    // ayah. Marked read on the pause, Home's pill still offered "Mark Read" —
+    // and tapping it deleted the read, because the tap toggles DB truth.
+    @Test
+    fun markRead_onOneSession_landsOnTheOther_andNeverMovesIt() = runTest {
+        val home = session()
+        val interstitial = session()
+        runCurrent()
+
+        interstitial.markCurrentRead()
+        runCurrent()
+
+        assertTrue(home.uiState.value.isMarkedRead)
+        assertEquals("1:1", home.uiState.value.ayahLabel)
+        assertEquals(0, home.uiState.value.markReadCount) // not this card's action
+
+        home.markCurrentRead() // now an unmark, and the pill said so
+        runCurrent()
+        assertEquals(emptySet<Int>(), readIds)
+        assertFalse(home.uiState.value.isMarkedRead)
+        assertFalse(interstitial.uiState.value.isMarkedRead)
+    }
+
+    @Test
+    fun markRead_elsewhere_leavesAnotherAyahAndAPendingAdvanceAlone() = runTest {
+        prefs.value = UserPreferences(autoNextOnMark = true)
+        val home = session()
+        val interstitial = session()
+        runCurrent()
+        interstitial.next()
+        runCurrent()
+
+        home.markCurrentRead()
+        runCurrent()
+        assertTrue(home.uiState.value.pendingAutoAdvance)
+        interstitial.markCurrentRead() // 1:2, while Home still holds 1:1
+        runCurrent()
+
+        assertTrue(home.uiState.value.pendingAutoAdvance)
+        assertTrue(home.uiState.value.isMarkedRead)
+        assertEquals("1:1", home.uiState.value.ayahLabel)
     }
 
     // The deliberate divergence from mark-read: the toggle never flips ahead of

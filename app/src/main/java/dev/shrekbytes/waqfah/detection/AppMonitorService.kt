@@ -9,6 +9,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.media.AudioManager
@@ -253,7 +254,6 @@ class AppMonitorService : Service() {
     private fun indirectEntryClasses(packageName: String): Set<String> =
         indirectEntryClassCache.getOrPut(packageName) {
             val packageManager = applicationContext.packageManager
-            val classes = mutableSetOf<String>()
             val probes = listOf(
                 Intent(Intent.ACTION_SEND).setType("*/*"),
                 Intent(Intent.ACTION_SEND_MULTIPLE).setType("*/*"),
@@ -264,18 +264,21 @@ class AppMonitorService : Service() {
                 Intent(Intent.ACTION_VIEW, "https://probe.waqfah.local/link".toUri()),
                 Intent(Intent.ACTION_VIEW, "content://probe.waqfah.local/file".toUri()),
             )
-            for (probe in probes) {
-                for (info in packageManager.queryIntentActivities(probe, PackageManager.MATCH_DEFAULT_ONLY)) {
-                    if (info.activityInfo.packageName == packageName) {
-                        info.activityInfo.name?.let(classes::add)
-                    }
-                }
-            }
+            val handlers = probes
+                .flatMap { packageManager.queryIntentActivities(it, PackageManager.MATCH_DEFAULT_ONLY) }
+                .filter { it.activityInfo.packageName == packageName }
+                .map { it.activityInfo.declared() }
             // The launcher activity IS how a normal open happens — never
-            // suppress it even if it also declares SEND/VIEW filters.
-            packageManager.getLaunchIntentForPackage(packageName)?.component?.className?.let(classes::remove)
-            classes
+            // suppress it even if it also declares SEND/VIEW filters. INFO is
+            // what getLaunchIntentForPackage (a store's "Open") tries first.
+            val launchers = listOf(Intent.CATEGORY_LAUNCHER, Intent.CATEGORY_INFO)
+                .map { Intent(Intent.ACTION_MAIN).addCategory(it).setPackage(packageName) }
+                .flatMap { packageManager.queryIntentActivities(it, 0) }
+                .map { it.activityInfo.declared() }
+            indirectEntryClassNames(handlers, launchers)
         }
+
+    private fun ActivityInfo.declared() = DeclaredActivity(name, targetActivity)
 
     private fun launchReadingScreen(packageName: String) {
         // A new trigger gets a new once-only re-assert budget (InterstitialSession owns it).

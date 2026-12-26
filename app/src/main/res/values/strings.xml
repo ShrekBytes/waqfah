@@ -101,6 +101,9 @@
     <string name="active_on_sub">Shows an ayah before your selected apps open</string>
     <string name="active_off_title">Waqfah is off</string>
     <string name="active_off_sub">It won\'t appear again until you turn it back on</string>
+    <string name="active_blocked_title">Waqfah is on but can\'t run</string>
+    <string name="active_blocked_sub">A required permission is missing</string>
+    <string name="active_blocked_fix">Tap to grant the missing permission</string>
     <string name="section_reading">Reading</string>
     <string name="section_arabic">Arabic</string>
     <string name="reading_display_row">Reading &amp; display</string>

@@ -19,7 +19,7 @@ sealed interface WaqfahDestination : NavKey
 @Serializable data object OnboardChooseApps : WaqfahDestination
 @Serializable data object OnboardPermissions : WaqfahDestination
 
-// Home and Settings are tabs within this one destination (see MainScreen).
+// Home, Bookmarks and Settings are tabs within this one destination (see MainScreen).
 @Serializable data class Main(val initialTab: WaqfahTab = WaqfahTab.HOME) : WaqfahDestination
 
 @Serializable data class ReadingDisplaySettings(val scrollToSection: String? = null) : WaqfahDestination {
@@ -51,6 +51,13 @@ sealed interface WaqfahDestination : NavKey
 @Serializable data object Faq : WaqfahDestination
 @Serializable data object Gratitude : WaqfahDestination
 @Serializable data object Donate : WaqfahDestination
+
+// Leaves [from], and only [from]. A second tap or a late jump arrives after its
+// screen has already gone, and popping again would close the screen underneath —
+// or empty the stack, which NavDisplay answers with a crash.
+internal fun MutableList<WaqfahDestination>.popFrom(from: WaqfahDestination) {
+    if (size > 1 && last() == from) removeAt(lastIndex)
+}
 
 // rememberNavBackStack() alone only returns NavBackStack<NavKey>. This is the
 // officially documented way to keep a back stack typed to an app's own sealed

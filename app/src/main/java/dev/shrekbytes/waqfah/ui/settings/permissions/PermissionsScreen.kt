@@ -36,8 +36,8 @@ fun PermissionsScreen(
 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
 
-    // The three required rows above are settings-page grants and never go
-    // through this — only the optional notification row below does.
+    // The required rows below are settings-page grants and never go through
+    // this — only the optional notification row does.
     val notifLauncher = rememberNotificationPermissionLauncher(viewModel)
 
     SettingsScaffold(title = stringResource(R.string.permissions_title), onBack = onBack) {

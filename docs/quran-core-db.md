@@ -100,7 +100,7 @@ unmodified apart from the two documented transformations above.
 a No Derivatives restriction, and Tanzil's translation terms are non-commercial —
 the two restrictions F-Droid's `NonFreeAssets` anti-feature is defined around. The
 bundled Quran data is therefore one of the two bases for the `NonFreeAssets` flag in
-`metadata/dev.shrekbytes.waqfah.fdroid.yml` (see `docs/fdroid-submission.md` §1); the
+`metadata/dev.shrekbytes.waqfah.fdroid.yml` (see `docs/submissions/fdroid-submission.md` §1); the
 other is the payment-logo artwork on the donation screen. F-Droid's inclusion policy
 allows this: assets may use non-commercial licences provided they permit
 redistribution, and Tanzil's do. So it is a filterable label, not a compliance

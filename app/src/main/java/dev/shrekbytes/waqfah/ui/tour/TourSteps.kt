@@ -9,7 +9,7 @@ import dev.shrekbytes.waqfah.R
 
 // One stop of the feature tour. Flow shows how Waqfah works as a
 // blockquote-style chain, TryIt asks the user to perform the real action on the live
-// reading card, SettingRows/Checklist visualize where things live.
+// reading card, SettingRows visualizes where things live.
 sealed interface TourStep {
     val titleRes: Int
 

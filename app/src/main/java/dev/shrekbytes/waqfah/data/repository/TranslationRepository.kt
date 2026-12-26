@@ -147,7 +147,8 @@ class TranslationRepository @Inject constructor(
      * as a sqlite db matching the expected schema.
      */
     suspend fun download(meta: TranslationMeta, onProgress: (Float) -> Unit = {}) {
-        // One worker per id; latecomers wait, then re-check instead of redoing.
+        // One worker per id. Latecomers wait; a bundled copy then re-checks
+        // instead of redoing, a network download runs again.
         val lock = downloadLocks.getOrPut(meta.id) { Mutex() }
         lock.withLock {
             val target = fileFor(meta)

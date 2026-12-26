@@ -114,7 +114,7 @@ _Avoid_: reading engine, reader, reading manager
 
 **ReadingPorts**:
 The reading machine's on-demand probes — the verse, progress, and translation
-facts ReadingSession fetches mid-step or mid-render, as distinct from the three
+facts ReadingSession fetches mid-step or mid-render, as distinct from the four
 signals it subscribes to. The repositories are adapted to it by
 DefaultReadingPorts; tests fake it inline.
 _Avoid_: probe bundle, session callbacks

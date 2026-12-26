@@ -83,7 +83,8 @@ fun WaqfahNavDisplay(startDestination: WaqfahDestination) {
 
     NavDisplay(
         backStack = backStack,
-        onBack = { backStack.removeLastOrNull() },
+        // Two queued presses can both arrive before the first recomposes.
+        onBack = { if (backStack.size > 1) backStack.removeLastOrNull() },
         transitionSpec = {
             slideInHorizontally { it * slideSign } togetherWith slideOutHorizontally { -it * slideSign }
         },
@@ -97,22 +98,22 @@ fun WaqfahNavDisplay(startDestination: WaqfahDestination) {
             entry<Welcome> {
                 OnboardWelcomeScreen(onGetStarted = { push(OnboardReadingPrefs) })
             }
-            entry<OnboardReadingPrefs> {
+            entry<OnboardReadingPrefs> { key ->
                 OnboardReadingPrefsScreen(
-                    onBack = { backStack.removeLastOrNull() },
+                    onBack = { backStack.popFrom(key) },
                     onContinue = { push(OnboardChooseApps) },
                 )
             }
-            entry<OnboardChooseApps> {
+            entry<OnboardChooseApps> { key ->
                 OnboardChooseAppsScreen(
-                    onBack = { backStack.removeLastOrNull() },
+                    onBack = { backStack.popFrom(key) },
                     onContinue = { push(OnboardPermissions) },
                 )
             }
-            entry<OnboardPermissions> {
+            entry<OnboardPermissions> { key ->
                 OnboardPermissionsScreen(
                     onOpenRationale = { push(PermissionsRationale) },
-                    onBack = { backStack.removeLastOrNull() },
+                    onBack = { backStack.popFrom(key) },
                     onComplete = {
                         // First-run only: land on the Settings tab after onboarding.
                         backStack.clear()
@@ -138,51 +139,51 @@ fun WaqfahNavDisplay(startDestination: WaqfahDestination) {
                     tourViewModel = tourViewModel,
                 )
             }
-            entry<GoToSurahList> {
+            entry<GoToSurahList> { key ->
                 GoToSurahScreen(
                     readingViewModel = sharedReadingViewModel,
-                    onBack = { backStack.removeLastOrNull() },
-                    onJumped = { backStack.removeLastOrNull() },
+                    onBack = { backStack.popFrom(key) },
+                    onJumped = { backStack.popFrom(key) },
                 )
             }
-            entry<BookmarksList> {
+            entry<BookmarksList> { key ->
                 BookmarksListScreen(
                     bookmarksViewModel = bookmarksViewModel,
-                    onBack = { backStack.removeLastOrNull() },
-                    onJumped = { backStack.removeLastOrNull() },
+                    onBack = { backStack.popFrom(key) },
+                    onJumped = { backStack.popFrom(key) },
                 )
             }
             entry<ReadingDisplaySettings> { key ->
                 ReadingDisplayScreen(
                     scrollToSection = key.scrollToSection,
                     onOpenTranslations = { language -> push(TranslationsSettings(language.code)) },
-                    onBack = { backStack.removeLastOrNull() },
+                    onBack = { backStack.popFrom(key) },
                 )
             }
             entry<TranslationsSettings> { key ->
-                TranslationsScreen(languageCode = key.languageCode, onBack = { backStack.removeLastOrNull() })
+                TranslationsScreen(languageCode = key.languageCode, onBack = { backStack.popFrom(key) })
             }
-            entry<PermissionsSettings> {
+            entry<PermissionsSettings> { key ->
                 PermissionsScreen(
                     onOpenRationale = { push(PermissionsRationale) },
-                    onBack = { backStack.removeLastOrNull() },
+                    onBack = { backStack.popFrom(key) },
                 )
             }
-            entry<AdvancedSettings> {
-                AdvancedScreen(onBack = { backStack.removeLastOrNull() })
+            entry<AdvancedSettings> { key ->
+                AdvancedScreen(onBack = { backStack.popFrom(key) })
             }
-            entry<PermissionsRationale> { PermissionsRationaleScreen(onBack = { backStack.removeLastOrNull() }) }
-            entry<AppsSettings> { AppsScreen(onBack = { backStack.removeLastOrNull() }) }
-            entry<About> {
+            entry<PermissionsRationale> { key -> PermissionsRationaleScreen(onBack = { backStack.popFrom(key) }) }
+            entry<AppsSettings> { key -> AppsScreen(onBack = { backStack.popFrom(key) }) }
+            entry<About> { key ->
                 AboutScreen(
                     onOpenPrivacyPolicy = { push(PrivacyPolicy) },
                     onOpenGratitude = { push(Gratitude) },
                     onOpenDonate = { push(Donate) },
-                    onBack = { backStack.removeLastOrNull() },
+                    onBack = { backStack.popFrom(key) },
                 )
             }
-            entry<PrivacyPolicy> { PrivacyPolicyScreen(onBack = { backStack.removeLastOrNull() }) }
-            entry<Faq> {
+            entry<PrivacyPolicy> { key -> PrivacyPolicyScreen(onBack = { backStack.popFrom(key) }) }
+            entry<Faq> { key ->
                 // A tour started here shows here: the reader stays on FAQ, and
                 // finishing or skipping leaves them where they were. The overlay
                 // embeds its own Home reading card, so it needs nothing from
@@ -191,7 +192,7 @@ fun WaqfahNavDisplay(startDestination: WaqfahDestination) {
                 Box(Modifier.fillMaxSize()) {
                     FaqScreen(
                         onStartTour = tourViewModel.session::onOpenedManually,
-                        onBack = { backStack.removeLastOrNull() },
+                        onBack = { backStack.popFrom(key) },
                     )
                     if (tourVisible(TourHost.FAQ, tourUi)) {
                         FeatureTourOverlay(
@@ -204,8 +205,8 @@ fun WaqfahNavDisplay(startDestination: WaqfahDestination) {
                     }
                 }
             }
-            entry<Gratitude> { GratitudeScreen(onBack = { backStack.removeLastOrNull() }) }
-            entry<Donate> { DonateScreen(onBack = { backStack.removeLastOrNull() }) }
+            entry<Gratitude> { key -> GratitudeScreen(onBack = { backStack.popFrom(key) }) }
+            entry<Donate> { key -> DonateScreen(onBack = { backStack.popFrom(key) }) }
         },
     )
 }

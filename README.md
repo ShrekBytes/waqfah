@@ -69,11 +69,14 @@ already have — one ayah at a time, without asking you to build a new routine.
 
 ## Getting started
 
-1. **Install and open.** A short tour walks you through your first reading —
-   skippable.
-2. **Grant two permissions** through Android's own screens — what each one
-   does is described under [Permissions](#permissions) below.
-3. **Pick your apps** and set each app's pause gap. Done.
+1. **Install and open.** Choose your pronunciation and translation languages.
+2. **Pick your apps.** How long Waqfah waits before showing again for the same
+   app is one setting, under *Settings > Manage monitored apps*.
+3. **Grant two permissions** through Android's own screens — what each one
+   does is described under [Permissions](#permissions) below. Done.
+
+A short tour then walks you through your first reading on the Home tab —
+skippable.
 
 Onboarding also suggests two settings — *unrestricted battery* and
 *notifications* — that keep the monitor reliable. They're optional:
@@ -132,8 +135,9 @@ Two more are recommended, but optional and never required:
 The rest Android grants on its own, each with a single purpose:
 
 - **Internet** — downloading optional translations you explicitly choose.
-- **Run at startup** — restarting the monitor after a reboot, but only if
-  Waqfah is toggled on and its permissions are still granted.
+- **Run at startup** — restarting the monitor after a reboot or an app
+  update, but only if Waqfah is toggled on and its permissions are still
+  granted.
 - **Foreground service** — Android's required mechanism for the continuous
   background monitor, running behind a silent notification.
 
@@ -144,7 +148,7 @@ issue first for larger changes. If you want to work on the code,
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) is the map to start from.
 
 - **Issue tracker:** [github.com/ShrekBytes/waqfah/issues](https://github.com/ShrekBytes/waqfah/issues)
-- **Contact:** [shrekbytes@duck.com](mailto:shrekbytes@duck.com)
+- **Contact:** [waqfah@shrekbytes.dev](mailto:waqfah@shrekbytes.dev)
 - **Translate the interface:** copy
   `app/src/main/res/values/strings.xml` into a new
   `values-<language-code>/` folder, translate, and open a pull request.

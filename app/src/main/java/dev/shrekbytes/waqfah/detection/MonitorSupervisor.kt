@@ -1,7 +1,7 @@
 package dev.shrekbytes.waqfah.detection
 
 // Owns the monitor's service lifetime: maps each external event — toggle, app
-// resume, boot — to starting or stopping AppMonitorService. The one place the
+// resume, boot (or an update of Waqfah itself) — to starting or stopping AppMonitorService. The one place the
 // may-the-monitor-run rule exists: persisted appActive AND the required
 // permissions (usage access + overlay). The toggle may start or stop; the
 // start-only events exist so resuming the app or rebooting can never

@@ -9,7 +9,6 @@ import dev.shrekbytes.waqfah.data.local.appstate.WaqfahAppDatabase
 import dev.shrekbytes.waqfah.data.repository.BookmarkCollectionRepository
 import dev.shrekbytes.waqfah.data.repository.ReadingProgressRepository
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.joinAll

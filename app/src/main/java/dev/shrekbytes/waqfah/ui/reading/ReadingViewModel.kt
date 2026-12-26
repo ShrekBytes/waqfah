@@ -29,7 +29,7 @@ import javax.inject.Inject
 // collection — is persisted in Room, not held in memory.
 //
 // The reading machine itself lives in ReadingSession; this class is only its
-// Android adapter: it hands the session its three signals and exposes the
+// Android adapter: it hands the session its four signals and exposes the
 // session for every verb and state read. Every behavioural question — stepping,
 // rendering, mark-read, completion — is answered (and tested) there. The
 // session's probes arrive through ReadingPorts, provided by AppModule
@@ -61,6 +61,7 @@ class ReadingViewModel @Inject constructor(
         preferences = settingsRepository.loadedPreferences.filterNotNull(),
         downloadedIds = translationRepository.downloadedIds,
         progressReset = readingProgressRepository.progressReset,
+        readsChanged = readingProgressRepository.readCount,
         ports = ports,
         verseSelection = verseSelection,
         bookmarks = bookmarks,

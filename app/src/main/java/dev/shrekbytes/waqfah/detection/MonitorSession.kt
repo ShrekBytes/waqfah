@@ -128,8 +128,8 @@ class MonitorSession(
             delay(POLL_INTERVAL_MS)
 
             // AppOps is a binder IPC — throttled instead of paid every second.
-            // Revocation is still caught promptly enough: the next check, the
-            // next foreground change, or MainActivity's resume all re-verify.
+            // Revocation is still caught promptly enough: this check is what
+            // stops a running monitor, at most one interval later.
             val now = nowElapsed()
             if (now - lastPermissionCheckAt >= PERMISSION_CHECK_INTERVAL_MS) {
                 lastPermissionCheckAt = now

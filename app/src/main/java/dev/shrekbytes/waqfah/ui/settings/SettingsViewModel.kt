@@ -5,6 +5,7 @@ import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.shrekbytes.waqfah.data.monitoredapp.MonitoredAppState
+import dev.shrekbytes.waqfah.data.repository.PermissionsRepository
 import dev.shrekbytes.waqfah.data.repository.QuranRepository
 import dev.shrekbytes.waqfah.data.repository.ReadingProgressRepository
 import dev.shrekbytes.waqfah.data.repository.SettingsRepository
@@ -14,7 +15,6 @@ import dev.shrekbytes.waqfah.ui.theme.AccentColor
 import dev.shrekbytes.waqfah.ui.theme.AppTheme
 import dev.shrekbytes.waqfah.ui.theme.hasAccentPicker
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -27,6 +27,8 @@ import javax.inject.Inject
 
 data class SettingsUiState(
     val isActive: Boolean = true,
+    // Toggled on, but a required permission is missing: nothing is watching.
+    val isBlocked: Boolean = false,
     val theme: AppTheme = AppTheme.SYSTEM,
     val accentColor: AccentColor = AccentColor.SAGE,
     val showAccentPicker: Boolean = true,
@@ -42,19 +44,23 @@ class SettingsViewModel @Inject constructor(
     private val readingProgressRepository: ReadingProgressRepository,
     private val monitoredAppState: MonitoredAppState,
     private val supervisor: MonitorSupervisor,
+    private val permissionsRepository: PermissionsRepository,
     quranRepository: QuranRepository,
 ) : ViewModel() {
 
     private val totalCount = MutableStateFlow(0)
+    private val permissionsMissing = MutableStateFlow(!permissionsRepository.hasRequiredPermissions())
 
     val uiState: StateFlow<SettingsUiState> = combine(
         settingsRepository.loadedPreferences.filterNotNull(),
         readingProgressRepository.readCount,
         monitoredAppState.monitoredPackages,
         totalCount,
-    ) { prefs, readCount, monitored, total ->
+        permissionsMissing,
+    ) { prefs, readCount, monitored, total, missing ->
         SettingsUiState(
             isActive = prefs.appActive,
+            isBlocked = prefs.appActive && missing,
             theme = prefs.theme,
             accentColor = prefs.accentColor,
             showAccentPicker = prefs.theme.hasAccentPicker,
@@ -67,6 +73,11 @@ class SettingsViewModel @Inject constructor(
 
     init {
         viewModelScope.launch { totalCount.value = quranRepository.totalVerseCount() }
+    }
+
+    // Permissions change only in system settings, so every return re-reads them.
+    fun refreshPermissions() {
+        permissionsMissing.value = !permissionsRepository.hasRequiredPermissions()
     }
 
     // Reads the persisted value rather than uiState, whose seed renders the

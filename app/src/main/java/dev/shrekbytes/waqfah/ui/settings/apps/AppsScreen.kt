@@ -74,7 +74,6 @@ fun AppsScreen(viewModel: AppsViewModel = hiltViewModel(), onBack: () -> Unit) {
             val minutesFormat = stringResource(R.string.cooldown_value)
             Stepper(
                 value = state.cooldownMinutes,
-                suffix = " min",
                 min = PreferenceLimits.COOLDOWN_MIN_MINUTES,
                 max = PreferenceLimits.COOLDOWN_MAX_MINUTES,
                 valueLabel = { if (it == 0) offLabel else minutesFormat.format(it) },

@@ -36,7 +36,8 @@ jobs:
         uses: gradle/actions/setup-gradle@v5
 
       # Lint and unit tests run against `play` only: the two flavours differ by
-      # nothing but the application ID suffix, so the compiled code is identical.
+      # the application ID suffix and a few BuildConfig.FLAVOR == "play" rows in
+      # Settings and About; `fdroid` is compiled below but not linted or tested.
       - name: Lint
         run: ./gradlew :app:lintPlayDebug --console=plain
 
@@ -56,7 +57,7 @@ jobs:
       # CI has no keystore, so this proves the bundle compiles and packages but
       # says nothing about the signature: with no signing config the task emits
       # an unsigned `app-play-release.aab` (note: no `-unsigned` suffix, unlike
-      # the APK). See docs/play-submission.md.
+      # the APK). See docs/submissions/play-submission.md.
       - name: Bundle Play release (AAB check)
         run: ./gradlew :app:bundlePlayRelease --console=plain
 

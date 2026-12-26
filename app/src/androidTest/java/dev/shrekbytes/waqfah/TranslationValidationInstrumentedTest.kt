@@ -17,7 +17,7 @@ import org.junit.runner.RunWith
 // Runs against real Android runtime classes (the JVM's android.jar stubs can't
 // open real SQLite databases), covering validateSqliteFile — the gate deciding
 // whether a downloaded file ever lands at its target path. Run via
-// ./gradlew :app:connectedDebugAndroidTest on a device/emulator.
+// ./gradlew :app:connectedFdroidDebugAndroidTest on a device/emulator.
 @RunWith(AndroidJUnit4::class)
 class TranslationValidationInstrumentedTest {
 

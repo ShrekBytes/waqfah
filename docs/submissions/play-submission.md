@@ -2,10 +2,10 @@
 
 Working notes for getting Waqfah into Google Play.
 
-**Live in closed testing:**
-<https://play.google.com/store/apps/details?id=dev.shrekbytes.waqfah> — the
-listing resolves only for testers who opted in, so it 404s for everyone else.
-Production access is still pending; see §8.
+**Published:**
+<https://play.google.com/store/apps/details?id=dev.shrekbytes.waqfah>. These
+notes are kept as the record of how the submission was done; the closed-testing
+steps in §8 are history.
 
 - **Application ID (Play build):** `dev.shrekbytes.waqfah`
 - **Application ID (F-Droid build):** `dev.shrekbytes.waqfah.fdroid`
@@ -40,12 +40,12 @@ shared, so every asset below has to satisfy both.
 | --- | --- | --- |
 | App title | ≤ 30 chars | `title.txt` — "Waqfah - Quran before apps" (26) |
 | Short description | ≤ 80 chars | Present, 54 |
-| Full description | ≤ 4000 chars | Present, 2429, plain-text reflowed (§2) |
+| Full description | ≤ 4000 chars | Present, plain-text reflowed (§2) |
 | App icon | 512×512 PNG, no alpha | `images/icon.png` — 512×512 RGB |
 | Feature graphic | 1024×500 PNG/JPEG, no alpha | `images/featureGraphic.png` — 1024×500 RGB |
 | Phone screenshots | 2–8, 320–3840 px | Five at 1080×2400 |
 | Release notes | ≤ 500 chars | **Play needs its own — see below** |
-| Privacy policy URL | Public URL, required | `docs/privacy-policy.html` — needs hosting (§3) |
+| Privacy policy URL | Public URL, required | `docs/privacy-policy.html` — hosted (§3) |
 | Tablet screenshots | Optional | Not supplied; omitting costs tablet placement, nothing else |
 | Promo video | Optional | Not supplied |
 
@@ -124,8 +124,7 @@ Required, because the app requests Usage Access and Display-over-other-apps.
 `docs/privacy-policy.html` is a standalone, dependency-free page carrying the
 same text the app already ships in its policy screen — English and Bengali,
 from `values/strings.xml` and `values-bn/strings.xml`, with the Android device
-backup exception stated explicitly. It needs a public URL before the app can
-be submitted.
+backup exception stated explicitly. Play requires it at a public URL.
 
 **Hosting: `.github/workflows/pages.yml`.** It publishes that one file as the
 site root, so the URL to give Play is:
@@ -140,12 +139,11 @@ manually via `workflow_dispatch`.
 
 **One-time setup, required before the first deploy can succeed:** Settings →
 Pages → Build and deployment → **Source = "GitHub Actions"**. Until that is
-set the deploy job fails. As of 2026-10-05 no Pages site is configured for this
-repository at all.
+set the deploy job fails. It has since been set and the page is live.
 
 Why not point Pages at `/docs` instead — it is one toggle and no new file.
 Because `/docs` is the whole documentation tree: `docs/audits/*.md`,
-`docs/RELEASING.md` and `docs/fdroid-submission.md` would all be served as
+`docs/RELEASING.md` and `docs/submissions/*.md` would all be served as
 indexable pages. Nothing there is confidential — the repository is public under
 AGPL-3.0 — but a store reviewer should not land on maintainer notes, and the
 site root would 404 instead of showing the policy.
@@ -180,7 +178,7 @@ Suggested wording for the reviewer instructions:
 > 2. On the Permissions screen, tap "Usage access" and enable Waqfah in the
 >    system list that opens.
 > 3. Tap "Display over other apps" and enable it in the system list that opens.
-> 4. Open the Apps tab and enable any app (for example, Settings or Calculator).
+> 4. Open Settings > Manage monitored apps and enable any app (for example, Settings or Calculator).
 > 5. Leave Waqfah and open that app. The reading screen appears over it.
 >
 > No account or login is needed. Nothing is restricted behind a sign-in.
@@ -214,11 +212,19 @@ Quran reader has no reason to take on.
 Ads **no** · News app **no** · Government app **no** · Financial features
 **no** · Health **no** · COVID-19 contact tracing **no**.
 
-The donate screen copies a mobile-wallet number to the clipboard. It takes no
-payment, links to no payment page, and sells no digital content, so no
-Payments policy declaration applies. If that screen ever grows a "Donate"
-button that opens an external payment page, re-read the Payments policy before
-shipping it.
+The donate screen copies a mobile-wallet number to the clipboard and links to
+an external support page (`SupportInfo.SUPPORT_URL`), in both flavours. Checked
+against the [Payments policy](https://support.google.com/googleplay/android-developer/answer/9858738)
+and [its FAQ](https://support.google.com/googleplay/android-developer/answer/10281818)
+on 2026-12-26: the FAQ treats a contribution as a peer-to-peer payment, with no
+Play billing required, when 100% of it goes to the creator and it grants no
+access to digital content or services. Section 4's ban on leading users to
+other payment methods exempts Section 3 cases, which include peer-to-peer
+payments.
+
+That holds only while donating unlocks nothing in the app — no badge, theme or
+feature. The policy does not say how payment-processor fees or cryptocurrency
+affect the 100% condition.
 
 ### Foreground service type
 
@@ -351,7 +357,7 @@ Verified end to end, in both signing configurations:
   bytes. `signPlayReleaseBundle` still appears in the task graph but becomes a
   no-op copy.
 
-Note the naming asymmetry: the unsigned APK is `app-release-unsigned.apk`, but
+Note the naming asymmetry: the unsigned APK is `app-play-release-unsigned.apk`, but
 the unsigned bundle is plain `app-play-release.aab` with no `-unsigned` suffix.
 Do not use the filename to tell whether a bundle is signed — check with
 `keytool -printcert -jarfile`.
@@ -436,8 +442,8 @@ before they install**, not after they report it as broken.
 >    the Android list that opens. Come back and tap **Display over other apps**
 >    and switch it on too. Both of these are in Android's own settings, not
 >    inside the app, so it feels like leaving the app. That is normal.
-> 4. Go to the **Apps** tab and turn on a couple of apps you use often —
->    anything, say your messaging app and a game.
+> 4. Go to **Settings > Manage monitored apps** and turn on a couple of apps
+>    you use often — anything, say your messaging app and a game.
 > 5. Now leave Waqfah and open one of those apps. A screen with a Quranic verse
 >    should appear over it. Read it or tap to skip, and you continue into the
 >    app.
@@ -523,7 +529,10 @@ already 24-bit RGB — confirm with
 
 ---
 
-## 8. Remaining steps
+## 8. Closed testing (completed)
+
+Written while the closed test was running. The app has since been published,
+and the Bengali listing exists at `fastlane/metadata/android/bn-BD/`.
 
 The account is **personal**, so the closed test is the critical path and
 everything else is parallel work that fits inside its 14 days.
@@ -587,4 +596,4 @@ The F-Droid MR
 ([!50834](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/50834)) merged,
 and the app is published at
 <https://f-droid.org/packages/dev.shrekbytes.waqfah.fdroid/>. Nothing there is
-on the Play critical path; see `docs/fdroid-submission.md` §4.
+on the Play critical path; see `fdroid-submission.md` §4.
