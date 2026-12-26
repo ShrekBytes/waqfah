@@ -4,7 +4,7 @@
 - **Device:** POCO X3 NFC, Android 15 custom ROM. Tested with the `fdroid` debug build; the Play install on the phone was left alone.
 - **Baseline:** 248 unit tests, 38 instrumented tests (on the device), `lintPlayDebug` (0 errors) and the R8 release build all pass.
 - **Verification:** a second, independent pass tried to disprove every finding. All six "fix first" bugs held; four proposed fixes and several details were corrected, and the text below is the corrected version.
-- **Status:** no finding is fixed yet; the six "fix first" ones are next, on `fix/audit-findings`. The clean-up done alongside changes no behaviour; see the end.
+- **Status:** the six "fix first" findings are fixed on `fix/audit-findings` and re-checked on the same device. Medium and low findings are open. The clean-up done alongside changes no behaviour; see the end.
 
 **Evidence labels.** *Reproduced*: seen on the device. *Code*: confirmed by reading the code. *Traced*: reported by a code-tracing pass and not independently re-checked.
 
