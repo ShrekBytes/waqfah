@@ -37,7 +37,7 @@ import kotlinx.coroutines.sync.withLock
 //
 // Everything impure arrives through the constructor: the signals it
 // subscribes to (preferences, downloaded translation ids, the progress-reset
-// nudge) as flows, the bookmark collection — its published set and its toggle
+// nudge, the reads-changed signal) as flows, the bookmark collection — its published set and its toggle
 // — as BookmarkCollection, verse movement as VerseSequence (the mushaf's
 // selection, the bookmark collection's stepper, or the composite the
 // interstitial is handed — see ADR-0006), and the
@@ -53,6 +53,11 @@ class ReadingSession(
     // (ReadingProgressRepository.progressReset). The session reads the value
     // to recognise the echo of its own resets — see lastSelfInitiatedReset.
     private val progressReset: StateFlow<Int>,
+    // Emits after every write to the read history, whichever session made it
+    // (ReadingProgressRepository.readCount). Only the emission matters, never
+    // the value: a mark plus an unmark leaves the count equal, so this must not
+    // be de-duplicated on its way here.
+    private val readsChanged: Flow<Int>,
     private val ports: ReadingPorts,
     // The sequence this session walks: the whole mushaf on Home and on the
     // tour's practice card, the reader's bookmark collection on the Bookmarks
@@ -190,6 +195,21 @@ class ReadingSession(
                     } else {
                         render(latestPrefs)
                     }
+                }
+            }
+        }
+        // A read made elsewhere — the pause, or the other tab's card on the same
+        // ayah — must land on this card. The pill's tap toggles against the
+        // database, so a pill still saying "Mark Read" over an ayah that is
+        // already read would delete that read. Only the read facts are
+        // refreshed: the ayah on screen never moves for it.
+        scope.launch {
+            readsChanged.collect {
+                mutationMutex.withLock {
+                    val verse = currentVerse ?: return@withLock
+                    val read = isRead(verse.id)
+                    val completed = isEverythingRead() && !completionDismissed
+                    _uiState.update { it.copy(isMarkedRead = read, isCompleted = completed) }
                 }
             }
         }

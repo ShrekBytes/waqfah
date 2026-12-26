@@ -61,6 +61,7 @@ class InterstitialReadingViewModel @Inject constructor(
         preferences = settingsRepository.loadedPreferences.filterNotNull(),
         downloadedIds = translationRepository.downloadedIds,
         progressReset = readingProgressRepository.progressReset,
+        readsChanged = readingProgressRepository.readCount,
         ports = ports,
         verseSelection = verseSequence,
         bookmarks = bookmarks,
