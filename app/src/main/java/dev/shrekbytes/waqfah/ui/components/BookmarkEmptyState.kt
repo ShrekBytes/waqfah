@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material3.Icon
@@ -40,7 +42,8 @@ import dev.shrekbytes.waqfah.ui.theme.WaqfahTheme
 // One layout serves all three.
 //
 // The caller supplies the space: the card hands it the height the card body
-// would have used, the list the space under its title.
+// would have used, the list the space under its title. The block centres in that
+// space and scrolls when it is taller, as in landscape or at a large font size.
 //
 // The mark is the reader's own future state — a filled ribbon, which is what a
 // saved bookmark looks like — drawn bare, with no disc behind it, for the same
@@ -59,7 +62,7 @@ import dev.shrekbytes.waqfah.ui.theme.WaqfahTheme
 fun BookmarkEmptyState(modifier: Modifier = Modifier) {
     val colors = WaqfahTheme.colors
     Column(
-        modifier.padding(horizontal = 32.dp),
+        modifier.verticalScroll(rememberScrollState()).padding(horizontal = 32.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {

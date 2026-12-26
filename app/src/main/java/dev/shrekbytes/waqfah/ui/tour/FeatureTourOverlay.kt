@@ -25,8 +25,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Icon
@@ -226,7 +228,7 @@ private fun HeaderDots(selected: Int, count: Int) {
 @Composable
 private fun FlowPage(step: TourStep.Flow) {
     val colors = WaqfahTheme.colors
-    Column(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         Box(
             Modifier
                 .weight(1f)
@@ -248,7 +250,7 @@ private fun FlowPage(step: TourStep.Flow) {
             Spacer(Modifier.height(4.dp))
             Text(
                 stringResource(R.string.tour_flow_hint),
-                color = colors.ink.copy(alpha = 0.72f),
+                color = colors.ink,
                 fontSize = 12.sp,
                 lineHeight = 16.sp,
             )
@@ -282,7 +284,7 @@ private fun FlowPage(step: TourStep.Flow) {
 @Composable
 private fun InfoPage(step: TourStep.Info) {
     val colors = WaqfahTheme.colors
-    Column(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         Box(
             Modifier
                 .weight(1f)
@@ -296,7 +298,7 @@ private fun InfoPage(step: TourStep.Info) {
         TourInstructionCard {
             Text(stringResource(step.titleRes), color = colors.ink, fontSize = 14.5.sp, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(4.dp))
-            Text(stringResource(step.bodyRes), color = colors.ink.copy(alpha = 0.72f), fontSize = 12.sp, lineHeight = 16.sp)
+            Text(stringResource(step.bodyRes), color = colors.ink, fontSize = 12.sp, lineHeight = 16.sp)
         }
     }
 }
@@ -307,7 +309,7 @@ private fun InfoPage(step: TourStep.Info) {
 @Composable
 private fun SettingsPage(step: TourStep.SettingRows) {
     val colors = WaqfahTheme.colors
-    Column(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         Box(
             Modifier
                 .weight(1f)
@@ -321,7 +323,7 @@ private fun SettingsPage(step: TourStep.SettingRows) {
         TourInstructionCard {
             Text(stringResource(step.titleRes), color = colors.ink, fontSize = 14.5.sp, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(3.dp))
-            Text(stringResource(step.hintRes), color = colors.inkMuted, fontSize = 12.sp)
+            Text(stringResource(step.hintRes), color = colors.ink, fontSize = 12.sp)
             // No explicit spacer here: each row already carries 7dp top padding,
             // so an added gap stacks on top of it and detaches the list from
             // the header (the bug this replaces had 8dp + 7dp = ~15dp+leading).
@@ -340,7 +342,7 @@ private fun SettingsPage(step: TourStep.SettingRows) {
                     Column {
                         Text(stringResource(row.labelRes), color = colors.ink, fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold)
                         Spacer(Modifier.height(1.dp))
-                        Text(stringResource(row.descRes), color = colors.inkMuted, fontSize = 12.sp, lineHeight = 15.sp)
+                        Text(stringResource(row.descRes), color = colors.ink, fontSize = 12.sp, lineHeight = 15.sp)
                     }
                 }
             }
@@ -438,7 +440,7 @@ private fun TryItPage(
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(step.titleRes), color = colors.ink, fontSize = 14.5.sp, fontWeight = FontWeight.SemiBold)
                     Spacer(Modifier.height(3.dp))
-                    Text(stringResource(step.bodyRes), color = colors.ink.copy(alpha = 0.72f), fontSize = 12.sp, lineHeight = 16.sp)
+                    Text(stringResource(step.bodyRes), color = colors.ink, fontSize = 12.sp, lineHeight = 16.sp)
                 }
                 // Reserved 22dp slot: the tick never changes layout, and being
                 // a plain glyph (not a pill/button) reads as status, not CTA.

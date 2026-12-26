@@ -106,7 +106,7 @@ fun FaqScreen(onStartTour: () -> Unit, onBack: () -> Unit) {
                     Spacer(Modifier.height(2.dp))
                     Text(
                         stringResource(R.string.faq_tour_desc),
-                        color = colors.ink.copy(alpha = 0.72f),
+                        color = colors.ink,
                         fontSize = 12.sp,
                         lineHeight = 16.sp,
                     )
@@ -200,7 +200,7 @@ private fun ExpandableRow(item: FaqItem) {
                     )
                     Text(
                         stringResource(image.captionRes),
-                        color = colors.inkSoft,
+                        color = colors.inkMuted,
                         fontSize = 11.5.sp,
                         lineHeight = 16.sp,
                         modifier = Modifier.padding(start = 6.dp, end = 6.dp, top = 8.dp),

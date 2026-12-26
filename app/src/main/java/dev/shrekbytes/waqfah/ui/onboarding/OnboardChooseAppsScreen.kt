@@ -21,6 +21,7 @@ import dev.shrekbytes.waqfah.ui.components.WaqfahSearchField
 import dev.shrekbytes.waqfah.ui.settings.apps.AppRow
 import dev.shrekbytes.waqfah.ui.settings.apps.AppsListSkeleton
 import dev.shrekbytes.waqfah.ui.settings.apps.AppsViewModel
+import dev.shrekbytes.waqfah.ui.settings.apps.RefreshAppsOnResume
 import dev.shrekbytes.waqfah.ui.theme.WaqfahTheme
 
 // Uses OnboardingScaffold: since the scaffold's content slot is container-
@@ -33,6 +34,7 @@ fun OnboardChooseAppsScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val colors = WaqfahTheme.colors
+    RefreshAppsOnResume(viewModel)
 
     OnboardingScaffold(
         step = 2,
@@ -61,7 +63,8 @@ fun OnboardChooseAppsScreen(
             state.isLoading -> AppsListSkeleton(Modifier.weight(1f))
             state.apps.isEmpty() -> EmptyListNote(stringResource(R.string.no_apps_found))
             else -> LazyColumn(Modifier.weight(1f)) {
-                items(state.apps, key = { it.app.packageName }) { row ->
+                // Unkeyed, like AppsScreen's list.
+                items(state.apps) { row ->
                     AppRow(row, onClick = { viewModel.toggle(row.app) })
                 }
             }

@@ -2,16 +2,21 @@ package dev.shrekbytes.waqfah.ui.settings.display
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -21,6 +26,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -211,6 +217,8 @@ fun ReadingDisplayScreen(
     }
 }
 
+// Label and value share a row while they fit; a longer pair drops the value to
+// its own line, so neither squeezes the other or the chevron.
 @Composable
 private fun TranslationLinkField(
     label: String,
@@ -222,10 +230,22 @@ private fun TranslationLinkField(
 ) {
     val colors = WaqfahTheme.colors
     val name = TranslationLibrary.resolveActive(language, storedId, downloadedIds).name
-    InlineField(label, showDivider = showDivider, onClick = { onClick(language) }) {
+    FlowRow(
+        Modifier
+            .fillMaxWidth()
+            // Clip before clickable so the ripple is bounded to a rounded rect.
+            .clip(RoundedCornerShape(10.dp))
+            .clickable { onClick(language) }
+            .padding(horizontal = 6.dp, vertical = 16.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+        itemVerticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(label, color = colors.ink, fontSize = 13.5.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(end = 12.dp))
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(name, color = colors.inkMuted, fontSize = 13.sp)
+            Text(name, color = colors.inkMuted, fontSize = 13.sp, modifier = Modifier.weight(1f, fill = false))
             ChevronIcon(direction = ChevronDirection.RIGHT, tint = colors.inkSoft, modifier = Modifier.size(10.dp))
         }
     }
+    if (showDivider) HorizontalDivider(color = colors.line)
 }

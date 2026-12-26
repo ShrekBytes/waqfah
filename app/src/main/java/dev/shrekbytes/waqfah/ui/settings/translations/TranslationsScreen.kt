@@ -74,10 +74,15 @@ private fun TranslationRow(
     Column(Modifier.fillMaxWidth().padding(vertical = 14.dp)) {
         Row(
             Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(row.meta.name, color = colors.ink, fontSize = 14.5.sp, fontWeight = FontWeight.Medium)
+            Text(
+                row.meta.name,
+                color = colors.ink,
+                fontSize = 14.5.sp,
+                fontWeight = FontWeight.Medium,
+                modifier = Modifier.weight(1f).padding(end = 12.dp),
+            )
             Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
                 when {
                     row.isDownloading -> Text(
@@ -85,7 +90,7 @@ private fun TranslationRow(
                         row.downloadProgress
                             ?.let { stringResource(R.string.downloading_percent, (it * 100).roundToInt()) }
                             ?: stringResource(R.string.downloading),
-                        color = colors.inkMuted.copy(alpha = 0.5f),
+                        color = colors.inkMuted,
                         fontSize = 12.5.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -136,7 +141,7 @@ private fun TranslationRow(
         if (row.errorMessage != null) {
             Text(
                 row.errorMessage,
-                color = colors.danger.copy(alpha = 0.85f),
+                color = colors.danger,
                 fontSize = 11.5.sp,
                 lineHeight = 15.sp,
                 modifier = Modifier.padding(top = 4.dp),

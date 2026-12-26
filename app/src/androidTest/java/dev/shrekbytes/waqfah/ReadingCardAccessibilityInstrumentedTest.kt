@@ -2,7 +2,9 @@ package dev.shrekbytes.waqfah
 
 import android.content.Context
 import androidx.annotation.StringRes
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHasClickAction
@@ -10,14 +12,16 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.test.core.app.ApplicationProvider
 import dev.shrekbytes.waqfah.ui.reading.ReadingCard
+import dev.shrekbytes.waqfah.ui.reading.ReadingControlsVisibility
 import dev.shrekbytes.waqfah.ui.reading.ReadingUiState
 import dev.shrekbytes.waqfah.ui.theme.WaqfahTheme
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
 // What the reading card announces, and nothing else.
 //
-// This is the codebase's only Compose test, and it is deliberately narrow. The
+// Like the settings rows' suite beside it, this is deliberately narrow. The
 // card's *behaviour* is already covered where it lives — the session and store
 // seams have JVM suites — so a test that tapped a control and asserted a
 // callback would buy nothing. What no JVM test can reach is the announcement:
@@ -138,11 +142,54 @@ class ReadingCardAccessibilityInstrumentedTest {
             .assertDoesNotExist()
     }
 
+    @Test
+    fun hiddenControls_becomeActionsOnTheMarkReadPill() {
+        renderCard(
+            state = defaultState(isSaved = true),
+            onShare = { },
+            controls = ReadingControlsVisibility(
+                showShare = false,
+                showBookmarkToggle = false,
+                showPrevNextArrows = false,
+            ),
+        )
+
+        assertEquals(
+            listOf(
+                string(R.string.cd_next_ayah),
+                string(R.string.cd_prev_ayah),
+                string(R.string.cd_bookmark) + ", " + string(R.string.cd_bookmark_saved),
+                string(R.string.cd_share),
+            ),
+            pillActions(),
+        )
+    }
+
+    @Test
+    fun visibleOrAbsentControls_addNoActions() {
+        // On screen already, so repeating them would only double the menu; and a
+        // control the host never had is not offered at all.
+        renderCard(
+            onShare = null,
+            onToggleBookmark = null,
+            controls = ReadingControlsVisibility(showShare = false, showBookmarkToggle = false),
+        )
+
+        assertEquals(emptyList<String>(), pillActions())
+    }
+
+    private fun pillActions(): List<String> =
+        composeTestRule.onNodeWithContentDescription(string(R.string.mark_read))
+            .fetchSemanticsNode().config
+            .getOrNull(SemanticsActions.CustomActions).orEmpty().map { it.label }
+
     private fun renderCard(
         state: ReadingUiState = defaultState(),
         onGoToAyah: (() -> Unit)? = null,
         @StringRes goToAyahLabelRes: Int = R.string.cd_goto_header,
         onToggleBookmark: (() -> Unit)? = { },
+        onShare: (() -> Unit)? = null,
+        controls: ReadingControlsVisibility = ReadingControlsVisibility(),
     ) {
         composeTestRule.setContent {
             WaqfahTheme {
@@ -159,6 +206,8 @@ class ReadingCardAccessibilityInstrumentedTest {
                     onGoToAyah = onGoToAyah,
                     goToAyahLabelRes = goToAyahLabelRes,
                     onToggleBookmark = onToggleBookmark,
+                    onShare = onShare,
+                    controls = controls,
                     bottomBar = { },
                 )
             }

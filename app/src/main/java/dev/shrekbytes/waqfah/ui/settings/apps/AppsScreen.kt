@@ -23,6 +23,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -34,6 +35,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.shrekbytes.waqfah.R
 import dev.shrekbytes.waqfah.data.model.PreferenceLimits
@@ -50,6 +53,7 @@ import dev.shrekbytes.waqfah.ui.theme.WaqfahTheme
 fun AppsScreen(viewModel: AppsViewModel = hiltViewModel(), onBack: () -> Unit) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val colors = WaqfahTheme.colors
+    RefreshAppsOnResume(viewModel)
 
     // Not SettingsScaffold: the app list needs a LazyColumn rather than one big
     // scrolling Column.
@@ -97,12 +101,23 @@ fun AppsScreen(viewModel: AppsViewModel = hiltViewModel(), onBack: () -> Unit) {
             state.isLoading -> AppsListSkeleton(Modifier.weight(1f))
             state.apps.isEmpty() -> EmptyListNote(stringResource(R.string.no_apps_found))
             else -> LazyColumn(Modifier.weight(1f)) {
-                items(state.apps, key = { it.app.packageName }) { row ->
+                // Unkeyed on purpose: with keys the list holds its place by row, so
+                // the apps pinned as it opens would land above the visible top.
+                items(state.apps) { row ->
                     AppRow(row, onClick = { viewModel.toggle(row.app) })
                 }
             }
         }
     }
+}
+
+// internal, not private: reused by OnboardChooseAppsScreen. The saved token is
+// what tells one opening of the list from the next: it survives a rotation and
+// goes when the screen is popped.
+@Composable
+internal fun RefreshAppsOnResume(viewModel: AppsViewModel) {
+    val opening = rememberSaveable { System.nanoTime() }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.onListResumed(opening) }
 }
 
 // internal, not private: reused by OnboardChooseAppsScreen. Rows sized to match

@@ -109,7 +109,7 @@ fun DonateScreen(onBack: () -> Unit) {
                     Text(
                         account.method +
                             if (account.accountType.isNotBlank()) " (${account.accountType})" else "",
-                        color = colors.inkMuted,
+                        color = colors.ink,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -125,7 +125,7 @@ fun DonateScreen(onBack: () -> Unit) {
                     Icon(Icons.Default.Check, contentDescription = null, tint = colors.accent, modifier = Modifier.padding(end = 6.dp))
                     Text(stringResource(R.string.copied), color = colors.accent, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
                 } else {
-                    Text(stringResource(R.string.tap_to_copy), color = colors.inkMuted, fontSize = 12.sp)
+                    Text(stringResource(R.string.tap_to_copy), color = colors.ink, fontSize = 12.sp)
                 }
             }
             Spacer(Modifier.height(10.dp))

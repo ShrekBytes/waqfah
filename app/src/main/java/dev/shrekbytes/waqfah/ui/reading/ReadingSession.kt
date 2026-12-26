@@ -214,9 +214,9 @@ class ReadingSession(
             }
         }
         // The collection's published set is the change signal for three things:
-        // the saved state of the ayah on screen — a save made anywhere else,
-        // the interstitial or another card, must land here without a re-render
-        // or a manual refresh — the collection's own emptiness, because on a
+        // the saved state of the ayah on screen and its peeked neighbours — a
+        // save made anywhere else, the interstitial or another card, must land
+        // here without a re-render or a manual refresh — the collection's own emptiness, because on a
         // collection-scoped session the collection *is* the content, and the
         // same rule one step milder: the ayah on screen leaving the collection
         // while others remain, which leaves the card showing a verse the walk
@@ -258,7 +258,10 @@ class ReadingSession(
                         !verseSelection.isMushafWide && shown != null && shown.id !in saved ->
                             stepOffRemovedAyahLocked(saved)
 
-                        else -> shown?.let { verse -> refreshSavedStateLocked(verse) }
+                        else -> shown?.let { verse ->
+                            refreshSavedStateLocked(verse)
+                            refreshPreviewsLocked(verse)
+                        }
                     }
                 }
             }
@@ -347,6 +350,17 @@ class ReadingSession(
     // interstitial — can never disagree about a verse.
     private suspend fun refreshSavedStateLocked(verse: VerseEntity) {
         _uiState.update { it.copy(isSaved = bookmarks.isSaved(verse.id)) }
+    }
+
+    // Caller must hold mutationMutex. A change to the collection reaches the
+    // peeked neighbours twice over: each draws its own saved-mark, and on a
+    // collection-scoped walk the collection decides which ayah a neighbour is.
+    // Left alone, the peek would promise one ayah and the swipe land on another.
+    private suspend fun refreshPreviewsLocked(verse: VerseEntity) {
+        val downloaded = downloadedIds.value
+        val next = verseSelection.next(verse.id)?.let { buildPreview(it, latestPrefs, downloaded) }
+        val previous = verseSelection.previous(verse.id)?.let { buildPreview(it, latestPrefs, downloaded) }
+        _uiState.update { it.copy(nextPreview = next, previousPreview = previous) }
     }
 
     // Caller must hold mutationMutex. The ayah on screen left the collection
