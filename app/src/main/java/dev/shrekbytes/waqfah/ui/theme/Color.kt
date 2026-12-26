@@ -13,37 +13,40 @@ data class AccentVariant(val accent: Color, val soft: Color, val ink: Color)
 // other four each need their own hand-tuned soft/ink — a generic
 // background-lerp for "soft" and a luminance-threshold guess for "ink"
 // visibly drift from these, especially in Dark theme, so every value below
-// is taken directly from the prototype's per-accent, per-mode color table
-// rather than derived at runtime. `swatch` is only the color shown for the
-// picker button itself (always the light variant, matching the prototype's
-// static swatch buttons).
+// is hand-written per accent and per mode rather than derived at runtime.
+// `swatch` is only the color shown for the picker button itself (always the
+// light variant, matching the prototype's static swatch buttons).
+//
+// Each light accent is as light as it can be while still reading at 4.5:1 on its
+// own `soft`, which is where accent text is hardest to read (the selected tab,
+// the Grant pill). PaletteContrastTest holds every palette to that.
 //
 // These are the BASE themes' values. The material palettes below deliberately
 // do not reuse `ink` — see the note there.
 enum class AccentColor(val swatch: Color, val light: AccentVariant, val dark: AccentVariant) {
     SAGE(
-        swatch = Color(0xFF71835F),
-        light = AccentVariant(accent = Color(0xFF71835F), soft = Color(0xFFE3E8DA), ink = Color(0xFFFBFAF6)),
+        swatch = Color(0xFF5D6B4E),
+        light = AccentVariant(accent = Color(0xFF5D6B4E), soft = Color(0xFFE3E8DA), ink = Color(0xFFFBFAF6)),
         dark = AccentVariant(accent = Color(0xFF93A87D), soft = Color(0xFF323A28), ink = Color(0xFF1E1C18)),
     ),
     CLAY(
-        swatch = Color(0xFFA6634C),
-        light = AccentVariant(accent = Color(0xFFA6634C), soft = Color(0xFFF1E3DC), ink = Color(0xFFFBF7F5)),
+        swatch = Color(0xFF925743),
+        light = AccentVariant(accent = Color(0xFF925743), soft = Color(0xFFF1E3DC), ink = Color(0xFFFBF7F5)),
         dark = AccentVariant(accent = Color(0xFFC98F79), soft = Color(0xFF3D2C25), ink = Color(0xFF211714)),
     ),
     SLATE(
-        swatch = Color(0xFF5E7A93),
-        light = AccentVariant(accent = Color(0xFF5E7A93), soft = Color(0xFFDFE7ED), ink = Color(0xFFF7FAFC)),
+        swatch = Color(0xFF51697F),
+        light = AccentVariant(accent = Color(0xFF51697F), soft = Color(0xFFDFE7ED), ink = Color(0xFFF7FAFC)),
         dark = AccentVariant(accent = Color(0xFF86A4BE), soft = Color(0xFF25313B), ink = Color(0xFF151B20)),
     ),
     PLUM(
-        swatch = Color(0xFF8B6483),
-        light = AccentVariant(accent = Color(0xFF8B6483), soft = Color(0xFFEBE0E8), ink = Color(0xFFFAF6F9)),
+        swatch = Color(0xFF7C5975),
+        light = AccentVariant(accent = Color(0xFF7C5975), soft = Color(0xFFEBE0E8), ink = Color(0xFFFAF6F9)),
         dark = AccentVariant(accent = Color(0xFFAC8AA3), soft = Color(0xFF332830), ink = Color(0xFF1C161A)),
     ),
     OCHRE(
-        swatch = Color(0xFF9C7936),
-        light = AccentVariant(accent = Color(0xFF9C7936), soft = Color(0xFFF0E6CC), ink = Color(0xFFFBF8F0)),
+        swatch = Color(0xFF7E622C),
+        light = AccentVariant(accent = Color(0xFF7E622C), soft = Color(0xFFF0E6CC), ink = Color(0xFFFBF8F0)),
         dark = AccentVariant(accent = Color(0xFFC7A667), soft = Color(0xFF39301E), ink = Color(0xFF1E1A10)),
     ),
 }
@@ -62,8 +65,8 @@ fun AccentColor.displayName(): String = when (this) {
 internal object BasePalettes {
     val Light = WaqfahColors(
         background = Color(0xFFF6F3EC), ink = Color(0xFF2A2823),
-        inkMuted = Color(0xFF8A8275), inkSoft = Color(0xFFB7AF9C),
-        line = Color(0xFFE4DFD2), accent = Color(0xFF71835F),
+        inkMuted = Color(0xFF736C61), inkSoft = Color(0xFFB7AF9C),
+        line = Color(0xFFE4DFD2), accent = Color(0xFF5D6B4E),
         accentInk = Color(0xFFFBFAF6), accentSoft = Color(0xFFE3E8DA),
         danger = Color(0xFFA15C4B),
     )
@@ -76,7 +79,7 @@ internal object BasePalettes {
     )
     val Stone = WaqfahColors(
         background = Color(0xFFB0BAB0), ink = Color(0xFF363E35),
-        inkMuted = Color(0xFF4E574E), inkSoft = Color(0xFF798279),
+        inkMuted = Color(0xFF414941), inkSoft = Color(0xFF798279),
         line = Color(0xFF9EA79E), accent = Color(0xFF363E35),
         accentInk = Color(0xFFB0BAB0), accentSoft = Color(0xFFA4AEA4),
         danger = Color(0xFF363E35),
@@ -125,27 +128,27 @@ internal object BasePalettes {
     val MaterialLight: Map<AccentColor, WaqfahColors> = mapOf(
         AccentColor.SAGE to materialLight(
             AccentColor.SAGE,
-            background = 0xFFF5FBEE, ink = 0xFF252920, inkMuted = 0xFF6C7563,
+            background = 0xFFF5FBEE, ink = 0xFF252920, inkMuted = 0xFF697261,
             inkSoft = 0xFFA5AE9B, line = 0xFFD4DDC9, accentInk = 0xFFEEFBE1,
         ),
         AccentColor.CLAY to materialLight(
             AccentColor.CLAY,
-            background = 0xFFFFF8F5, ink = 0xFF312521, inkMuted = 0xFF846D65,
+            background = 0xFFFFF8F5, ink = 0xFF312521, inkMuted = 0xFF826B63,
             inkSoft = 0xFFBFA69D, line = 0xFFEFD4CC, accentInk = 0xFFFFF4F1,
         ),
         AccentColor.SLATE to materialLight(
             AccentColor.SLATE,
-            background = 0xFFF5FAFF, ink = 0xFF202931, inkMuted = 0xFF637484,
+            background = 0xFFF5FAFF, ink = 0xFF202931, inkMuted = 0xFF617282,
             inkSoft = 0xFF9CADBE, line = 0xFFCADCEE, accentInk = 0xFFF0F7FF,
         ),
         AccentColor.PLUM to materialLight(
             AccentColor.PLUM,
-            background = 0xFFFFF7FD, ink = 0xFF2F252C, inkMuted = 0xFF7F6D7B,
+            background = 0xFFFFF7FD, ink = 0xFF2F252C, inkMuted = 0xFF7C6B78,
             inkSoft = 0xFFB9A6B4, line = 0xFFE9D4E4, accentInk = 0xFFFFF3FC,
         ),
         AccentColor.OCHRE to materialLight(
             AccentColor.OCHRE,
-            background = 0xFFFFF8EF, ink = 0xFF2D271E, inkMuted = 0xFF7C7060,
+            background = 0xFFFFF8EF, ink = 0xFF2D271E, inkMuted = 0xFF7A6E5F,
             inkSoft = 0xFFB6A998, line = 0xFFE6D8C5, accentInk = 0xFFFFF5E7,
         ),
     )

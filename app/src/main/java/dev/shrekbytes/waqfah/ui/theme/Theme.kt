@@ -57,7 +57,8 @@ private fun WaqfahColors.withAccent(accentColor: AccentColor, isDark: Boolean): 
     return copy(accent = variant.accent, accentInk = variant.ink, accentSoft = variant.soft)
 }
 
-private fun resolveColors(theme: AppTheme, isSystemDark: Boolean, accentColor: AccentColor): WaqfahColors =
+// internal so PaletteContrastTest checks the colors each theme really resolves to.
+internal fun resolveColors(theme: AppTheme, isSystemDark: Boolean, accentColor: AccentColor): WaqfahColors =
     when (theme) {
         AppTheme.SYSTEM -> if (isSystemDark) BasePalettes.Dark.withAccent(accentColor, isDark = true)
         else BasePalettes.Light.withAccent(accentColor, isDark = false)

@@ -8,10 +8,10 @@ colors:
   # + Theme.kt.
   paper: "#F6F3EC"
   ink: "#2A2823"
-  ink-muted: "#8A8275"
+  ink-muted: "#736C61"
   ink-soft: "#B7AF9C"
   hairline: "#E4DFD2"
-  sage: "#71835F"
+  sage: "#5D6B4E"
   sage-ink: "#FBFAF6"
   sage-soft: "#E3E8DA"
   danger: "#A15C4B"
@@ -110,15 +110,15 @@ Stone. Every value below is hand-written per palette and per mode (never
 runtime-derived), so treat `ui/theme/Color.kt` as the source of truth.
 
 ### Primary
-- **Sage** (`sage`, light `#71835F` / dark `#93A87D`): the default accent.
+- **Sage** (`sage`, light `#5D6B4E` / dark `#93A87D`): the default accent.
   Selected pills, primary buttons, progress, links, the mark-read pending
   state. Each of the five accents ships its own hand-tuned soft and ink
   companions for light and dark (see variant table).
 
 ### Secondary
-The accent picker's alternatives, light/dark pairs — **Clay** (`#A6634C` /
-`#C98F79`), **Slate** (`#5E7A93` / `#86A4BE`), **Plum** (`#8B6483` /
-`#AC8AA3`), **Ochre** (`#9C7936` / `#C7A667`). Only one is ever live.
+The accent picker's alternatives, light/dark pairs — **Clay** (`#925743` /
+`#C98F79`), **Slate** (`#51697F` / `#86A4BE`), **Plum** (`#7C5975` /
+`#AC8AA3`), **Ochre** (`#7E622C` / `#C7A667`). Only one is ever live.
 
 ### Tertiary
 **Danger** (`#A15C4B` light / `#C97A64` dark): the sole warning voice,
@@ -128,8 +128,9 @@ terracotta rather than red, matching the paper family.
 - **Paper** (`#F6F3EC`): the light background — warm off-white, never pure
   white.
 - **Ink** (`#2A2823`): primary text, warm near-black.
-- **Ink Muted** (`#8A8275`): secondary text.
-- **Ink Soft** (`#B7AF9C`): disabled and tertiary text.
+- **Ink Muted** (`#736C61`): secondary text.
+- **Ink Soft** (`#B7AF9C`): disabled controls, chevrons and other glyphs. Too
+  pale for words anyone has to read; those take Ink Muted.
 - **Hairline** (`#E4DFD2`): 1dp borders, dividers, toggle track, and — at
   12% alpha — the settings preview card's paper fill.
 
@@ -169,8 +170,15 @@ voice).
 per screen. If a second element needs emphasis, promote it with ink weight,
 not a second color.
 
-**The Ink Ladder Rule.** Text hierarchy is ink → inkMuted → inkSoft, never
-opacity fades of ink and never new grays. Every palette ships all three.
+**The Ink Ladder Rule.** Hierarchy is ink → inkMuted for text, then inkSoft for
+glyphs — never opacity fades of ink and never new grays. Every palette ships all
+three.
+
+**The Readable Rule.** Text reads at 4.5:1 or better (WCAG AA) in every palette:
+ink, inkMuted, accent and danger on the page, ink and accent on accentSoft, and
+accentInk on accent. inkMuted does not reach that on accentSoft, so text on a
+soft-accent card is ink, ranked by size and weight. `PaletteContrastTest`
+enforces the pairs.
 
 **The Hand-Tuned Rule.** Never derive a companion color at runtime (lerps,
 luminance thresholds). Every accent/palette/mode combination is a

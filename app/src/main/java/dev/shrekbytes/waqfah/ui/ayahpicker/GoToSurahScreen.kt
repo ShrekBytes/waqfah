@@ -241,7 +241,7 @@ fun GoToSurahScreen(
                                             ) {
                                                 Box(Modifier.weight(1f)) {
                                                     if (ayahInput.isEmpty()) {
-                                                        Text(stringResource(R.string.goto_ayah_field_placeholder), color = colors.inkSoft, fontSize = 13.5.sp)
+                                                        Text(stringResource(R.string.goto_ayah_field_placeholder), color = colors.inkMuted, fontSize = 13.5.sp)
                                                     }
                                                     BasicTextField(
                                                         value = ayahInput,

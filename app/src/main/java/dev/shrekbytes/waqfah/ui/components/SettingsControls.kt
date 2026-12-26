@@ -240,7 +240,7 @@ fun WaqfahSearchField(
             Icon(Icons.Default.Search, contentDescription = null, tint = colors.inkSoft, modifier = Modifier.size(15.dp))
             Box(Modifier.weight(1f)) {
                 if (value.isEmpty()) {
-                    Text(placeholder, color = colors.inkSoft, fontSize = 14.sp)
+                    Text(placeholder, color = colors.inkMuted, fontSize = 14.sp)
                 }
                 BasicTextField(
                     value = value,
@@ -263,7 +263,7 @@ fun WaqfahSearchField(
 fun EmptyListNote(text: String, modifier: Modifier = Modifier) {
     Text(
         text,
-        color = WaqfahTheme.colors.inkSoft,
+        color = WaqfahTheme.colors.inkMuted,
         fontSize = 13.sp,
         textAlign = TextAlign.Center,
         modifier = modifier.fillMaxWidth().padding(vertical = 28.dp),
