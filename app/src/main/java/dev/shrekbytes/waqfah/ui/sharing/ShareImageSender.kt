@@ -65,17 +65,23 @@ fun rememberShareAyahLauncher(session: ReadingSession): () -> Unit {
     // some OEM — is covered by wiping the staging directory before each write,
     // so nothing accumulates.)
     var pendingFile by remember { mutableStateOf<File?>(null) }
+    // One share at a time, from the tap until the sheet returns. Every share
+    // stages the same file, so a second tap landing mid-render would wipe the
+    // first one's image and stack a second sheet over it.
+    var isSharing by remember { mutableStateOf(false) }
     val chooserLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         pendingFile?.delete()
         pendingFile = null
+        isSharing = false
     }
 
     return remember(session) {
-        {
+        share@{
+            val state = session.uiState.value
+            if (isSharing || state.isLoading || state.isEmpty) return@share
+            isSharing = true
             scope.launch {
                 try {
-                    val state = session.uiState.value
-                    if (state.isLoading || state.isEmpty) return@launch
 
                     val file = stagedShareFile(context)
                     val bitmap = renderShareImage(
@@ -100,6 +106,7 @@ fun rememberShareAyahLauncher(session: ReadingSession): () -> Unit {
                     // A failed share must never take the app down: log and
                     // leave the reader where they were, on the same card.
                     Log.e("ShareImage", "Failed to share ayah", e)
+                    isSharing = false
                 }
             }
         }
