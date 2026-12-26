@@ -31,9 +31,8 @@ ayah says nothing about what is being shared.
 The wordmark is the mirror's one deliberate exception — the only thing on the
 image that is not on the card. It is there because the image travels: it will be
 reposted without context, and an unattributed Quranic card is worse than a quiet
-signature. It stays quiet, in `inkMuted` rather than `inkSoft`, because the
-latter falls to roughly 2:1 contrast on the Dark and Midnight palettes and reads
-as a smudge rather than as a signature.
+signature. It stays quiet; how it is drawn, and why, is under "The page around
+the content".
 
 The share image is not a reading surface. Nothing about it is stateful, no host
 reads from it, and it produces nothing the reader can return to. It is a

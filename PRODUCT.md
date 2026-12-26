@@ -47,8 +47,7 @@ no tracking, no lectures. Digital-wellbeing blockers prevent; Waqfah pauses.
   content and the Arabic interface render RTL.
 - Distribution: separate F-Droid and Google Play builds, each with its own
   application ID; the earlier GitHub Releases APK was dropped when the two
-  store channels split. F-Droid is published; Play is in closed testing,
-  awaiting production access.
+  store channels split. Both are published.
 
 ## Capabilities and Constraints
 
@@ -89,18 +88,20 @@ no tracking, no lectures. Digital-wellbeing blockers prevent; Waqfah pauses.
 
 ## Evidence on Hand
 
-- `README.md` — mechanism, features, permissions table, privacy statement,
-  building/releasing, translation-database contribution format.
+- `README.md` — mechanism, features, permissions, privacy statement, building.
+  Releasing is in `docs/RELEASING.md`; the translation-database contribution
+  format is in `docs/TRANSLATIONS.md`.
 - `CONTEXT.md` — the full ubiquitous-language glossary (source of product
   terminology).
-- `docs/ARCHITECTURE.md` and `docs/adr/0001…0007` — durable behavioral
+- `docs/ARCHITECTURE.md` and `docs/adr/` — durable behavioral
   rulings (trigger stamp at trigger time; toggle governs detection only;
   skipped tour persists nothing; interstitial identity is the class name;
   bookmarks are a second collection; a third reading mode for the
-  interstitial; the share image mirrors the reading card).
+  interstitial; the share image mirrors the reading card; the madda-wajib sign
+  is substituted for older shapers).
 - Bundled data: `app/src/main/assets/databases/quran_core.db`, bundled
   translation DBs (en/sahih, bn/muhiuddinkhan); UI strings in
-  `values/strings.xml` (~270 strings) with a `values-bn` variant; launcher
+  `values/strings.xml` with `values-bn` and `values-ar` variants; launcher
   icons in `mipmap-anydpi`.
 - Absences future work must not fabricate: no testimonials, no press, no
   marketing site, no user research or metrics.

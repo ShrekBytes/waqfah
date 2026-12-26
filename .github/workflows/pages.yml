@@ -5,7 +5,7 @@ name: Privacy policy page
 # Google Play requires a public URL for the privacy policy before an app can be
 # submitted. Publishing only that one file — rather than pointing Pages at
 # `/docs` — keeps the site to the policy alone: a `/docs` source would also
-# serve docs/audits/*.md, docs/RELEASING.md and docs/fdroid-submission.md as
+# serve docs/audits/*.md, docs/RELEASING.md and docs/submissions/*.md as
 # indexable web pages. Nothing there is confidential (the repository is public
 # under AGPL-3.0), but a store reviewer should not land on maintainer notes.
 #

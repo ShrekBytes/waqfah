@@ -219,8 +219,8 @@ separation via dividers or spacing, not boxed cards.
 shadow in the codebase, and `Modifier.shadow` never appears. Depth is
 conveyed three ways only — a 1dp hairline border in `line` (the crisp card
 treatment), a 12%-alpha tint of `line` as a fill (the settings preview
-card's paper), and, in dark themes only, a subtle lightening of floating
-surfaces (the tab bar lerps 7% toward white) to read as a lifted sheet.
+card's paper), and a lightening of floating surfaces to read as a lifted sheet
+(the tab bar lerps toward white: 7% in dark themes, 82% in light ones).
 Never introduce shadows, gradients-as-depth, or blur.
 
 ## Shapes
@@ -267,12 +267,11 @@ card. The reading card is not boxed — see "Signature: the Reading Card".
   on = accent, off = `line` track; real `Role.Switch` semantics.
 
 ### Navigation
-Floating detached pill bar, two destinations (Home, Settings), 20dp side
-insets. Selected tab: accentSoft pill behind a 22dp icon + 11sp SemiBold
-label; unselected: transparent, inkMuted. Selection swaps colors instantly
-(animated color here mid-flight reads as a flash); the pill itself bounces
-via spring scale. Light themes add the 1dp hairline; dark themes lift the
-fill instead.
+Floating detached pill bar, three destinations (Home, Bookmarks, Settings),
+20dp side insets. Selected tab: accentSoft pill behind a 22dp icon + 11sp
+SemiBold label; unselected: transparent, inkMuted. The pill is one shared
+element that slides between tabs, and the icon and label colors tween with it
+(250ms). Light themes add the 1dp hairline.
 
 ### Signature: the Reading Card
 The system's reason to exist, identical on Home and in the interstitial:
@@ -310,6 +309,6 @@ ayahs (no cross-fade lag) and tween smoothly (160ms) on direct taps.
   Material's glyphs read heavier).
 - **Don't** invent grays or fade ink with alpha — climb the ink ladder.
 - **Don't** let a second color compete with the accent on one screen.
-- **Don't** animate a color swap that must feel instant (tab selection,
-  ayah-swipe state) — snap it.
+- **Don't** animate a color swap that must feel instant (ayah-swipe state) —
+  snap it.
 - **Don't** fix Arabic text sizes in `dp` or hardcode LTR around RTL content.
