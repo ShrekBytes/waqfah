@@ -109,6 +109,10 @@ Two more are recommended, but optional:
 - **Notifications** — keeps the monitor's silent, lowest-priority
   notification visible on Android 13+.
 
+<p align="center">
+  <img src="docs/img/onboarding_permissions.png" width="32%" alt="Waqfah's in-app permissions screen: Usage access and Display over other apps listed under Required, and unrestricted battery and notifications under Recommended">
+</p>
+
 Android grants the rest automatically: internet (translation downloads), run at
 startup, and foreground service (the background monitor).
 
