@@ -20,21 +20,29 @@ That's the whole idea. Waqfah isn't trying to stop you from doing anything,
 fix a habit, or change how you use your phone. It fits Quran into the day you
 already have — one ayah at a time, without asking you to build a new routine.
 
-- **A pause, never an obstacle.** Waqfah never blocks, limits, or nags.
 - **Private by design.** No accounts, no tracking, and Waqfah never
   sends your data anywhere.
 - **Set up once.** Pick your apps, grant two permissions, and you're done.
 
-**Install:** [F-Droid](https://f-droid.org/packages/dev.shrekbytes.waqfah.fdroid/)
-· [Google Play](https://play.google.com/store/apps/details?id=dev.shrekbytes.waqfah)
+## Download
+
+- [**F-Droid**](https://f-droid.org/packages/dev.shrekbytes.waqfah.fdroid/) —
+  through the F-Droid client, or as an APK from the package page, which always
+  shows the current version.
+- [**Google Play**](https://play.google.com/store/apps/details?id=dev.shrekbytes.waqfah)
+- Or [build it yourself](#development).
+
+The F-Droid and Play builds are separate — signed by different keys and
+installed side by side, but one can't update the other. Switching between
+them means reinstalling, and each keeps its own data.
 
 ## Features
 
 <p align="center">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="24%" alt="You choose which apps: YouTube, Facebook, WhatsApp, Reddit, Chrome and Discord ticked in the Apps list">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="24%" alt="Understand what you read: the same ayah with English aids in a dark theme and Bengali aids in a light one">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="24%" alt="Pick up where you left off: the surah list with 64 of 286 ayahs read in Al-Baqarah">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="24%" alt="Keep and share the ayahs you love: two ayahs as shareable images, beside the bookmark and share buttons">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="24%" alt="Make it yours: the reading screen in three themes, above the theme and accent colour choices">
 </p>
 
 **Reading**
@@ -53,9 +61,8 @@ already have — one ayah at a time, without asking you to build a new routine.
 
 **The pause**
 
-- You choose exactly which apps get a pause.
 - After a pause, the same app stays quiet for 30 minutes by default. Change
-  the wait, or turn it off.
+  the wait, or turn it off, under *Settings > Manage monitored apps*.
 - Never during calls, never on quick switch-backs. Share-sheet and "Open with"
   entries never count.
 - Skipping is one tap, and never held against you.
@@ -65,27 +72,15 @@ already have — one ayah at a time, without asking you to build a new routine.
 - Seven themes, five accent colours — every theme but Stone takes the picker.
 - English, Bengali or Arabic interface, or follow the system language.
 
-<p align="center">
-  <img src="docs/img/reading-arabic-only.png" width="24%" alt="The reading screen in the Material Dark theme with both aids off: Arabic script alone on an accent-tinted near-black page">
-  <img src="docs/img/reading-bengali.png" width="24%" alt="The Stone theme with the interface, surah name and both aids all set to Bengali: Bengali pronunciation and translation under the ayah, and the surah name and ayah count in Bengali">
-  <img src="docs/img/pause-matte-black.png" width="24%" alt="The pause appearing over Chrome in the Matte Black theme, with Mark Read and Open Chrome buttons">
-  <img src="docs/img/bookmarks-dark.png" width="24%" alt="The Bookmarks tab in the Dark theme showing a saved ayah with the bookmark ribbon filled">
-</p>
-
 ## Getting started
 
 1. **Install and open.** Choose your pronunciation and translation languages.
-2. **Pick your apps.** How long Waqfah waits before showing again for the same
-   app is one setting, under *Settings > Manage monitored apps*.
-3. **Grant two permissions** through Android's own screens — what each one
-   does is described under [Permissions](#permissions) below. Done.
+2. **Pick your apps** — the ones you want a pause before.
+3. **Grant two permissions** through Android's own screens.
+   [Permissions](#permissions) explains them, and the two optional ones.
 
 A short tour then walks you through your first reading on the Home tab —
 skippable.
-
-Onboarding also suggests two settings — *unrestricted battery* and
-*notifications* — that keep the monitor reliable. They're optional:
-declining them never blocks anything.
 
 **Nothing appears?** Two phone settings are the usual cause:
 
@@ -97,33 +92,20 @@ declining them never blocks anything.
 
 More fixes are in the app, under *Settings > FAQ & troubleshooting*.
 
-## Download
-
-- [**F-Droid**](https://f-droid.org/packages/dev.shrekbytes.waqfah.fdroid/) —
-  through the F-Droid client, or as an APK from the package page, which always
-  shows the current version.
-- [**Google Play**](https://play.google.com/store/apps/details?id=dev.shrekbytes.waqfah)
-- Or [build it yourself](#development).
-
-The F-Droid and Play builds are separate — signed by different keys and
-installed side by side, but one can't update the other. Switching between
-them means reinstalling, and each keeps its own data.
-
 ## Privacy
 
-Waqfah collects nothing and sends nothing anywhere.
+Waqfah has no ads, analytics, trackers, or accounts, and sends nothing
+anywhere.
 
-- No ads, analytics, trackers, or accounts.
-- Waqfah keeps everything — monitored apps, reading progress, preferences — on
-  your device.
+- Your monitored apps, reading progress and preferences stay on your device. One
+  honest exception: with Android's device backup turned on, Android itself
+  includes them in your backup.
 - The only network traffic is a translation download you explicitly start:
   fetched over HTTPS from the
   [waqfah-translations][translations-repo] repository and verified against a
   pinned SHA-256 checksum.
 - No accessibility or screen-content permissions — Waqfah cannot see inside
   other apps.
-- One honest exception: with Android's device backup turned on, Android
-  itself includes Waqfah's data in your backup.
 
 ## Permissions
 
@@ -135,16 +117,12 @@ Waqfah requires two permissions:
 - **Display over other apps** — so the reading screen can appear over the
   app that's opening.
 
-Two more are recommended, but optional and never required:
+Two more are recommended, but optional:
 
 - **Unrestricted battery** *(a system setting)* — keeps battery managers
   from stopping the background monitor.
 - **Notifications** — keeps the monitor's silent, lowest-priority
   notification visible on Android 13+.
-
-<p align="center">
-  <img src="docs/img/onboarding_permissions.png" width="32%" alt="Waqfah's in-app permissions screen: Usage access and Display over other apps listed under Required, and unrestricted battery and notifications under Recommended">
-</p>
 
 The rest Android grants on its own, each with a single purpose:
 
@@ -191,7 +169,7 @@ longer exist. Release signing is documented in
 
 ## Credits
 
-Waqfah's own code is AGPL-3.0, and it builds on the work of others:
+Waqfah builds on the work of others:
 
 - **Amiri** and **Digital Khatt Indopak** — the two bundled Arabic fonts
   (Uthmani and Indopak), under SIL OFL 1.1. Their full licence texts ship
