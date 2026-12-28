@@ -10,13 +10,6 @@
   <a href="https://play.google.com/store/apps/details?id=dev.shrekbytes.waqfah"><img src="https://img.shields.io/badge/Get_it_on-Google_Play-01875f?style=for-the-badge&logo=googleplay&logoColor=white&labelColor=2D2D2D" alt="Google Play listing for Waqfah"></a>
 </p>
 
-<p align="center">
-  Download the demo with sound:
-  <a href="docs/videos/waqfah-en.mp4?raw=true">English</a> ·
-  <a href="docs/videos/waqfah-bn.mp4?raw=true">বাংলা</a> ·
-  <a href="docs/videos/waqfah-ar.mp4?raw=true">العربية</a>
-</p>
-
 **Waqfah** (وقفة — "a pause") shows a single Quranic ayah before the apps you
 choose. When you open a monitored app — a social network, a game, a
 calculator, any app at all — Waqfah's reading screen appears first. Read the
