@@ -338,7 +338,7 @@ class TriggerDecision(
         )
 
         // Case-insensitive substrings matched against the resumed activity's
-        // class name to catch a messaging app's OWN call screen (WhatsApp,
+        // simple class name to catch a messaging app's OWN call screen (WhatsApp,
         // Messenger, Telegram, Signal, Viber, Duo, Meet, Discord, Skype,
         // Line, IMO, …). Unlike indirectEntryClasses, this can't be
         // discovered by probing public intent-filters — call screens aren't
@@ -348,13 +348,19 @@ class TriggerDecision(
         // LOG) being skipped once is far cheaper than a pause blocking
         // someone from answering or hanging up. The check runs on every
         // resumed activity, internal navigation included.
-        private val CALL_CLASS_KEYWORDS = listOf("call", "voip", "incall")
+        //
+        // Never the package part: every class of an app whose package happens
+        // to contain a keyword (com.viber.voip) would match, and that app
+        // could never trigger. "caller" is dropped before matching for the
+        // same reason — it names caller-ID apps, not calls.
+        private val CALL_CLASS_KEYWORDS = listOf("call", "voip")
 
         // Pure core of the call-UI rule — the package/class half only; the
         // audio-routing half arrives through the callAudioActive probe.
         internal fun isKnownCallUi(packageName: String, className: String?): Boolean {
             if (packageName in SYSTEM_CALL_PACKAGES) return true
-            return className != null && CALL_CLASS_KEYWORDS.any { className.contains(it, ignoreCase = true) }
+            val simpleName = className?.substringAfterLast('.')?.replace("caller", "", ignoreCase = true) ?: return false
+            return CALL_CLASS_KEYWORDS.any { simpleName.contains(it, ignoreCase = true) }
         }
 
         // Pure core of the interstitial-return rule: did

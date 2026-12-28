@@ -40,16 +40,17 @@ class TranslationCatalogTest {
         }
     }
 
+    // Pinned to a full commit hash, never a branch: checksums ship in the app,
+    // so a file edited on a branch would break downloads in installed versions.
     @Test
-    fun downloadUrls_pointAtExpectedRepoPath() {
-        val expectedPrefix = "https://raw.githubusercontent.com/ShrekBytes/waqfah-translations/main/"
+    fun downloadUrls_pointAtExpectedRepoPath_atAPinnedCommit() {
+        val repo = Regex.escape("https://raw.githubusercontent.com/ShrekBytes/waqfah-translations/")
         TranslationCatalog.all.forEach { meta ->
             meta.downloadUrl?.let { url ->
                 assertTrue(
-                    "'${meta.id}' URL doesn't match its language folder: $url",
-                    url.startsWith(expectedPrefix + meta.language.code + "/"),
+                    "'${meta.id}' URL isn't <repo>/<commit>/<language>/<id>.db: $url",
+                    Regex("$repo[0-9a-f]{40}/${meta.language.code}/${meta.id}\\.db").matches(url),
                 )
-                assertTrue("URL for '${meta.id}' should end with '<id>.db'", url.endsWith("${meta.id}.db"))
             }
         }
     }

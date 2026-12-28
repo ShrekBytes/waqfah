@@ -4,7 +4,7 @@
 - **Device:** POCO X3 NFC, Android 15 custom ROM. Tested with the `fdroid` debug build; the Play install on the phone was left alone.
 - **Baseline:** 248 unit tests, 38 instrumented tests (on the device), `lintPlayDebug` (0 errors) and the R8 release build all pass.
 - **Verification:** a second, independent pass tried to disprove every finding. All six "fix first" bugs held; four proposed fixes and several details were corrected, and the text below is the corrected version.
-- **Status:** the six "fix first" findings are fixed on `fix/audit-findings` and re-checked on the same device. The medium findings were re-verified by a second pass and worked through on `fix/audit-mediums`; the Medium table gives the status of each. Low findings are open. The clean-up done alongside changes no behaviour; see the end.
+- **Status:** the six "fix first" findings are fixed on `fix/audit-findings` and re-checked on the same device. The medium findings were re-verified by a second pass and worked through on `fix/audit-mediums`; the Medium table gives the status of each. Six low findings are fixed and marked below; the rest are open. The clean-up done alongside changes no behaviour; see the end.
 
 **Evidence labels.** *Reproduced*: seen on the device. *Code*: confirmed by reading the code. *Traced*: reported by a code-tracing pass and not independently re-checked.
 
@@ -79,20 +79,20 @@ The permissions step does not scroll. In landscape the first Grant button is a s
 
 ## Low
 
-- The call check matches "call" anywhere in the full class name, package included, so unrelated apps can match and never trigger (every Viber class matches "voip"). Match the simple class name, and exclude "caller". `TriggerDecision.kt` (code)
-- No DataStore corruption handler: an unreadable preferences file would crash every launch. `SettingsRepository.kt` (code)
-- The Bookmarks list puts every id in one `IN (…)`; 1,000 or more bookmarks should exceed SQLite's limit on Android 9–11. `QuranDaos.kt` (code)
+- The call check matches "call" anywhere in the full class name, package included, so unrelated apps can match and never trigger (every Viber class matches "voip"). Match the simple class name, and exclude "caller". `TriggerDecision.kt` (code) — **Fixed**
+- No DataStore corruption handler: an unreadable preferences file would crash every launch. `SettingsRepository.kt` (code) — **Fixed**
+- The Bookmarks list puts every id in one `IN (…)`; 1,000 or more bookmarks should exceed SQLite's limit on Android 9–11. `QuranDaos.kt` (code) — **Fixed**
 - `quran_core.db` (12.4 MB) is included in backups although it is recreated from assets. `backup_rules.xml`, `data_extraction_rules.xml` (code)
-- Download URLs point at the mutable `main` branch while checksums are pinned in the app, so editing a published translation breaks its download in every installed version. Pin a tag or commit. `TranslationModels.kt` (code)
+- Download URLs point at the mutable `main` branch while checksums are pinned in the app, so editing a published translation breaks its download in every installed version. Pin a tag or commit. `TranslationModels.kt` (code) — **Fixed**
 - A screen-off during the 1 s poll delay lets one more window run after `reset()`. `MonitorSession.kt` (code)
 - Permission rows call `startActivity` unguarded; `launchExternal` exists for this. (code)
 - Uninstalled monitored apps stay counted and cannot be removed. `SettingsViewModel.kt` (traced)
 - Deleting a translation can leave its `-wal` and `-shm` files if the database was not open in this process. `TranslationRepository.kt` (traced)
 - On Android 9–12L the monitor notification and the download error use the system language. (traced)
-- With the mode set to Bookmarks, Home's completion popup can overwrite that mode. `ReadingSession.kt` (code)
+- With the mode set to Bookmarks, Home's completion popup can overwrite that mode. `ReadingSession.kt` (code) — **Fixed**
 - A finished tour reopens on its last page. `TourSession.kt` (code)
 - In landscape the app-choice list in onboarding is shorter than one row; Continue still works. `OnboardChooseAppsScreen.kt` (reproduced)
-- Arabic ayah counts always use "آية", which is wrong when the last two digits are 03–10. `ReadingFormatting.kt` (code)
+- Arabic ayah counts always use "آية", which is wrong when the last two digits are 03–10. `ReadingFormatting.kt` (code) — **Fixed**
 - The cooldown stepper moves one minute per tap, so 30 to Off takes 30 taps. `AppsScreen.kt` (reproduced)
 
 ## Decisions for the maintainer

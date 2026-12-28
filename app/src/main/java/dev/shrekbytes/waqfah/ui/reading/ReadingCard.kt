@@ -764,16 +764,18 @@ fun ReadingCard(
                     )
                     Spacer(Modifier.height(18.dp))
                     WaqfahPrimaryButton(text = stringResource(R.string.start_again), onClick = { confirmStartOver = true })
-                    Spacer(Modifier.height(4.dp))
-                    TextButton(
-                        onClick = { confirmSwitchMode = true },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text(
-                            if (state.readingMode == ReadingMode.SEQUENTIAL) stringResource(R.string.switch_to_random_mode) else stringResource(R.string.switch_to_sequential_mode),
-                            fontSize = 13.5.sp,
-                            color = colors.accent,
-                        )
+                    if (state.offersModeSwitch) {
+                        Spacer(Modifier.height(4.dp))
+                        TextButton(
+                            onClick = { confirmSwitchMode = true },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(
+                                if (state.readingMode == ReadingMode.SEQUENTIAL) stringResource(R.string.switch_to_random_mode) else stringResource(R.string.switch_to_sequential_mode),
+                                fontSize = 13.5.sp,
+                                color = colors.accent,
+                            )
+                        }
                     }
                 }
             },

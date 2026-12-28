@@ -22,9 +22,10 @@ class QuranRepository @Inject constructor(
     // loop it replaces would cost a query per saved ayah per emission — the same
     // shape getAllVerseSurahPairs exists to avoid. An empty set is answered here
     // rather than in SQL: Room expands the IN list into placeholders, and none
-    // of them is not a query.
+    // of them is not a query. Too many is not one either — SQLite before
+    // Android 12 allows 999 per statement — so a large set goes in chunks.
     suspend fun getVersesByIds(ids: List<Int>): List<VerseEntity> =
-        if (ids.isEmpty()) emptyList() else quranDatabase.verseDao().getVersesByIds(ids)
+        ids.chunked(MAX_IDS_PER_QUERY).flatMap { quranDatabase.verseDao().getVersesByIds(it) }
 
     suspend fun getVerse(surahNo: Int, ayahNo: Int): VerseEntity? =
         quranDatabase.verseDao().getBySurahAndAyah(surahNo, ayahNo)
@@ -50,4 +51,8 @@ class QuranRepository @Inject constructor(
 
     override suspend fun getPreviousVerse(beforeId: Int): VerseEntity? =
         quranDatabase.verseDao().getPreviousVerse(beforeId)
+
+    private companion object {
+        private const val MAX_IDS_PER_QUERY = 900
+    }
 }
