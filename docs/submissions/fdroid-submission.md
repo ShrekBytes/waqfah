@@ -336,10 +336,10 @@ third party rights, including ... copyright and trade marks."
    verified.** The file is now in that repo (5,062,656 bytes) and its SHA-256 is
    `d79f5fc49c072c6432f8521f5ad4dd2f742e98a8a94bad95672b45e6532112d9`, matching the
    pinned value exactly, so the catalog's download path resolves.
-2. ~~Phone screenshots~~ — **installed.** Five 1080×2400 PNGs at
-   `fastlane/metadata/android/en-US/images/phoneScreenshots/1.png` … `5.png`
-   (reading screen, monitored apps, the pause over another app, settings, surah
-   list).
+2. ~~Phone screenshots~~ — **installed.** Seven 1080×1920 PNGs at
+   `fastlane/metadata/android/<locale>/images/phoneScreenshots/1.png` … `7.png`
+   for `en-US`, `bn-BD` and `ar` (the pause, choosing apps, reading aids,
+   progress, bookmarks and sharing, themes, privacy).
 3. ~~Stale APKs~~ — deleted. The pre-flavour `app-debug.apk` and
    `app-release.apk` still carried the dead `com.shrekbytes.waqfah` ID and would
    never have been regenerated.

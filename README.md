@@ -5,10 +5,17 @@
 <h1 align="center">Waqfah</h1>
 
 <p align="center">
-  <img src="docs/img/showcase.gif" width="24%" alt="Recording of the live pause: a monitored app opens, Waqfah's reading screen appears over it, and skipping continues straight into the app">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="24%" alt="The reading screen: an ayah in Arabic script with pronunciation and an English translation, above a Mark Read button">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="24%" alt="Change Surah and Ayah Screen - Jump to any ayah and read">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="24%" alt="The Apps screen: a searchable list of installed apps with toggles, and a Wait before showing again control">
+  <img src="docs/img/showcase.webp" width="24%" alt="Demo: YouTube is tapped, Waqfah shows an ayah first, Mark Read and then Open YouTube are tapped, and YouTube opens">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="24%" alt="One ayah before the apps you open: the pause screen with an ayah in Arabic script, its pronunciation and English translation, above an Open YouTube button">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="24%" alt="Understand what you read: the same ayah with English aids in a dark theme and Bengali aids in a light one">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="24%" alt="Keep and share the ayahs you love: two ayahs as shareable images, beside the bookmark and share buttons">
+</p>
+
+<p align="center">
+  Download the demo with sound:
+  <a href="docs/videos/waqfah-en.mp4?raw=true">English</a> ·
+  <a href="docs/videos/waqfah-bn.mp4?raw=true">বাংলা</a> ·
+  <a href="docs/videos/waqfah-ar.mp4?raw=true">العربية</a>
 </p>
 
 <p align="center">

@@ -43,7 +43,7 @@ shared, so every asset below has to satisfy both.
 | Full description | ≤ 4000 chars | Present, plain-text reflowed (§2) |
 | App icon | 512×512 PNG, no alpha | `images/icon.png` — 512×512 RGB |
 | Feature graphic | 1024×500 PNG/JPEG, no alpha | `images/featureGraphic.png` — 1024×500 RGB |
-| Phone screenshots | 2–8, 320–3840 px | Five at 1080×2400 |
+| Phone screenshots | 2–8, 320–3840 px | Seven at 1080×1920, in each of `en-US`, `bn-BD` and `ar` |
 | Release notes | ≤ 500 chars | **Play needs its own — see below** |
 | Privacy policy URL | Public URL, required | `docs/privacy-policy.html` — hosted (§3) |
 | Tablet screenshots | Optional | Not supplied; omitting costs tablet placement, nothing else |
