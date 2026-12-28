@@ -147,16 +147,12 @@ tasks are prefixed with them. Release signing is documented in
 
 ## Credits
 
-Waqfah builds on the work of others:
-
-- **Amiri** and **Digital Khatt Indopak** — the two bundled Arabic fonts
-  (Uthmani and Indopak), under SIL OFL 1.1.
-- **Tanzil Project** — the Uthmani Quran text and the bundled translations (Sahih
-  International in English, Muhiuddin Khan in Bengali), used under Tanzil's
-  terms with attribution and a link to [tanzil.net](https://tanzil.net),
-  credited again on the in-app Gratitude screen.
-- **Quranic Universal Library** — credited in the app for translations, scripts
-  and fonts: [qul.tarteel.ai](https://qul.tarteel.ai/).
+- **[Tanzil Project](https://tanzil.net)**: Uthmani Quran text, and the built-in
+  translations by Sahih International (English) and Muhiuddin Khan (Bengali)
+- **[Quranic Universal Library](https://qul.tarteel.ai/)**: translations, scripts
+  and fonts
+- **Amiri** and **Digital Khatt Indopak**: Arabic fonts, under the
+  [SIL Open Font License](app/src/main/assets/licenses)
 
 ## License
 
