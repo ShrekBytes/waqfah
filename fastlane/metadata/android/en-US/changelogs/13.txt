@@ -1,0 +1,6 @@
+Reliability and accessibility fixes.
+
+* Waqfah keeps working after an app update, and now opens over some apps it used to miss.
+* Fixed a crash when double-tapping back, and read ayahs being unmarked by mistake.
+* Settings tells you when a permission is missing.
+* Better support for TalkBack, large text and landscape, with clearer text colours.
