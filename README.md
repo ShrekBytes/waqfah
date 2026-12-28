@@ -4,7 +4,6 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/License-AGPL_v3-skyblue?style=for-the-badge" alt="License: AGPL v3">
   <img src="https://img.shields.io/badge/platform-Android%209%2B-3DDC84?style=for-the-badge&logo=android" alt="Platform: Android 9 or newer">
   <a href="https://f-droid.org/packages/dev.shrekbytes.waqfah.fdroid/"><img src="https://img.shields.io/f-droid/v/dev.shrekbytes.waqfah.fdroid?style=for-the-badge&logo=f-droid&label=F-Droid" alt="F-Droid: latest published version"></a>
   <a href="https://play.google.com/store/apps/details?id=dev.shrekbytes.waqfah"><img src="https://img.shields.io/badge/Get_it_on-Google_Play-01875f?style=for-the-badge&logo=googleplay&logoColor=white&labelColor=2D2D2D" alt="Google Play listing for Waqfah"></a>
