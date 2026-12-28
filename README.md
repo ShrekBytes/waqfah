@@ -114,19 +114,14 @@ startup, and foreground service (the background monitor).
 
 ## Contributing
 
-Bug reports, feature ideas, and pull requests are welcome. Please
-[open an issue](https://github.com/ShrekBytes/waqfah/issues) first for larger
-changes. If you want to work on the code,
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) is the map to start from.
+Bug reports, ideas and pull requests are welcome. For larger changes, please
+[open an issue](https://github.com/ShrekBytes/waqfah/issues) first.
 
-- **Contact:** [waqfah@shrekbytes.dev](mailto:waqfah@shrekbytes.dev)
-- **Translate the interface:** copy
-  `app/src/main/res/values/strings.xml` into a new
-  `values-<language-code>/` folder, translate, and open a pull request. We'll
-  add the language to the app's picker.
-- **Contribute a translation database:** see
-  [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md) for the file format and
-  verification rules.
+- **Code**: start with [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- **App language**: translate `app/src/main/res/values/strings.xml` into a new
+  `values-<language-code>/` folder
+- **Quran translation**: follow [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md)
+- **Contact**: [waqfah@shrekbytes.dev](mailto:waqfah@shrekbytes.dev)
 
 ## Development
 
