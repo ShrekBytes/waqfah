@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="fastlane/metadata/android/en-US/images/icon.png" width="128" alt="Waqfah app icon">
+  <img src="fastlane/metadata/android/en-US/images/icon.png" width="96" alt="Waqfah app icon">
 </p>
 
 <h1 align="center">Waqfah</h1>
