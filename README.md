@@ -18,10 +18,6 @@ That's the whole idea. Waqfah isn't trying to stop you from doing anything,
 fix a habit, or change how you use your phone. It fits Quran into the day you
 already have — one ayah at a time, without asking you to build a new routine.
 
-- **Private by design.** No accounts, no tracking, and Waqfah never
-  sends your data anywhere.
-- **Set up once.** Pick your apps, grant two permissions, and you're done.
-
 ## Download
 
 For Android 9 or newer.
