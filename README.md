@@ -4,8 +4,8 @@
 </p>
 
 <p align="center">
-  <a href="https://f-droid.org/packages/dev.shrekbytes.waqfah.fdroid/"><img src="https://img.shields.io/f-droid/v/dev.shrekbytes.waqfah.fdroid?style=for-the-badge&logo=f-droid&label=F-Droid" alt="F-Droid: latest published version"></a>
-  <a href="https://play.google.com/store/apps/details?id=dev.shrekbytes.waqfah"><img src="https://img.shields.io/badge/Get_it_on-Google_Play-01875f?style=for-the-badge&logo=googleplay&logoColor=white&labelColor=2D2D2D" alt="Google Play listing for Waqfah"></a>
+  <a href="https://f-droid.org/packages/dev.shrekbytes.waqfah.fdroid/"><img src="https://img.shields.io/f-droid/v/dev.shrekbytes.waqfah.fdroid?style=for-the-badge&logo=f-droid&label=Get%20it%20on%20F-Droid" alt="Get Waqfah on F-Droid, with the latest published version"></a>
+  <a href="https://play.google.com/store/apps/details?id=dev.shrekbytes.waqfah"><img src="https://img.shields.io/badge/Get_it_on-Google_Play-01875f?style=for-the-badge&logo=googleplay&logoColor=white&labelColor=2D2D2D" alt="Get Waqfah on Google Play"></a>
 </p>
 
 **Waqfah** (وقفة, "a pause") shows you one Quran ayah before the apps you
@@ -14,18 +14,6 @@ first. Read it or skip it, and your app opens as usual.
 
 It doesn't block apps or set limits. It brings a little Quran into the day you
 already have.
-
-## Download
-
-For Android 9 or newer.
-
-- [**F-Droid**](https://f-droid.org/packages/dev.shrekbytes.waqfah.fdroid/),
-  through the F-Droid client or as an APK from the package page
-- [**Google Play**](https://play.google.com/store/apps/details?id=dev.shrekbytes.waqfah)
-- Or [build it yourself](#development)
-
-Pick one and stay with it. The two builds are separate apps, so neither can
-update the other, and your progress does not carry over.
 
 ## Features
 
@@ -66,12 +54,16 @@ update the other, and your progress does not carry over.
 
 ## Getting started
 
-1. **Install and open.** Choose your pronunciation and translation languages.
+1. **Install and open.** You need Android 9 or newer. Choose your pronunciation
+   and translation languages.
 2. **Pick your apps** — the ones you want a pause before.
 3. **Grant two permissions** through Android's own screens.
    [Permissions](#permissions) explains them, and the two optional ones.
 
 A short tour, which you can skip, then walks you through your first reading.
+
+The F-Droid and Google Play versions are separate apps, so stay with one: your
+progress does not carry over.
 
 **Not working?** Two phone settings are the usual cause:
 
