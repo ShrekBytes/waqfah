@@ -14,10 +14,31 @@ name: Android CI
 #   `gradle/gradle-daemon-jvm.properties`. Mismatching the two makes Gradle
 #   download a second JDK just to run the daemon, and 21 is also what the
 #   F-Droid buildserver provides, so CI exercises the same JVM it will.
+#
+# Changes that cannot affect the build skip CI. This lists what to ignore rather
+# than what to run on, so a new kind of file is tested by default. A push that
+# also touches anything else still runs everything. `fastlane/` is safe to skip:
+# only `checkChangelog` reads it, and a version bump edits `app/build.gradle.kts`,
+# which runs CI.
 on:
   push:
     branches: [main]
+    paths-ignore: &no-build-impact
+      - '*.md'
+      - 'docs/**'
+      - 'fastlane/**'
+      - '.impeccable/**'
+      - 'LICENSE'
+      - '.github/workflows/pages.yml'
   pull_request:
+    paths-ignore: *no-build-impact
+  workflow_dispatch:
+
+# A new push to a pull request cancels its outdated run. Runs on main get a
+# group each, so every commit there keeps its own result for release tagging.
+concurrency:
+  group: android-ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
   build:
