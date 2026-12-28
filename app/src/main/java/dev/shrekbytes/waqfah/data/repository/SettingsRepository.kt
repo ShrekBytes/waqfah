@@ -1,9 +1,11 @@
 package dev.shrekbytes.waqfah.data.repository
 
 import android.content.Context
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.preferencesDataStore
 import dev.shrekbytes.waqfah.data.local.prefs.SettingsKeys
 import dev.shrekbytes.waqfah.data.model.AidLanguage
@@ -26,7 +28,16 @@ import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 import javax.inject.Singleton
 
-private val Context.settingsDataStore by preferencesDataStore(name = "waqfah_settings")
+// A corrupt settings file would otherwise throw on every read, crashing each
+// launch until the user clears the app's data — which also wipes the reading
+// progress and bookmarks in Room. Starting over from default settings loses
+// only the settings.
+internal val settingsCorruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() }
+
+private val Context.settingsDataStore by preferencesDataStore(
+    name = "waqfah_settings",
+    corruptionHandler = settingsCorruptionHandler,
+)
 
 @Singleton
 class SettingsRepository @Inject constructor(
