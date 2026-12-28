@@ -88,4 +88,9 @@ data class ReadingUiState(
     // of a blank gap; refreshed on every render().
     val nextPreview: AyahPreview? = null,
     val previousPreview: AyahPreview? = null,
-)
+) {
+    // Whether the completion popup offers its switch-to-the-other-mode action.
+    // Only between the two mushaf orderings: on BOOKMARKS the switch would
+    // overwrite the pause screen's choice (ADR-0006).
+    val offersModeSwitch: Boolean get() = readingMode != ReadingMode.BOOKMARKS
+}

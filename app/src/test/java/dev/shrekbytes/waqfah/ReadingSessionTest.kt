@@ -609,6 +609,36 @@ class ReadingSessionTest {
         assertTrue(session.uiState.value.ayahLabel in (1..VERSE_COUNT).map { "1:$it" })
     }
 
+    // BOOKMARKS is the pause screen's choice, and Home can complete the Quran
+    // while it is set (ADR-0006): the popup must leave it alone.
+    @Test
+    fun completionOnBookmarksMode_offersNoModeSwitch_andStartAgainKeepsTheMode() = runTest {
+        prefs.value = UserPreferences(readingMode = ReadingMode.BOOKMARKS)
+        readIds += 1..VERSE_COUNT
+        val session = session()
+        runCurrent()
+        assertTrue(session.uiState.value.isCompleted)
+        assertFalse(session.uiState.value.offersModeSwitch)
+
+        session.startOver()
+        runCurrent()
+
+        assertTrue(readIds.isEmpty())
+        assertEquals(emptyList<ReadingMode>(), setReadingModeCalls)
+        assertEquals(ReadingMode.BOOKMARKS, session.uiState.value.readingMode)
+    }
+
+    @Test
+    fun mushafModes_offerTheModeSwitch() = runTest {
+        val session = session()
+        runCurrent()
+        assertTrue(session.uiState.value.offersModeSwitch)
+
+        prefs.value = UserPreferences(readingMode = ReadingMode.RANDOM)
+        runCurrent()
+        assertTrue(session.uiState.value.offersModeSwitch)
+    }
+
     @Test
     fun completion_appearsWhenLastUnreadMarked_closeSticksForTheSession() = runTest {
         readIds += setOf(1, 2, 3, 4)

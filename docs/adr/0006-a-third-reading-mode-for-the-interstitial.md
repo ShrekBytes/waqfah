@@ -53,4 +53,6 @@ the pause screen is the invitation to start a collection, not an ayah.
   screen is on Bookmarks. Choosing `BOOKMARKS` moves Home's *starting verse* to
   the first unread one; it does not change what Home reads.
 - The completion popup's "switch to the other mode" action is unreachable on a
-  bookmarks walk — it is not mushaf-wide, so the popup never appears there.
+  bookmarks walk — it is not mushaf-wide, so the popup never appears there. Home
+  can still show the popup while the chip is on `BOOKMARKS`; it then offers only
+  Start Again, because switching would overwrite the pause screen's choice.
