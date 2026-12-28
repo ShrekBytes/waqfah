@@ -1,19 +1,6 @@
 <p align="center">
-  <img src="fastlane/metadata/android/en-US/images/icon.png" width="96" alt="Waqfah app icon">
-</p>
-
-<h1 align="center">Waqfah</h1>
-
-<p align="center">
-  <img src="docs/img/showcase.webp" width="21%" alt="Demo: YouTube is tapped, Waqfah shows an ayah first, Mark Read and then Open YouTube are tapped, and YouTube opens">
   <img src="fastlane/metadata/android/en-US/images/featureGraphic.png" width="76.4%" alt="Waqfah banner: ayah 94:5 in Arabic script, above the name and the line A pause before the apps you choose">
-</p>
-
-<p align="center">
-  Download the demo with sound:
-  <a href="docs/videos/waqfah-en.mp4?raw=true">English</a> ·
-  <a href="docs/videos/waqfah-bn.mp4?raw=true">বাংলা</a> ·
-  <a href="docs/videos/waqfah-ar.mp4?raw=true">العربية</a>
+  <img src="docs/img/showcase.webp" width="21%" alt="Demo: YouTube is tapped, Waqfah shows an ayah first, Mark Read and then Open YouTube are tapped, and YouTube opens">
 </p>
 
 <p align="center">
@@ -21,6 +8,13 @@
   <img src="https://img.shields.io/badge/platform-Android%209%2B-3DDC84?style=for-the-badge&logo=android" alt="Platform: Android 9 or newer">
   <a href="https://f-droid.org/packages/dev.shrekbytes.waqfah.fdroid/"><img src="https://img.shields.io/f-droid/v/dev.shrekbytes.waqfah.fdroid?style=for-the-badge&logo=f-droid&label=F-Droid" alt="F-Droid: latest published version"></a>
   <a href="https://play.google.com/store/apps/details?id=dev.shrekbytes.waqfah"><img src="https://img.shields.io/badge/Get_it_on-Google_Play-01875f?style=for-the-badge&logo=googleplay&logoColor=white&labelColor=2D2D2D" alt="Google Play listing for Waqfah"></a>
+</p>
+
+<p align="center">
+  Download the demo with sound:
+  <a href="docs/videos/waqfah-en.mp4?raw=true">English</a> ·
+  <a href="docs/videos/waqfah-bn.mp4?raw=true">বাংলা</a> ·
+  <a href="docs/videos/waqfah-ar.mp4?raw=true">العربية</a>
 </p>
 
 **Waqfah** (وقفة — "a pause") shows a single Quranic ayah before the apps you
