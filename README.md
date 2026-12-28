@@ -21,8 +21,12 @@ fix a habit, or change how you use your phone. It fits Quran into the day you
 already have — one ayah at a time, without asking you to build a new routine.
 
 - **A pause, never an obstacle.** Waqfah never blocks, limits, or nags.
-- **Private by design.** Your data never leaves your device.
-- **Set up once.** Pick your apps, and you're done.
+- **Private by design.** No accounts, no tracking, and Waqfah never
+  sends your data anywhere.
+- **Set up once.** Pick your apps, grant two permissions, and you're done.
+
+**Install:** [F-Droid](https://f-droid.org/packages/dev.shrekbytes.waqfah.fdroid/)
+· [Google Play](https://play.google.com/store/apps/details?id=dev.shrekbytes.waqfah)
 
 ## Features
 
@@ -36,7 +40,7 @@ already have — one ayah at a time, without asking you to build a new routine.
 **Reading**
 
 - Read in order — Waqfah always resumes at your lowest unread ayah — or dip
-  in randomly. Progress is tracked across all 6,236 ayat.
+  in randomly. Progress is tracked across all 6,236 ayahs.
 - Indopak or Uthmani script, two bundled Arabic fonts, adjustable text size.
 - Pronunciation and translation are each set independently to English, Bengali
   or off, and surah names to English, Bengali or Arabic. English and Bengali
@@ -50,10 +54,10 @@ already have — one ayah at a time, without asking you to build a new routine.
 **The pause**
 
 - You choose exactly which apps get a pause.
-- A per-app cooldown — or Off — sets the gap before the same app is paused
-  again.
-- One reading screen per app open — never during calls, never on quick
-  switch-backs. Share-sheet and "Open with" entries never count.
+- After a pause, the same app stays quiet for 30 minutes by default. Change
+  the wait, or turn it off.
+- Never during calls, never on quick switch-backs. Share-sheet and "Open with"
+  entries never count.
 - Skipping is one tap, and never held against you.
 
 **Look and feel**
@@ -62,12 +66,10 @@ already have — one ayah at a time, without asking you to build a new routine.
 - English, Bengali or Arabic interface, or follow the system language.
 
 <p align="center">
-  <img src="docs/img/reading-light.png" width="16%" alt="The reading screen in the Light theme: warm off-white paper with a sage accent, pronunciation and an English translation under the ayah">
-  <img src="docs/img/reading-arabic-only.png" width="16%" alt="The reading screen in the Material Dark theme with both aids off: Arabic script alone on an accent-tinted near-black page">
-  <img src="docs/img/reading-bengali.png" width="16%" alt="The Stone theme with the interface, surah name and both aids all set to Bengali: Bengali pronunciation and translation under the ayah, and the surah name and ayat count in Bengali">
-  <img src="docs/img/pause-matte-black.png" width="16%" alt="The pause appearing over Chrome in the Matte Black theme, with Mark Read and Open Chrome buttons">
-  <img src="docs/img/appearance-material-light.png" width="16%" alt="Settings in the Material Light theme: seven theme choices and five accent swatches, with Material Light and Sage selected">
-  <img src="docs/img/bookmarks-dark.png" width="16%" alt="The Bookmarks tab in the Dark theme showing a saved ayah with the bookmark ribbon filled">
+  <img src="docs/img/reading-arabic-only.png" width="24%" alt="The reading screen in the Material Dark theme with both aids off: Arabic script alone on an accent-tinted near-black page">
+  <img src="docs/img/reading-bengali.png" width="24%" alt="The Stone theme with the interface, surah name and both aids all set to Bengali: Bengali pronunciation and translation under the ayah, and the surah name and ayah count in Bengali">
+  <img src="docs/img/pause-matte-black.png" width="24%" alt="The pause appearing over Chrome in the Matte Black theme, with Mark Read and Open Chrome buttons">
+  <img src="docs/img/bookmarks-dark.png" width="24%" alt="The Bookmarks tab in the Dark theme showing a saved ayah with the bookmark ribbon filled">
 </p>
 
 ## Getting started
@@ -85,13 +87,23 @@ Onboarding also suggests two settings — *unrestricted battery* and
 *notifications* — that keep the monitor reliable. They're optional:
 declining them never blocks anything.
 
+**Nothing appears?** Two phone settings are the usual cause:
+
+- **Xiaomi, Redmi or POCO** (MIUI or HyperOS): in Waqfah's *Other permissions*,
+  turn on *Open new windows while running in the background*.
+- **An APK installed from a browser**, on Android 13 or newer: open Waqfah's
+  *App info*, tap *⋮* and choose *Allow restricted settings*, then grant Usage
+  access.
+
+More fixes are in the app, under *Settings > FAQ & troubleshooting*.
+
 ## Download
 
-- **F-Droid** — [published](https://f-droid.org/packages/dev.shrekbytes.waqfah.fdroid/).
-  Install it through the F-Droid client, or download the APK from the package
-  page, which always shows the current version.
-- **Google Play** — [published](https://play.google.com/store/apps/details?id=dev.shrekbytes.waqfah).
-  Install it straight from the listing, or [build it yourself](#development).
+- [**F-Droid**](https://f-droid.org/packages/dev.shrekbytes.waqfah.fdroid/) —
+  through the F-Droid client, or as an APK from the package page, which always
+  shows the current version.
+- [**Google Play**](https://play.google.com/store/apps/details?id=dev.shrekbytes.waqfah)
+- Or [build it yourself](#development).
 
 The F-Droid and Play builds are separate — signed by different keys and
 installed side by side, but one can't update the other. Switching between
@@ -102,8 +114,8 @@ them means reinstalling, and each keeps its own data.
 Waqfah collects nothing and sends nothing anywhere.
 
 - No ads, analytics, trackers, or accounts.
-- Everything — monitored apps, reading progress, preferences — stays on your
-  device.
+- Waqfah keeps everything — monitored apps, reading progress, preferences — on
+  your device.
 - The only network traffic is a translation download you explicitly start:
   fetched over HTTPS from the
   [waqfah-translations][translations-repo] repository and verified against a
@@ -111,12 +123,11 @@ Waqfah collects nothing and sends nothing anywhere.
 - No accessibility or screen-content permissions — Waqfah cannot see inside
   other apps.
 - One honest exception: with Android's device backup turned on, Android
-  itself includes Waqfah's data in your backup. Waqfah never sends anything
-  anywhere.
+  itself includes Waqfah's data in your backup.
 
 ## Permissions
 
-Two permissions are asked during onboarding — nothing more:
+Waqfah requires two permissions:
 
 - **Usage access** — to know which app moved to the foreground, so the
   reading screen appears at the right moment. Waqfah learns nothing beyond
@@ -154,7 +165,8 @@ issue first for larger changes. If you want to work on the code,
 - **Contact:** [waqfah@shrekbytes.dev](mailto:waqfah@shrekbytes.dev)
 - **Translate the interface:** copy
   `app/src/main/res/values/strings.xml` into a new
-  `values-<language-code>/` folder, translate, and open a pull request.
+  `values-<language-code>/` folder, translate, and open a pull request. We'll
+  add the language to the app's picker.
 - **Contribute a translation database:** see
   [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md) for the file format and
   verification rules.
@@ -184,10 +196,12 @@ Waqfah's own code is AGPL-3.0, and it builds on the work of others:
 - **Amiri** and **Digital Khatt Indopak** — the two bundled Arabic fonts
   (Uthmani and Indopak), under SIL OFL 1.1. Their full licence texts ship
   inside the app, as the licence requires.
-- **Tanzil Project** — the Quran text and the bundled translations (Sahih
+- **Tanzil Project** — the Uthmani Quran text and the bundled translations (Sahih
   International in English, Muhiuddin Khan in Bengali), used under Tanzil's
   terms with attribution and a link to [tanzil.net](https://tanzil.net),
   credited again on the in-app Gratitude screen.
+- **Quranic Universal Library** — credited in the app for translations, scripts
+  and fonts: [qul.tarteel.ai](https://qul.tarteel.ai/).
 
 ## License
 
