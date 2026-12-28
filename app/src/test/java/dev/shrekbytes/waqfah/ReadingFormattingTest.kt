@@ -50,9 +50,16 @@ class ReadingFormattingTest {
 
     @Test
     fun ayahWord_perLanguage() {
-        assertEquals("ayat", ayahWord(NameDisplayLanguage.ENGLISH))
-        assertEquals("আয়াত", ayahWord(NameDisplayLanguage.BENGALI))
-        assertEquals("آية", ayahWord(NameDisplayLanguage.ARABIC))
+        assertEquals("ayat", ayahWord(7, NameDisplayLanguage.ENGLISH))
+        assertEquals("আয়াত", ayahWord(7, NameDisplayLanguage.BENGALI))
+        assertEquals("آيات", ayahWord(7, NameDisplayLanguage.ARABIC))
+    }
+
+    @Test
+    fun ayahWord_arabicIsPluralOnlyFromThreeToTen() {
+        // The last two digits decide, so 109 (Yunus) and 110 (al-Kahf) are plural too.
+        for (n in listOf(3, 8, 10, 109, 110)) assertEquals("$n", "آيات", ayahWord(n, NameDisplayLanguage.ARABIC))
+        for (n in listOf(11, 99, 100, 111, 200, 286)) assertEquals("$n", "آية", ayahWord(n, NameDisplayLanguage.ARABIC))
     }
 
     @Test

@@ -580,7 +580,7 @@ class ReadingSession(
                     surahNameDirection = if (prefs.surahNameLanguage == NameDisplayLanguage.ARABIC) LayoutDirection.Rtl else LayoutDirection.Ltr,
                     surahNameLanguage = prefs.surahNameLanguage,
                     ayahLabel = ayahLabel(verse, prefs.surahNameLanguage),
-                    totalLabel = surahDeferred.await()?.let { "${localizeDigits(it.ayahCount, prefs.surahNameLanguage)} ${ayahWord(prefs.surahNameLanguage)}" } ?: "",
+                    totalLabel = surahDeferred.await()?.let { "${localizeDigits(it.ayahCount, prefs.surahNameLanguage)} ${ayahWord(it.ayahCount, prefs.surahNameLanguage)}" } ?: "",
                     arabicText = verse.arabicTextFor(prefs.arabicScript),
                     arabicFont = prefs.arabicFont,
                     arabicFontSize = prefs.arabicFontSize,

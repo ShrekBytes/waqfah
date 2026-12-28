@@ -183,7 +183,7 @@ fun GoToSurahScreen(
                                             // The count is in the name's language too ("7 ayat"),
                                             // so it shares the name's direction.
                                             Text(
-                                                "${localizeDigits(total, lang)} ${ayahWord(lang)}",
+                                                "${localizeDigits(total, lang)} ${ayahWord(total, lang)}",
                                                 color = colors.inkMuted,
                                                 fontSize = 12.sp,
                                             )

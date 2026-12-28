@@ -16,10 +16,12 @@ internal fun localizeDigits(n: Int, lang: NameDisplayLanguage): String {
     return n.toString().map { ch -> if (ch.isDigit()) map[ch - '0'] else ch }.joinToString("")
 }
 
-internal fun ayahWord(lang: NameDisplayLanguage): String = when (lang) {
+// Arabic counts 3-10 with the plural and 11 up with the singular, going by the
+// last two digits: "٨ آيات" but "٢٨٦ آية".
+internal fun ayahWord(count: Int, lang: NameDisplayLanguage): String = when (lang) {
     NameDisplayLanguage.ENGLISH -> "ayat"
     NameDisplayLanguage.BENGALI -> "আয়াত"
-    NameDisplayLanguage.ARABIC -> "آية"
+    NameDisplayLanguage.ARABIC -> if (count % 100 in 3..10) "آيات" else "آية"
 }
 
 internal fun ayahLabel(verse: VerseEntity, lang: NameDisplayLanguage): String =

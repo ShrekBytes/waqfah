@@ -43,7 +43,7 @@ fun ReadingPreviewCard(prefs: UserPreferences, modifier: Modifier = Modifier) {
         NameDisplayLanguage.BENGALI -> "আল-ইখলাস"
         NameDisplayLanguage.ARABIC -> "الإخلاص"
     }
-    val totalLabel = "${localizeDigits(4, prefs.surahNameLanguage)} ${ayahWord(prefs.surahNameLanguage)}"
+    val totalLabel = "${localizeDigits(4, prefs.surahNameLanguage)} ${ayahWord(4, prefs.surahNameLanguage)}"
     val ayahLabel = "${localizeDigits(112, prefs.surahNameLanguage)}:${localizeDigits(1, prefs.surahNameLanguage)}"
 
     val arabicText = when (prefs.arabicScript) {
