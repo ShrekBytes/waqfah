@@ -4,9 +4,8 @@
 </p>
 
 <p align="center">
-  <a href="https://f-droid.org/packages/dev.shrekbytes.waqfah.fdroid/"><img align="middle" src="https://img.shields.io/f-droid/v/dev.shrekbytes.waqfah.fdroid?style=for-the-badge&logo=f-droid&label=Get%20it%20on%20F-Droid" alt="Get Waqfah on F-Droid, with the latest published version"></a>
-  <a href="https://play.google.com/store/apps/details?id=dev.shrekbytes.waqfah"><img align="middle" src="https://img.shields.io/badge/Get_it_on-Google_Play-01875f?style=for-the-badge&logo=googleplay&logoColor=white&labelColor=2D2D2D" alt="Get Waqfah on Google Play"></a>
-  &nbsp;Android 9+
+  <a href="https://f-droid.org/packages/dev.shrekbytes.waqfah.fdroid/"><img src="https://img.shields.io/f-droid/v/dev.shrekbytes.waqfah.fdroid?style=for-the-badge&logo=f-droid&label=Get%20it%20on%20F-Droid" alt="Get Waqfah on F-Droid, with the latest published version"></a>
+  <a href="https://play.google.com/store/apps/details?id=dev.shrekbytes.waqfah"><img src="https://img.shields.io/badge/Get_it_on_Google_Play-Android_9%2B-01875f?style=for-the-badge&logo=googleplay&logoColor=white" alt="Get Waqfah on Google Play, for Android 9 or newer"></a>
 </p>
 
 **Waqfah** (وقفة, "a pause") shows you one Quran ayah before the apps you
