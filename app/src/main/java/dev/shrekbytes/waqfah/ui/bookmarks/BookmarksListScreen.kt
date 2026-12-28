@@ -235,7 +235,7 @@ private fun SurahRowHeader(
                         fontWeight = FontWeight.Medium,
                     )
                     Text(
-                        "${localizeDigits(row.surah.ayahCount, lang)} ${ayahWord(lang)}",
+                        "${localizeDigits(row.surah.ayahCount, lang)} ${ayahWord(row.surah.ayahCount, lang)}",
                         color = colors.inkMuted,
                         fontSize = 12.sp,
                     )
