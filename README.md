@@ -5,10 +5,8 @@
 <h1 align="center">Waqfah</h1>
 
 <p align="center">
-  <img src="docs/img/showcase.webp" width="24%" alt="Demo: YouTube is tapped, Waqfah shows an ayah first, Mark Read and then Open YouTube are tapped, and YouTube opens">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="24%" alt="One ayah before the apps you open: the pause screen with an ayah in Arabic script, its pronunciation and English translation, above an Open YouTube button">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="24%" alt="Understand what you read: the same ayah with English aids in a dark theme and Bengali aids in a light one">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="24%" alt="Keep and share the ayahs you love: two ayahs as shareable images, beside the bookmark and share buttons">
+  <img src="docs/img/showcase.webp" width="21%" alt="Demo: YouTube is tapped, Waqfah shows an ayah first, Mark Read and then Open YouTube are tapped, and YouTube opens">
+  <img src="fastlane/metadata/android/en-US/images/featureGraphic.png" width="76.4%" alt="Waqfah banner: ayah 94:5 in Arabic script, above the name and the line A pause before the apps you choose">
 </p>
 
 <p align="center">
@@ -40,6 +38,13 @@ already have — one ayah at a time, without asking you to build a new routine.
 - **Set up once.** Pick your apps, and you're done.
 
 ## Features
+
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="24%" alt="You choose which apps: YouTube, Facebook, WhatsApp, Reddit, Chrome and Discord ticked in the Apps list">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="24%" alt="Understand what you read: the same ayah with English aids in a dark theme and Bengali aids in a light one">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="24%" alt="Pick up where you left off: the surah list with 64 of 286 ayahs read in Al-Baqarah">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="24%" alt="Keep and share the ayahs you love: two ayahs as shareable images, beside the bookmark and share buttons">
+</p>
 
 **Reading**
 
