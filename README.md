@@ -1,4 +1,8 @@
-# Waqfah
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/icon.png" width="128" alt="Waqfah app icon">
+</p>
+
+<h1 align="center">Waqfah</h1>
 
 <p align="center">
   <img src="docs/img/showcase.gif" width="24%" alt="Recording of the live pause: a monitored app opens, Waqfah's reading screen appears over it, and skipping continues straight into the app">
