@@ -58,6 +58,21 @@ class TriggerDecisionTest {
         assertFalse(TriggerDecision.isKnownCallUi("com.android.chrome", "com.google.android.apps.chrome.Main"))
     }
 
+    // A keyword in the package must not turn every screen of the app into a
+    // call: such an app could never trigger.
+    @Test
+    fun keywordInThePackageOnly_isNotCallUi() {
+        assertFalse(TriggerDecision.isKnownCallUi("com.viber.voip", "com.viber.voip.HomeActivity"))
+        assertFalse(TriggerDecision.isKnownCallUi("com.example.recall", "com.example.recall.MainActivity"))
+    }
+
+    @Test
+    fun callerInTheClassName_isNotCallUi_butARealCallScreenStillIs() {
+        assertFalse(TriggerDecision.isKnownCallUi("com.truecaller", "com.truecaller.ui.TruecallerInit"))
+        assertTrue(TriggerDecision.isKnownCallUi("com.truecaller", "com.truecaller.incallui.callui.InCallUIActivity"))
+        assertTrue(TriggerDecision.isKnownCallUi("com.example.app", "com.example.app.CallerInCallActivity"))
+    }
+
     @Test
     fun nullClassName_onAnUnknownPackage_isNotCallUi() {
         assertFalse(TriggerDecision.isKnownCallUi("com.instagram.android", null))
