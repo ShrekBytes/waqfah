@@ -8,29 +8,24 @@
   <a href="https://play.google.com/store/apps/details?id=dev.shrekbytes.waqfah"><img src="https://img.shields.io/badge/Get_it_on-Google_Play-01875f?style=for-the-badge&logo=googleplay&logoColor=white&labelColor=2D2D2D" alt="Google Play listing for Waqfah"></a>
 </p>
 
-**Waqfah** (وقفة — "a pause") shows a single Quranic ayah before the apps you
-choose. When you open a monitored app — a social network, a game, a
-calculator, any app at all — Waqfah's reading screen appears first. Read the
-ayah or skip it, continue into the app exactly where you left off, and get on
-with your day.
+**Waqfah** (وقفة, "a pause") shows you one Quran ayah before the apps you
+choose. Open YouTube, a game or anything else you picked, and an ayah appears
+first. Read it or skip it, and your app opens as usual.
 
-That's the whole idea. Waqfah isn't trying to stop you from doing anything,
-fix a habit, or change how you use your phone. It fits Quran into the day you
-already have — one ayah at a time, without asking you to build a new routine.
+It doesn't block apps or set limits. It brings a little Quran into the day you
+already have.
 
 ## Download
 
 For Android 9 or newer.
 
-- [**F-Droid**](https://f-droid.org/packages/dev.shrekbytes.waqfah.fdroid/) —
-  through the F-Droid client, or as an APK from the package page, which always
-  shows the current version.
+- [**F-Droid**](https://f-droid.org/packages/dev.shrekbytes.waqfah.fdroid/),
+  through the F-Droid client or as an APK from the package page
 - [**Google Play**](https://play.google.com/store/apps/details?id=dev.shrekbytes.waqfah)
-- Or [build it yourself](#development).
+- Or [build it yourself](#development)
 
-The F-Droid and Play builds are separate — signed by different keys and
-installed side by side, but one can't update the other. Switching between
-them means reinstalling, and each keeps its own data.
+Pick one and stay with it. The two builds are separate apps, so neither can
+update the other, and your progress does not carry over.
 
 ## Features
 
@@ -43,29 +38,30 @@ them means reinstalling, and each keeps its own data.
 
 **Reading**
 
-- Read in order — Waqfah always resumes at your lowest unread ayah — or dip
-  in randomly. Progress is tracked across all 6,236 ayahs.
+- Read in order, starting from your first unread ayah, or at random. Progress is
+  tracked across all 6,236 ayahs.
 - Indopak or Uthmani script, two bundled Arabic fonts, adjustable text size.
-- Pronunciation and translation are each set independently to English, Bengali
-  or off, and surah names to English, Bengali or Arabic. English and Bengali
-  translations are built in, with more available as downloads.
-- Save any ayah to Bookmarks. Saved ayahs are a reading mode of their own,
-  walked in Quran order, and the pause screen can follow them too.
+- Pronunciation and translation in English or Bengali, each of which can be
+  turned off. One translation per language is built in, and others in the same
+  two languages can be downloaded.
+- Surah names in English, Bengali or Arabic.
+- Bookmark any ayah, and choose to see only your bookmarks before your apps.
 - Share an ayah as an image.
-- Browse any surah, see your per-surah progress, jump to any ayah — your
-  reading position stays where it was.
+- Browse any surah, see your progress in each, and jump to any ayah without
+  losing your place.
 
 **The pause**
 
 - After a pause, the same app stays quiet for 30 minutes by default. Change
   the wait, or turn it off, under *Settings > Manage monitored apps*.
-- Never during calls, never on quick switch-backs. Share-sheet and "Open with"
-  entries never count.
-- Skipping is one tap, and never held against you.
+- Waqfah stays quiet during calls, when you quickly switch back to an app, and
+  when you share or open a file into one.
+- Skipping is one tap. When you read in order, a skipped ayah comes back until
+  you mark it read.
 
 **Look and feel**
 
-- Seven themes, five accent colours — every theme but Stone takes the picker.
+- Seven themes and five accent colours.
 - English, Bengali or Arabic interface, or follow the system language.
 
 ## Getting started
@@ -75,16 +71,16 @@ them means reinstalling, and each keeps its own data.
 3. **Grant two permissions** through Android's own screens.
    [Permissions](#permissions) explains them, and the two optional ones.
 
-A short tour then walks you through your first reading on the Home tab —
-skippable.
+A short tour, which you can skip, then walks you through your first reading.
 
-**Nothing appears?** Two phone settings are the usual cause:
+**Not working?** Two phone settings are the usual cause:
 
-- **Xiaomi, Redmi or POCO** (MIUI or HyperOS): in Waqfah's *Other permissions*,
-  turn on *Open new windows while running in the background*.
-- **An APK installed from a browser**, on Android 13 or newer: open Waqfah's
-  *App info*, tap *⋮* and choose *Allow restricted settings*, then grant Usage
-  access.
+- **Nothing appears on a Xiaomi, Redmi or POCO** (MIUI or HyperOS): in Waqfah's
+  *Other permissions*, turn on *Open new windows while running in the
+  background*.
+- **Usage access won't turn on** (APK installed from a browser, Android 13 or
+  newer): open Waqfah's *App info*, tap *⋮* and choose *Allow restricted
+  settings*, then grant it again.
 
 More fixes are in the app, under *Settings > FAQ & troubleshooting*.
 
@@ -93,9 +89,9 @@ More fixes are in the app, under *Settings > FAQ & troubleshooting*.
 Waqfah has no ads, analytics, trackers, or accounts, and sends nothing
 anywhere.
 
-- Your monitored apps, reading progress and preferences stay on your device. One
-  honest exception: with Android's device backup turned on, Android itself
-  includes them in your backup.
+- Your monitored apps, reading progress and preferences stay on your device. The
+  exception: with Android's device backup turned on, Android itself includes
+  them in your backup.
 - The only network traffic is a translation download you explicitly start:
   fetched over HTTPS from the
   [waqfah-translations][translations-repo] repository and verified against a
@@ -120,22 +116,16 @@ Two more are recommended, but optional:
 - **Notifications** — keeps the monitor's silent, lowest-priority
   notification visible on Android 13+.
 
-The rest Android grants on its own, each with a single purpose:
-
-- **Internet** — downloading optional translations you explicitly choose.
-- **Run at startup** — restarting the monitor after a reboot or an app
-  update, but only if Waqfah is toggled on and its permissions are still
-  granted.
-- **Foreground service** — Android's required mechanism for the continuous
-  background monitor, running behind a silent notification.
+Android grants the rest automatically: internet (translation downloads), run at
+startup, and foreground service (the background monitor).
 
 ## Contributing
 
-Bug reports, feature ideas, and pull requests are welcome — please open an
-issue first for larger changes. If you want to work on the code,
+Bug reports, feature ideas, and pull requests are welcome. Please
+[open an issue](https://github.com/ShrekBytes/waqfah/issues) first for larger
+changes. If you want to work on the code,
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) is the map to start from.
 
-- **Issue tracker:** [github.com/ShrekBytes/waqfah/issues](https://github.com/ShrekBytes/waqfah/issues)
 - **Contact:** [waqfah@shrekbytes.dev](mailto:waqfah@shrekbytes.dev)
 - **Translate the interface:** copy
   `app/src/main/res/values/strings.xml` into a new
@@ -148,8 +138,8 @@ issue first for larger changes. If you want to work on the code,
 ## Development
 
 Built with Kotlin and Jetpack Compose (Material 3), Room + DataStore, and
-Hilt. Requirements: Android SDK platform 37 and AGP 9.x-compatible tooling,
-such as a current Android Studio. minSdk 28 (Android 9) · targetSdk 37.
+Hilt. You need Android SDK platform 37 and a JDK, 17 or newer. A current Android
+Studio includes one. minSdk 28 (Android 9) · targetSdk 37.
 
 ```bash
 ./gradlew :app:assemblePlayDebug      # Play debug APK
@@ -158,9 +148,8 @@ such as a current Android Studio. minSdk 28 (Android 9) · targetSdk 37.
 ./gradlew :app:testPlayDebugUnitTest  # unit tests
 ```
 
-Two flavours — `play` and `fdroid`, one per store channel. Every variant
-task is prefixed with them, so `assembleDebug` and `testDebugUnitTest` no
-longer exist. Release signing is documented in
+There are two flavours, `play` and `fdroid`, one per store channel, and variant
+tasks are prefixed with them. Release signing is documented in
 [docs/RELEASING.md](docs/RELEASING.md).
 
 ## Credits
@@ -168,8 +157,7 @@ longer exist. Release signing is documented in
 Waqfah builds on the work of others:
 
 - **Amiri** and **Digital Khatt Indopak** — the two bundled Arabic fonts
-  (Uthmani and Indopak), under SIL OFL 1.1. Their full licence texts ship
-  inside the app, as the licence requires.
+  (Uthmani and Indopak), under SIL OFL 1.1.
 - **Tanzil Project** — the Uthmani Quran text and the bundled translations (Sahih
   International in English, Muhiuddin Khan in Bengali), used under Tanzil's
   terms with attribution and a link to [tanzil.net](https://tanzil.net),
