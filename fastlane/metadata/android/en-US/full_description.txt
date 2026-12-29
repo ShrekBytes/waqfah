@@ -14,7 +14,7 @@ READING
 THE PAUSE
 
 • You choose exactly which apps get a pause.
-• A per-app cooldown — or Off — sets the gap before the same app is paused again.
+• Set how long to wait before an ayah appears again for the same app, or turn the wait off.
 • One reading screen per app open. Never during calls, never on quick switch-backs. Share-sheet and "Open with" entries never count.
 • Skipping is one tap, and never held against you.
 
