@@ -14,13 +14,27 @@ The chosen images, videos and texts for sharing Waqfah, and where each one lives
 |---|---|---|
 | [`img/promo-flow.png`](img/promo-flow.png) | 2160×2700 | How the app works in four steps. For posts where people don't know the app yet. |
 | [`img/promo-showcase.png`](img/promo-showcase.png) | 3200×1800 | Wide banner with three screens, the tagline and links. |
-| [`img/showcase.webp`](img/showcase.webp) | 420×746 | Animated demo at the top of the README. |
+| [`img/showcase-landscape.webp`](img/showcase-landscape.webp) | 960×540 | Animated demo at the top of the README. |
 | `fastlane/metadata/android/<locale>/images/phoneScreenshots/` | 1080×1920 | Store screenshots 1–7 in `en-US`, `bn-BD` and `ar`. |
 | `fastlane/metadata/android/en-US/images/` | | Store icon and feature graphic. |
 
 ## Videos
 
-Each is 1080×1920 and about 16 seconds.
+Each is about 16 seconds.
+
+### Landscape (1920×1080)
+
+For the store listings and the README.
+
+| Language | File | YouTube |
+|---|---|---|
+| English | [`videos/waqfah-en-landscape.mp4`](videos/waqfah-en-landscape.mp4) | https://www.youtube.com/watch?v=CxW1CIBjxR4 |
+| Bengali | [`videos/waqfah-bn-landscape.mp4`](videos/waqfah-bn-landscape.mp4) | https://www.youtube.com/watch?v=Wc0p0vTEpjE |
+| Arabic | [`videos/waqfah-ar-landscape.mp4`](videos/waqfah-ar-landscape.mp4) | Not uploaded; needs a check by a fluent speaker first. |
+
+### Portrait (1080×1920)
+
+For social posts.
 
 | Language | File | YouTube |
 |---|---|---|
@@ -28,7 +42,7 @@ Each is 1080×1920 and about 16 seconds.
 | Bengali | [`videos/waqfah-bn.mp4`](videos/waqfah-bn.mp4) | https://www.youtube.com/watch?v=7zwrjgq2bCQ |
 | Arabic | [`videos/waqfah-ar.mp4`](videos/waqfah-ar.mp4) | Not uploaded; needs a check by a fluent speaker first. |
 
-The store listings read the YouTube links from `fastlane/metadata/android/<locale>/video.txt`.
+The store listings read the landscape YouTube links from `fastlane/metadata/android/<locale>/video.txt`.
 
 ## Texts
 

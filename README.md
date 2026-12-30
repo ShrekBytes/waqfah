@@ -1,6 +1,5 @@
 <p align="center">
-  <img src="fastlane/metadata/android/en-US/images/featureGraphic.png" width="76.4%" alt="Waqfah banner: ayah 94:5 in Arabic script, above the name and the line A pause before the apps you choose">
-  <a href="https://www.youtube.com/watch?v=Ne7BDet4-vM"><img src="docs/img/showcase.webp" width="21%" alt="Demo: YouTube is tapped, Waqfah shows an ayah first, Mark Read and then Open YouTube are tapped, and YouTube opens. Links to the video with sound"></a>
+  <a href="https://www.youtube.com/watch?v=CxW1CIBjxR4"><img src="docs/img/showcase-landscape.webp" width="90%" alt="Demo: YouTube is tapped, Waqfah shows an ayah first, Mark Read and then Open YouTube are tapped, and YouTube opens. Links to the video with sound"></a>
 </p>
 
 <p align="center">
