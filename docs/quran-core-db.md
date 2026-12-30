@@ -66,13 +66,29 @@ curl -skL -o /tmp/tanzil.txt \
 # allowing for a leading U+06DE/U+06E9 and for Tanzil's Basmalah prefix
 ```
 
+## Provenance of `arabic_indopak` — verified
+
+The Indopak column is QUL's
+[Digital Khatt Indopak Script - Ayah by Ayah](https://qul.tarteel.ai/resources/quran-script/digital-khatt-indopak-script-ayah-by-ayah),
+verbatim: all 6,236 verses are byte-identical to the `text` column of the SQLite
+download QUL lists as updated on 29 December 2026 (zip MD5
+`981c2fa685aa6ba9abdd290a4d76ea33`). That update corrected one word in each of
+4:15, 30:45 and 39:56; the other 6,233 verses were unchanged.
+
+To re-check, download that file (QUL requires signing in) and compare its
+`verses.text` against `verses.arabic_indopak`, keyed by surah and ayah.
+
+When the text changes, bump the `@Database` version in `QuranDatabase.kt`: Room
+only replaces an installed copy of the asset on a version change.
+
+All 6,236 verses end with `U+06DD` (end of ayah), and 1,834
+embed the ayah number after it. No leading rub-el-hizb marks. 1,576 verses
+carry `U+089C` (arabic madda waajib), 2,098 occurrences; it is substituted
+for display on Android 12 and below, whose shapers predate its assignment
+(ADR-0008) — the stored bytes are unaffected.
+
 ## Provenance of the other columns — not independently verified
 
-- `arabic_indopak` — all 6,236 verses end with `U+06DD` (end of ayah), and 1,834
-  embed the ayah number after it. No leading rub-el-hizb marks. 1,576 verses
-  carry `U+089C` (arabic madda waajib), 2,098 occurrences; it is substituted
-  for display on Android 12 and below, whose shapers predate its assignment
-  (ADR-0008) — the stored bytes are unaffected.
 - `en_transliteration`, `bn_transliteration` — Latin and Bengali-script
   transliteration, no empty values.
 - `surahs.name_arabic` / `name_english` / `name_bengali` — surah names in three
@@ -80,7 +96,7 @@ curl -skL -o /tmp/tanzil.txt \
 
 These come from the **Quranic Universal Library** (QUL) per the app's own credits
 screen. They have **not** been compared against an upstream copy the way the
-Uthmani column has, so treat that attribution as unverified.
+two Arabic columns have, so treat that attribution as unverified.
 
 ## Licence basis
 
