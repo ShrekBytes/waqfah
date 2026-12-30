@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=CxW1CIBjxR4"><img src="docs/img/showcase-landscape.webp" width="90%" alt="Demo: YouTube is tapped, Waqfah shows an ayah first, Mark Read and then Open YouTube are tapped, and YouTube opens. Links to the video with sound"></a>
+  <a href="https://www.youtube.com/watch?v=CxW1CIBjxR4"><img src="docs/img/showcase-landscape-30fps.webp" width="90%" alt="Demo: YouTube is tapped, Waqfah shows an ayah first, Mark Read and then Open YouTube are tapped, and YouTube opens. Links to the video with sound"></a>
 </p>
 
 <p align="center">

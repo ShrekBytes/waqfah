@@ -14,7 +14,7 @@ The chosen images, videos and texts for sharing Waqfah, and where each one lives
 |---|---|---|
 | [`img/promo-flow.png`](img/promo-flow.png) | 2160×2700 | How the app works in four steps. For posts where people don't know the app yet. |
 | [`img/promo-showcase.png`](img/promo-showcase.png) | 3200×1800 | Wide banner with three screens, the tagline and links. |
-| [`img/showcase-landscape.webp`](img/showcase-landscape.webp) | 960×540 | Animated demo at the top of the README. |
+| [`img/showcase-landscape-30fps.webp`](img/showcase-landscape-30fps.webp) | 960×540 | Animated demo at the top of the README. |
 | `fastlane/metadata/android/<locale>/images/phoneScreenshots/` | 1080×1920 | Store screenshots 1–7 in `en-US`, `bn-BD` and `ar`. |
 | `fastlane/metadata/android/en-US/images/` | | Store icon and feature graphic. |
 
